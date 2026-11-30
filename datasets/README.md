@@ -128,3 +128,71 @@ python3 -m unittest tests.test_failure_agent_offline tests.test_recovery_agent_o
 1. Zaman damgalı ping/iperf kaydından `latency_ms` ve `e2e_loss_percent` türetip `timestamp_utc` ile eşleme.
 2. Her sınıf için bağımsız tekrar deneyleri; daha yüksek yüklü LOAD deneyi.
 3. Aşama 10'a (AI/anomali ajanı) geçmeden önce doğrulama planı.
+
+## 6. Aşama 9.8 – Uçtan uca ping ölçümü ve eşleştirme (kod hazır, gerçek ağda HENÜZ çalıştırılmadı)
+
+| Dosya | Görev |
+|:--|:--|
+| `utils/e2e_ping_collector.py` | AlpineLinux-1 → AlpineLinux-2 tek paketlik ping'leri (`docker exec <konteyner> ping -c 1 -W 1 <IP>`) sabit aralıkla çalıştırıp ayrı bir CSV'ye yazar |
+| `utils/e2e_matcher.py` | Ping CSV'sini port veri setiyle zaman penceresine göre eşleştirip YENİ bir CSV üretir |
+| `tests/test_e2e_ping_offline.py` | Çevrimdışı testler (sentetik veri; ağ/docker gerekmez) |
+
+**Ping CSV sütunları:** `run_id, experiment_id, probe_seq, t_sent_utc, t_end_utc, src_node, dst_ip, status, rtt_ms, detail, host`. `status`: `reply` (RTT dolu), `loss` (yanıt yok/ulaşılamaz), `error` (ölçüm yapılamadı: docker/konteyner hatası vb.; **kayıp sayılmaz**).
+
+**Eşleştirme:** port satırı zamanı T, `interval_sec`=I ise pencere `[T-I, T)`. Pencereye düşen ping'lerin ortalama RTT'si `latency_ms`, kayıp oranı `e2e_loss_percent` olur. Şu durumlarda alanlar **boş kalır** (tahmin/interpolasyon yok): ping deneyi aynı `experiment_id`'ye sahip değil; <3 geçerli deneme; pencere kenarları dahil >2,5 sn boşluk; pencerede `error` satırı; birden çok ping çalışması karışıyor; hücre zaten dolu. Nedeni `e2e_match`, kullanılan deneme sayısı `e2e_probes` sütunundadır (Aşama 10'da kalite süzgeci için). Uçtan uca değer yola aittir: aynı turdaki tüm portlar aynı değeri alır.
+
+`declared_load_mbps` bu modüllerce üretilmez/değiştirilmez; operatörün bildirdiği yüktür, ölçüm değildir. Girdi CSV'leri değiştirilmez; çıktı dosyası varsa işlem reddedilir.
+
+```bash
+# 1) Salt okunur ön kontrol (ping GÖNDERMEZ)
+python3 -m utils.e2e_ping_collector check --gns3-file gns3/Smart_SDN_MultiAgent_v2_Work.gns3 --src-node AlpineLinux-1 --dst-ip <ALPINE2_IP>
+# 2) Port toplama ile AYNI deney kimliği ve AYNI makinede (aynı saat):
+python3 -m utils.e2e_ping_collector run --experiment-id <ID> --gns3-file gns3/Smart_SDN_MultiAgent_v2_Work.gns3 --src-node AlpineLinux-1 --dst-ip <ALPINE2_IP> --duration 300 -o datasets/e2e_ping_<ID>.csv
+# 3) Eşleştirme (yeni dosya yazar)
+python3 -m utils.e2e_matcher datasets/<PORT>.csv datasets/e2e_ping_<ID>.csv -o datasets/<PORT>_e2e.csv
+```
+
+Testler: `python3 -m unittest -v tests.test_e2e_ping_offline`
+
+### 6.1 LOAD deney sürücüsü (`utils/load_experiment.py`, hazır; gerçek ağda HENÜZ çalıştırılmadı)
+
+A1 → A2 arasında hız sınırlı (`nc`, varsayılan 2 Mbps bildirilen) 60 sn'lik TCP yükü; 15 sn önce / 15 sn sonra uçtan uca ping; A1 `eth0` TX ve A2 `eth0` RX sayaçlarıyla yükün gerçekten oluştuğunun doğrulanması; UTC zaman kaydı; anormallikte (duraksama, Controller bayatlaması/edge_count düşmesi, ping hataları, yüksek yük) güvenli durdurma. Controller `SDN_DATASET_EXPERIMENT`, `SDN_DATASET_PATH`, `SDN_DATASET_LOAD_MBPS` ile BU deney için başlatılmamışsa ön kontrol deneyi başlatmaz.
+
+```bash
+python3 -m utils.load_experiment plan        # komutları yazdırır, hiçbir şey çalıştırmaz
+python3 -m utils.load_experiment preflight   # salt okunur kontroller
+python3 -m utils.load_experiment run --confirm
+```
+Çıktılar: `e2e_ping_<id>.csv`, `<id>_sayac.csv`, `<id>_ozet.json`, (yalnız doğrulama geçerse) `annotations_<id>.csv`. Testler: `python3 -m unittest -v tests.test_load_experiment_offline`
+
+## 7. Nihai ağ düzeyi veri seti (30 Kasım 2026)
+
+Önceki bölümlerdeki 24 Kasım birleşik port veri seti (6373 satır) tarihsel çıktıdır. Ek deneylerle (§6'daki araçlar dahil; bu araçlarla `s98_load_*` LOAD deneyleri gerçek ağda çalıştırılmıştır) nihai **ağ düzeyi** veri seti üretilmiştir:
+
+`port ölçümleri (birleştirilmiş, 15.282 satır)` → `5 sn UTC pencereleri, ağ düzeyi aday (260 gözlem)` → `en az 50 port koşulu, 2 gözlem elendi` → **`stage9_ag_duzeyi_final.csv` (258 gözlem, 11 deney)**
+
+| Sınıf | Gözlem | Oran | Deney oturumları |
+|:--|--:|--:|:--|
+| NORMAL | 189 | %73,3 | `stage9_normal_t1` (71), `normal_t2` (48), `normal_t3` (70) |
+| LOAD | 27 | %10,5 | `stage9_load_t2` (10, hafif VPCS yükü), `s98_load_t3_retry2` (3, 1 Mbps), `s98_load_t4` (3, 2 Mbps), `s98_load_t5` (11, 2 Mbps) |
+| CONGESTION | 32 | %12,4 | `stage9_congestion_t1` (21), `congestion_t3` (11) |
+| FAILURE | 10 | %3,9 | `stage9_failure_t1` (5), `failure_t3_retry1` (5) |
+| **Toplam** | **258** | | **11 deney** |
+
+Sütunlar (13): `experiment_id, window_start_utc, label, port_count, switch_count, active_port_count, sum_rx_mbps, sum_tx_mbps, max_rx_mbps, max_tx_mbps, max_port_throughput_mbps, link_down_port_count, admin_down_port_count`.
+
+| Dosya | Rol |
+|:--|:--|
+| `stage9_ag_duzeyi_final.csv`, `stage9_final_kalite_raporu.txt` | Nihai çıktılar |
+| `stage9_ag_duzeyi_aday.csv`, `stage9_birlesik_aday_v2.csv`, `stage9_load_etiketli_aday.csv`, `congestion_t3_confirmed_labeled.csv`, `failure_t3_retry1_failure_labeled_2.csv` | Ara çıktılar (süreç belgesi) |
+| `annotations_s98_load_t3_retry2.csv`, `annotations_s98_load_t4.csv`, `annotations_s98_load_t5.csv` | LOAD etiket kanıtları |
+
+**Deney kanıtları:** FAILURE (`failure_t3_retry1`): 150 ping, 142 yanıt, 8 kayıp (%5,33); bağlantı kapalıyken aktif bağlantı 3 / aktif recovery oturumu 1 / alternatif yol 1; açıldıktan sonra aktif bağlantı 4 / oturum 0 / tamamlanan failback 1. CONGESTION: 2 Mbps `tc` TBF sınırı ve `tc` düşen paket kayıtları (`congestion_t3`: 108 düşen paket).
+
+**Sınırlamalar:**
+- Sınıflar dengeli değildir (NORMAL baskın); FAILURE yalnızca 10 gözlem ve 2 deneyden oluşur.
+- Gözlemler aynı deneyden gelen zaman pencereleridir, bağımsız değildir; değerlendirmede deney bazlı ayrım gerekir.
+- `latency_ms` ve `e2e_loss_percent` port düzeyinde boş olduğundan özelliklere alınmamıştır.
+- Etiket deney düzeyindedir; CONGESTION etiketi her portun ayrı ayrı tıkandığını kanıtlamaz.
+- Bozuk `s98_load_t3_port.csv` ve ham deney kayıtları veri setine alınmamıştır.
+- Model eğitilmemiştir; başarı ölçütü yoktur. Aşama 10 başlamamıştır.

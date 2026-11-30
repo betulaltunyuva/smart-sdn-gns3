@@ -11,7 +11,9 @@ Smart SDN, bir omurga bağlantısı arızalandığında bunu Controller'ın otom
 
 > **Dürüst özet.** Mekanizma (arıza onayı, alternatif yol, akış kurulumu, failback) çalışmaktadır ve canlı olarak gösterilmiştir. Aşama 8'de yapılan 12 ölçümlü deneyde ise sonuçlar karışıktır: 6 deney analiz programının ölçütlerine göre `BASARILI`, 6 deney `BASARISIZ` bulunmuştur; bir normal ağ denemesinde %64, bir bağlantı kopması denemesinde %70 paket kaybı yaşanmıştır. Ayrıntılar [Aşama 8 bölümünde](#16-aşama-8-performans-deneyleri) ve [sonuç raporunda](deneyler/ASAMA_8_SONUC_RAPORU.md) yer alır.
 >
-> **Güncel durum (24 Kasım 2026).** Aşama 9 kapsamında dört ağ durumu (NORMAL, LOAD, CONGESTION, FAILURE) için 6373 kayıtlık etiketli bir port-metrik veri seti toplanmıştır ([bölüm 19](#19-bu-hafta-aşama-8-özeti-ve-aşama-9-veri-toplama)). Bu veri seti henüz bir model eğitmek için yeterli değildir; **yapay zekâ modeli eğitilmemiş, Aşama 10'a geçilmemiştir.**
+> **Güncel durum (30 Kasım 2026).** Aşama 9 ağ düzeyi veri seti hazırlandı: 258 gözlem, 11 deney (NORMAL 189, LOAD 27, CONGESTION 32, FAILURE 10); sınıflar dengeli değildir ve model eğitilmemiştir ([bölüm 19.6](#196-aşama-9-nihai-ağ-düzeyi-veri-seti-30-kasım-2026-haftası)).
+>
+> **Önceki durum (24 Kasım 2026).** Aşama 9 kapsamında dört ağ durumu (NORMAL, LOAD, CONGESTION, FAILURE) için 6373 kayıtlık etiketli bir port-metrik veri seti toplanmıştır ([bölüm 19](#19-bu-hafta-aşama-8-özeti-ve-aşama-9-veri-toplama)). Bu veri seti henüz bir model eğitmek için yeterli değildir; **yapay zekâ modeli eğitilmemiş, Aşama 10'a geçilmemiştir.**
 
 ---
 
@@ -589,6 +591,37 @@ Birleştirilmiş dosya: [`datasets/stage9_birlesik_etiketli.csv`](datasets/stage
 - **Başlanmayan:** Aşama 10–12 (bkz. [bölüm 21](#21-gelecek-geliştirmeler)).
 
 Teknik rapor: [`deneyler/ASAMA_9_VERI_SETI_RAPORU.md`](deneyler/ASAMA_9_VERI_SETI_RAPORU.md). Haftalık özet: [`HAFTALIK_GELISME.md`](HAFTALIK_GELISME.md). Sunum metni: [`deneyler/ASAMA_8_9_HAFTALIK_SUNUM_OZETI.md`](deneyler/ASAMA_8_9_HAFTALIK_SUNUM_OZETI.md).
+
+### 19.6 Aşama 9 nihai ağ düzeyi veri seti (30 Kasım 2026 haftası)
+
+24 Kasım'daki ilk veri seti (§19.3, 6373 port satırı) tek oturumlu sınıflar içeriyordu. 25–30 Kasım arasında GNS3 üzerindeki gerçek SDN ağında NORMAL, LOAD, CONGESTION ve FAILURE deneyleri tekrarlandı ve ağ düzeyinde nihai bir veri seti üretildi. `datasets/stage9_birlesik_etiketli.csv` tarihsel çıktı olarak korunmuştur; aşağıdaki veri seti onun yerine geçen yeni, ağ düzeyinde bir çıktıdır.
+
+**Eklenen deneyler**
+
+- **LOAD:** `nc` ile kontrollü TCP yükü, bildirilen 1 Mbps (`s98_load_t3_retry2`) ve 2 Mbps (`s98_load_t4`, `s98_load_t5`). `s98_load_t5` için sayaçlarla ölçülen A1 TX / A2 RX = 1,966 Mbps. Yük kanıtı `annotations_s98_load_*.csv` dosyalarındadır.
+- **CONGESTION:** OVS bağlantısında 2 Mbps `tc` TBF sınırı; `congestion_t3` deneyinde `tc` istatistiğinde 108 düşen paket kaydedildi, ping kaybı 0/65 oldu. Sıkışıklık koşulu `tc` kayıtlarıyla doğrulandı.
+- **FAILURE (`failure_t3_retry1`):** switch bağlantısı kesildi, alternatif yol etkinleştirildi, bağlantı açılınca failback tamamlandı. 150 ping gönderildi, 142 yanıt alındı, **8 paket kayboldu (%5,33)**. Bağlantı kapalıyken state kopyasında aktif bağlantı sayısı 3, aktif recovery oturumu 1, `ALTERNATIVE_PATH` olayı 1; bağlantı açıldıktan sonra aktif bağlantı 4, aktif recovery oturumu 0, tamamlanan failback 1.
+
+**Veri hazırlama:** port düzeyi ölçümler birleştirildi (15.282 satır) → 5 saniyelik UTC pencereleriyle ağ düzeyi aday veri seti (260 gözlem) → port kapsamı en az 50 olmayan 2 gözlem çıkarıldı (`stage9_congestion_t1`, port=30) → **258 gözlem, 11 deney oturumu**. Bozuk `s98_load_t3_port.csv` ve başarısız/doğrulanmamış deneme kayıtları veri setine alınmadı.
+
+| Sınıf | Gözlem | Oran |
+|:--|--:|--:|
+| NORMAL | 189 | %73,3 |
+| LOAD | 27 | %10,5 |
+| CONGESTION | 32 | %12,4 |
+| FAILURE | 10 | %3,9 |
+| **Toplam** | **258** | |
+
+Nihai dosyalar: [`datasets/stage9_ag_duzeyi_final.csv`](datasets/stage9_ag_duzeyi_final.csv) (13 sütun) ve [`datasets/stage9_final_kalite_raporu.txt`](datasets/stage9_final_kalite_raporu.txt). Ara çıktılar ve etiket kanıtları `datasets/` içindedir.
+
+**Sınırlamalar (önemli)**
+
+- Veri seti **dengeli değildir**: NORMAL sınıfı yaklaşık %73,3 ile baskındır; FAILURE yalnızca 10 gözlem ve 2 deney oturumundan (`stage9_failure_t1`, `failure_t3_retry1`) oluşur.
+- Gözlemler bağımsız değildir; aynı deneyden gelen ardışık 5 sn'lik pencerelerdir. Model değerlendirmesinde pencere bazlı rastgele bölme yerine **deney bazlı ayrım** gerekir.
+- `latency_ms` ve `e2e_loss_percent` port düzeyi veri setinde boştur; bu nedenle nihai özelliklere alınmamıştır.
+- Etiketler deney düzeyindedir. CONGESTION etiketi, her portun ayrı ayrı tıkandığını kanıtlamaz; yalnızca ilgili deney aralığında sıkışıklık koşulunun uygulandığını gösterir.
+- `experiment_id` ve etiket kaynağı model özelliği olarak kullanılmamalıdır.
+- **Henüz hiçbir makine öğrenmesi modeli eğitilmemiştir;** doğruluk, F1 vb. bir başarı ölçütü yoktur. Aşama 10'a geçilmemiştir; veri seti Aşama 10 için hazırlanmıştır.
 
 ## 20. Bilinen sorunlar ve sınırlamalar
 
