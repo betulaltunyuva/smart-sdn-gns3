@@ -425,6 +425,29 @@ Kod, ham veri ve raporlardan doğrulananlar:
 | `controller.log` zaman damgası taşımıyor; FAILURE penceresindeki Recovery olayları kesin eşlenemedi | Kesintisiz iletişim iddia edilmedi; olay-zaman eşlemesi ileriki çalışma |
 | LLDP topoloji kararsızlığı (Aşama 8'den devam) | Açık sorun; günlükte yeniden `NO_ALTERNATIVE_PATH` kayıtları görüldü |
 
+## 30 Kasım 2026 haftası | Aşama 9: nihai veri seti
+
+> Bu bölüm, 23–24 Kasım bölümünde anlatılan ilk veri setinin devamıdır; önceki haftalar değiştirilmemiştir. Model eğitimi yapılmamıştır, Aşama 10'a geçilmemiştir.
+
+1. **Deneylerin sürdürülmesi:** GNS3 üzerindeki gerçek SDN ağında NORMAL (`normal_t2`, `normal_t3`), LOAD (`s98_load_t3_retry2`, `s98_load_t4`, `s98_load_t5`), CONGESTION (`congestion_t3`) ve FAILURE (`failure_t3_retry1`) deneyleri yürütüldü.
+2. **Kayıtlar:** her deneyde ping çıktıları, trafik sayaçları (`*_ozet.json`) ve Controller port ölçümleri kaydedildi.
+3. **Kurtarma ve failback doğrulaması:** `failure_t3_retry1`: 150 ping, 142 yanıt, 8 kayıp (%5,33). Bağlantı kapalıyken aktif bağlantı 3, aktif recovery oturumu 1, etkinleştirilen alternatif yol 1; bağlantı açılınca aktif bağlantı 4, oturum 0, tamamlanan failback 1. CONGESTION'da 2 Mbps `tc` sınırı ve `tc` düşen paket kayıtları (108) ile koşul doğrulandı.
+4. **Etiketleme:** etiketler deney zamanlarına göre verildi; LOAD için sayaçla doğrulanmış yük kanıtı (`annotations_s98_load_*.csv`) kullanıldı.
+5. **Dışlananlar:** bozuk `s98_load_t3_port.csv` ve doğrulanmamış/başarısız deneme kayıtları veri setine alınmadı.
+6. **Port birleştirme:** port düzeyi ölçümler birleştirildi (15.282 satır).
+7. **Zaman pencereleri:** 5 saniyelik UTC pencereleriyle ağ düzeyi aday veri seti oluşturuldu (260 gözlem).
+8. **Nihai veri seti:** port kapsamı yetersiz 2 gözlem çıkarıldı → **258 gözlem, 11 deney** (`datasets/stage9_ag_duzeyi_final.csv`).
+9. **Kalite ve dengesizlik kontrolü:** boş/geçersiz değer ve tekrarlanan gözlem yok; ancak NORMAL %73,3 (189), LOAD 27, CONGESTION 32, FAILURE 10. Veri seti dengeli değildir; gözlemler aynı deneylerin zaman pencereleridir (bağımsız değil); gecikme ve uçtan uca kayıp sütunları boş olduğundan özellik yapılmadı; CONGESTION etiketi deney düzeyindedir ve her portun tıkandığını kanıtlamaz.
+10. **Aşama 10 hazırlığı:** veri seti Aşama 10 için hazır hâle getirildi; **model eğitimi henüz başlamadı** ve herhangi bir doğruluk/F1 sonucu yoktur.
+
+| Sınıf | Gözlem |
+|:--|--:|
+| NORMAL | 189 |
+| LOAD | 27 |
+| CONGESTION | 32 |
+| FAILURE | 10 |
+| **Toplam** | **258** |
+
 ## Karşılaşılan sorunlar ve uygulanan çözüm adımları (Aşama 8)
 
 | Sorun | Kanıt | Uygulanan adım / durum |
