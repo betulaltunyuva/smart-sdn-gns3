@@ -1,0 +1,29 @@
+STAGE 9 - NIHAI VERI SETI KALITE RAPORU
+=============================================
+Kaynak veri: datasets/stage9_ag_duzeyi_aday.csv
+Nihai veri: datasets/stage9_ag_duzeyi_final.csv
+Baslangic gozlem sayisi: 260
+Nihai gozlem sayisi: 258
+Yetersiz port kapsami nedeniyle elenen: 2
+Minimum port sayisi: 50
+Bagimsiz deney oturumu sayisi: 11
+
+SINIF DAGILIMI:
+CONGESTION: 32
+FAILURE: 10
+LOAD: 27
+NORMAL: 189
+
+ELENEN GOZLEMLER:
+stage9_congestion_t1 | 2026-11-24T10:02:15Z | port=30
+stage9_congestion_t1 | 2026-11-24T10:02:20Z | port=30
+
+METODOLOJI:
+- Veriler gercek GNS3/SDN deneylerinden elde edilmistir.
+- Port olcumleri 5 saniyelik UTC pencerelerinde birlestirilmistir.
+- Etiketler deney duzeyindeki ag durumunu temsil eder.
+- En az 50 port bulunan pencereler korunmustur.
+- Eksik gecikme ve e2e kayip sutunlari model girdisi yapilmamistir.
+- Deneyler arasinda bagimsizlik sinirlidir.
+- Model degerlendirmesinde deney bazli ayrim gereklidir.
+- Sinif dengesi ve genelleme basarisi henuz garanti edilmez.

@@ -1,0 +1,2 @@
+experiment_id,start_utc,end_utc,label,evidence_type,evidence_note
+s98_load_t3_retry2,2026-11-30T15:15:45.655Z,2026-11-30T15:16:06.287Z,LOAD,traffic_generator,"nc TCP, bildirilen 1.00 Mbps; olculen A1 TX 0.946 Mbps, A2 RX 0.946 Mbps (sayac); tikaniklik kaniti yok"
