@@ -1,0 +1,139 @@
+{
+  "experiment_id": "s98_load_t4",
+  "declared_load_mbps": 2.0,
+  "config": {
+    "duration_sec": 20,
+    "pre_sec": 15,
+    "post_sec": 15,
+    "chunk_bytes": 25000,
+    "period_sec": 0.1,
+    "dst_ip": "10.0.0.102",
+    "port": 5001
+  },
+  "preflight": [
+    [
+      "OK",
+      "A1 konteyner çalışıyor (GNS3.AlpineLinux-1.f281cd99-94ce-4bb7-aa2f-347e96ba6b32)"
+    ],
+    [
+      "OK",
+      "A2 konteyner çalışıyor (GNS3.AlpineLinux-2.f281cd99-94ce-4bb7-aa2f-347e96ba6b32)"
+    ],
+    [
+      "OK",
+      "A2 eth0 IP = 10.0.0.102"
+    ],
+    [
+      "OK",
+      "A1 üzerinde çalışan (canlı) nc yok"
+    ],
+    [
+      "OK",
+      "A1 eth0 sayaçları okunabiliyor"
+    ],
+    [
+      "OK",
+      "A2 üzerinde çalışan (canlı) nc yok"
+    ],
+    [
+      "OK",
+      "A2 eth0 sayaçları okunabiliyor"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/e2e_ping_s98_load_t4.csv"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/s98_load_t4_sayac.csv"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/s98_load_t4_ozet.json"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/annotations_s98_load_t4.csv"
+    ],
+    [
+      "OK",
+      "Controller (pid 34964) dataset ortamı uyuşuyor"
+    ],
+    [
+      "OK",
+      "Controller ONLINE, 4 switch, edge_count=4 10 sn kararlı"
+    ],
+    [
+      "OK",
+      "yük ortalaması 1.97 <= 6.0"
+    ]
+  ],
+  "aborted": false,
+  "abort_reason": null,
+  "started": true,
+  "ping_start_utc": "2026-11-30T15:18:44.593Z",
+  "load_start_utc": "2026-11-30T15:19:00.907Z",
+  "load_end_utc": "2026-11-30T15:19:21.659Z",
+  "sender_rc": 0,
+  "ping_end_utc": "2026-11-30T15:19:37.655Z",
+  "slots_skipped": 0,
+  "cleanup_no_nc_left": true,
+  "sender_wall_sec": 20.752,
+  "measured_a1_tx_mbps": 1.9292,
+  "measured_a2_rx_mbps": 1.9294,
+  "a1_tx_bytes": 5004402,
+  "a2_rx_bytes": 5004822,
+  "a1_tx_packets": 3465,
+  "a2_rx_packets": 3472,
+  "load_interval_mbps_min": 1.8871,
+  "load_interval_mbps_max": 2.0773,
+  "ping": {
+    "pre": {
+      "reply": 16,
+      "loss": 0,
+      "error": 0,
+      "loss_percent": 0.0,
+      "rtt_mean_ms": 5.9407499999999995,
+      "rtt_p95_ms": 18.737,
+      "rtt_max_ms": 18.737
+    },
+    "load": {
+      "reply": 22,
+      "loss": 0,
+      "error": 0,
+      "loss_percent": 0.0,
+      "rtt_mean_ms": 5.092363636363636,
+      "rtt_p95_ms": 6.498,
+      "rtt_max_ms": 8.753
+    },
+    "post": {
+      "reply": 16,
+      "loss": 0,
+      "error": 0,
+      "loss_percent": 0.0,
+      "rtt_mean_ms": 5.0553125,
+      "rtt_p95_ms": 7.063,
+      "rtt_max_ms": 7.063
+    }
+  },
+  "port_stats": {
+    "available": true,
+    "rows": 236,
+    "max_port_median_throughput_mbps": 1.986362,
+    "max_port": "183501190369094/17",
+    "declared_values_in_csv": [
+      "2.000000"
+    ],
+    "declared_matches": true
+  },
+  "port_stats_vs_measured_ratio": 1.03,
+  "load_verified": true,
+  "verdict": {
+    "rate_within_tolerance": true,
+    "rx_matches_tx": true,
+    "no_stall_during_load": true,
+    "port_stats_consistent": true,
+    "declared_load_in_port_csv": true
+  },
+  "annotation_written": true
+}

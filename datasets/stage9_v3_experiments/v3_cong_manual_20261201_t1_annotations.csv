@@ -1,0 +1,2 @@
+experiment_id,start_utc,end_utc,label,evidence_type,evidence_note
+v3_cong_manual_20261201_t1,2026-12-01T11:05:22Z,2026-12-01T11:06:16Z,CONGESTION,drop_counters,Kontrollu TBF trafik kisitlamasi; tc dropped=119.

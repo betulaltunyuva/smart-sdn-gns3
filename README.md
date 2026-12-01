@@ -11,7 +11,9 @@ Smart SDN, bir omurga bağlantısı arızalandığında bunu Controller'ın otom
 
 > **Dürüst özet.** Mekanizma (arıza onayı, alternatif yol, akış kurulumu, failback) çalışmaktadır ve canlı olarak gösterilmiştir. Aşama 8'de yapılan 12 ölçümlü deneyde ise sonuçlar karışıktır: 6 deney analiz programının ölçütlerine göre `BASARILI`, 6 deney `BASARISIZ` bulunmuştur; bir normal ağ denemesinde %64, bir bağlantı kopması denemesinde %70 paket kaybı yaşanmıştır. Ayrıntılar [Aşama 8 bölümünde](#16-aşama-8-performans-deneyleri) ve [sonuç raporunda](deneyler/ASAMA_8_SONUC_RAPORU.md) yer alır.
 >
-> **Güncel durum (30 Kasım 2026).** Aşama 9 ağ düzeyi veri seti hazırlandı: 258 gözlem, 11 deney (NORMAL 189, LOAD 27, CONGESTION 32, FAILURE 10); sınıflar dengeli değildir ve model eğitilmemiştir ([bölüm 19.6](#196-aşama-9-nihai-ağ-düzeyi-veri-seti-30-kasım-2026-haftası)).
+> **Güncel durum (1 Aralık 2026).** **Aşama 9 veri toplama çalışmaları tamamlandı.** Güncel veri seti [`datasets/stage9_ag_duzeyi_v3.csv`](datasets/stage9_ag_duzeyi_v3.csv): **441 gözlem, 23 deney** (NORMAL 280, LOAD 53, CONGESTION 72, FAILURE 36). Sınıflar hâlâ dengesizdir (NORMAL %63,5; FAILURE %8,2) ve gözlemler bağımsız değildir ([bölüm 19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026)). **Aşama 10 henüz başlamamıştır; model eğitilmemiştir.**
+>
+> **Önceki nihai sürüm (30 Kasım 2026, tarihsel).** Aşama 9 ağ düzeyi veri seti hazırlandı: 258 gözlem, 11 deney (NORMAL 189, LOAD 27, CONGESTION 32, FAILURE 10); sınıflar dengeli değildir ve model eğitilmemiştir ([bölüm 19.6](#196-aşama-9-nihai-ağ-düzeyi-veri-seti-30-kasım-2026-haftası)).
 >
 > **Önceki durum (24 Kasım 2026).** Aşama 9 kapsamında dört ağ durumu (NORMAL, LOAD, CONGESTION, FAILURE) için 6373 kayıtlık etiketli bir port-metrik veri seti toplanmıştır ([bölüm 19](#19-bu-hafta-aşama-8-özeti-ve-aşama-9-veri-toplama)). Bu veri seti henüz bir model eğitmek için yeterli değildir; **yapay zekâ modeli eğitilmemiş, Aşama 10'a geçilmemiştir.**
 
@@ -556,6 +558,8 @@ SDN_DATASET=1 SDN_DATASET_EXPERIMENT=normal_t1 SDN_DATASET_LABEL=UNKNOWN ./start
 
 ### 19.3 Dört sınıflı veri seti
 
+> **Not (1 Aralık 2026):** Bu bölüm ilk, port düzeyi veri setini (6373 satır, 24 Kasım) anlatır ve tarihsel kayıt olarak korunur. **Güncel veri seti** `datasets/stage9_ag_duzeyi_v3.csv`'dir (441 gözlem, 23 deney); bkz. [§19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026). Önceki nihai sürüm (258 gözlem) için bkz. §19.6.
+
 Birleştirilmiş dosya: [`datasets/stage9_birlesik_etiketli.csv`](datasets/stage9_birlesik_etiketli.csv) (≈1,4 MB; 6373 satır, 31 sütun, 4 Open vSwitch). Sayılar dosyadan yeniden hesaplanarak doğrulanmıştır.
 
 | Senaryo | Kayıt | Deney kimliği | Uygulanan koşul ve gözlem |
@@ -594,6 +598,8 @@ Teknik rapor: [`deneyler/ASAMA_9_VERI_SETI_RAPORU.md`](deneyler/ASAMA_9_VERI_SET
 
 ### 19.6 Aşama 9 nihai ağ düzeyi veri seti (30 Kasım 2026 haftası)
 
+> **Not (1 Aralık 2026):** Bu bölümdeki 258 gözlemli veri seti *önceki* nihai sürümdür ve v3'ün ilk 258 satırı olarak aynen korunmuştur. Güncel sürüm 441 gözlemli v3'tür: bkz. [§19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026).
+
 24 Kasım'daki ilk veri seti (§19.3, 6373 port satırı) tek oturumlu sınıflar içeriyordu. 25–30 Kasım arasında GNS3 üzerindeki gerçek SDN ağında NORMAL, LOAD, CONGESTION ve FAILURE deneyleri tekrarlandı ve ağ düzeyinde nihai bir veri seti üretildi. `datasets/stage9_birlesik_etiketli.csv` tarihsel çıktı olarak korunmuştur; aşağıdaki veri seti onun yerine geçen yeni, ağ düzeyinde bir çıktıdır.
 
 **Eklenen deneyler**
@@ -623,6 +629,66 @@ Nihai dosyalar: [`datasets/stage9_ag_duzeyi_final.csv`](datasets/stage9_ag_duzey
 - `experiment_id` ve etiket kaynağı model özelliği olarak kullanılmamalıdır.
 - **Henüz hiçbir makine öğrenmesi modeli eğitilmemiştir;** doğruluk, F1 vb. bir başarı ölçütü yoktur. Aşama 10'a geçilmemiştir; veri seti Aşama 10 için hazırlanmıştır.
 
+### 19.7 Aşama 9 v3 — Genişletilmiş Ağ Durumu Veri Seti (1 Aralık 2026)
+
+> **Güncel veri seti bu bölümdeki `datasets/stage9_ag_duzeyi_v3.csv` dosyasıdır (441 gözlem, 23 deney).** Üç sürüm birbirine karıştırılmamalıdır: **6373** satır = ilk port düzeyi veri seti (24 Kasım, §19.3); **258** gözlem = önceki nihai ağ düzeyi sürüm (§19.6, `stage9_ag_duzeyi_final.csv`); **441** gözlem = güncel v3. Eski dosyalar tarihsel kayıt olarak korunmuştur; v3'ün ilk 258 satırı `stage9_ag_duzeyi_final.csv` ile birebir aynıdır (doğrulandı).
+
+**Neden genişletildi?** 258 gözlemli sürümde FAILURE yalnızca 10 gözlem ve 2 deneyden, CONGESTION 2 deneyden oluşuyordu. 1 Aralık 2026'da yeni deneylerle her sınıfa ek bağımsız deney oturumları eklendi. **Aşama 9'un veri toplama çalışmaları tamamlanmıştır; Aşama 10 henüz başlamamıştır, model eğitilmemiştir.**
+
+**1 Aralık 2026 deneyleri** (GNS3 üzerindeki gerçek ağ; kayıtlar [`datasets/stage9_v3_experiments/`](datasets/stage9_v3_experiments/) altındadır)
+
+| Sınıf | Deney | Koşul ve doğrulanan kanıt | Gözlem |
+|:--|:--|:--|--:|
+| NORMAL | `v3_normal_t1`, `v3_normal_t2` | Arıza/yük/`tc` yok; uçtan uca ping kayıtlarında 174/175 ve 290/291 yanıt (her birinde 1 `error` satırı) | 33 + 58 |
+| LOAD | `v3_load_t1` | `nc` TCP, bildirilen 3,0 Mbps; sayaçla ölçülen A1 TX **2,881 Mbps**, A2 RX 2,881 Mbps; yük sırasında ping kaybı %0 | 16 |
+| LOAD | `v3_load_t3` | bildirilen 3,5 Mbps; ölçülen A1 TX **3,385 Mbps**, A2 RX 3,385 Mbps; ping kaybı %0 | 10 |
+| CONGESTION | `v3_cong_manual_20261201_t1` / `t2` / `t3` / `t4` | OVS ISL arayüzünde `tc` TBF sınırı **1 / 1,5 / 3 / 0,5 Mbps**; `tc` düşen paket **119 / 117 / 93 / 124**; ping 100/100 yanıt (%0 kayıp) ancak ortalama RTT yaklaşık 86 / 65 / 47 / 146 ms (asgari ≈2 ms) | 4 x 10 |
+| FAILURE | `v3_fail_manual_20261201_t1` / `t2` / `t3` / `t4` | GNS3'te farklı switch bağlantılarına elle Suspend/Resume; her birinde Controller `LINK_FAILURE confirmed` ve `LINK_UP` kaydı | 4 / 5 / 6 / 11 |
+
+- **CONGESTION doğrulaması (kaynak dosyalardan):** `*_tc_sonra.txt` dosyalarında TBF `dropped` sayaçları ve `*_tc_temizlik.txt` dosyalarında deney sonunda yalnızca varsayılan `fq_codel` kuyruğunun kaldığı (TBF/prio kuralı kalmadı, ağ ayarı geri yüklendi) görülür. Ping çıktılarında paket kaybı yoktur; sıkışıklık kuyruk gecikmesi ve `tc` düşmeleriyle kanıtlanır. Deneylerde iki yönlü trafik uygulandığı bildirilmiştir; ancak `*_trafik.txt` dosyaları yalnızca `Terminated` içerdiğinden **trafik yönleri kayıt dosyalarından bağımsız olarak doğrulanamamıştır.**
+- **LOAD:** 4 Mbps denemesi (`v3_load_t2`, iki deneme) ve 3 Mbps'lik ilk deneme sistem kaynaklı nedenlerle durdu (`host_stall` ve `controller: edge_count=0`); `load_verified=False`, anotasyon yazılmadı, **veri setine alınmadı**. Özetleri `stage9_v3_experiments/failed_attempts/` altındadır.
+- **FAILURE — aktif yoldaki ve aktif yolda olmayan arızalar ayrıdır:**
+
+| Deney | Kesilen bağlantı (kısaltılmış DPID:port) | Aktif trafik yolunda mı? | Sonuç |
+|:--|:--|:--|:--|
+| `t1` | `a6e4…:17 ↔ ee18…:4` | **Evet** | `ALTERNATIVE_PATH` + `PATH_ACTIVE` (3 sıçramalı yol); ping 150 gönderildi, 140 yanıt, **%6 kayıp**; bağlantı açılınca `FAILBACK_PENDING → START → COMPLETE` |
+| `t2` | `2ee9…:6 ↔ a6e4…:4` | Hayır | `RECOVERY SKIPPED reason=no_affected_host_traffic`; ping 150/150 (%0 kayıp); `LINK_UP` ile bağlantı geri geldi; recovery/failback **uygulanmadı** |
+| `t3` | `c2e2…:7 ↔ ee18…:6` | Hayır | `RECOVERY SKIPPED` (aynı neden); ping 150/150 (%0); `LINK_UP`; recovery/failback uygulanmadı |
+| `t4` | `a6e4…:17 ↔ ee18…:4` | **Evet** | `PATH_ACTIVE`; ping 180 gönderildi, 171 yanıt, **%5 kayıp**; `FAILBACK_COMPLETE` |
+
+  Recovery ve failback yalnızca `t1` ve `t4`'te gerçekleşmiştir; `t2` ve `t3` için başarılı recovery iddia edilmemektedir (kurtarılacak aktif trafik yoktu). Kayıp azalmasının Recovery Agent'a atfı bu verilerle kanıtlanamaz.
+
+**Veri seti:** [`datasets/stage9_ag_duzeyi_v3.csv`](datasets/stage9_ag_duzeyi_v3.csv) · kalite raporu [`datasets/stage9_v3_kalite_raporu.txt`](datasets/stage9_v3_kalite_raporu.txt) · teknik ayrıntı [`datasets/README.md` §8](datasets/README.md)
+
+- **Amaç:** Aşama 10'daki olası anomali/AI ajanı için ağ durumu sınıflandırma verisi.
+- **Dört sınıf:** NORMAL, LOAD, CONGESTION, FAILURE.
+- **Boyut:** 441 gözlem, 23 deney oturumu (11 eski + 12 yeni), 13 sütun.
+- **Sütunlar:** `experiment_id, window_start_utc, label, port_count, switch_count, active_port_count, sum_rx_mbps, sum_tx_mbps, max_rx_mbps, max_tx_mbps, max_port_throughput_mbps, link_down_port_count, admin_down_port_count` (`experiment_id` ve `label` model özelliği değildir).
+- **Zaman penceresi:** port ölçümleri 5 saniyelik UTC pencerelerinde ağ düzeyine toplanır (4 switch, 59 port).
+- **Etiketleme:** deney zaman aralığına göre (`annotations_*.csv`, `*_annotations.csv`); etiket yalnızca kayıtlı kanıtla verilir (LOAD: sayaç, CONGESTION: `tc` düşmeleri + gecikme, FAILURE: Controller `LINK_FAILURE`/`LINK_UP`, NORMAL: arıza/yük yok).
+
+| Sınıf | Gözlem | Oran | Deney |
+|:--|--:|--:|--:|
+| NORMAL | 280 | %63,5 | 5 |
+| LOAD | 53 | %12,0 | 6 |
+| CONGESTION | 72 | %16,3 | 6 |
+| FAILURE | 36 | %8,2 | 6 |
+| **Toplam** | **441** | | **23** |
+
+**Doğrulama (1 Aralık 2026, CSV'den yeniden hesaplanarak):** 441 satır / 23 deney / 13 sütun; boş, NaN, sonsuz veya negatif değer yok; tekrarlanan satır ve tekrarlanan (deney, pencere) çifti yok; tüm pencereler 5 sn'ye hizalı; her deneyde tek etiket; her satırda 4 switch, 59 port; ilk 258 satır eski dosyayla birebir aynı. 183 yeni satırın port toplamları, `max_*` ve `link_down`/`admin_down` sayıları **ham port CSV kayıtlarından bağımsız olarak yeniden hesaplanmış, 0 uyuşmazlık bulunmuştur**.
+
+**Sınırlamalar (önemli)**
+
+- **Sınıflar dengesizdir:** NORMAL %63,5 çoğunluktadır, FAILURE yalnızca %8,2'dir. Veri yapay olarak çoğaltılmamış, silinerek dengelenmemiş, SMOTE uygulanmamıştır; dengesizlikle başa çıkma Aşama 10 kapsamındadır.
+- **Gözlemler bağımsız değildir:** aynı deneyin ardışık 5 sn'lik pencereleridir. Model değerlendirmesinde pencere bazlı rastgele bölme yerine **deney bazlı** (ör. deney kimliğine göre) eğitim/test ayrımı gerekir; bağımsız birim 23 deneydir.
+- **FAILURE etiketi port durumunda görünmez:** GNS3 Suspend sırasında OVS portları `link_up=1`/`admin_up=1` kalmış, arıza yalnızca Controller topoloji olaylarında (`LINK_DOWN detected`, `LINK_FAILURE confirmed`) görülmüştür. Bu nedenle 36 FAILURE satırının yalnızca 5'inde (`stage9_failure_t1`) `link_down_port_count > 0` ve `admin_down_port_count > 0` vardır; yeni dört FAILURE deneyinde bu değerler ham kayıtlarla tutarlı biçimde 0'dır. FAILURE satırlarındaki trafik düzeyi (ortalama `sum_rx_mbps` ≈ 0,004–0,03) NORMAL'e (≈ 0,003) benzer; mevcut 13 sütunla FAILURE'ın NORMAL'den ayrılabilirliği **kanıtlanmış değildir** ve olay tabanlı özellik gerekebilir (Aşama 10 kararı).
+- **Etiketler deney düzeyindedir:** farklı bağlantılar kesilmiştir, ancak bunların hepsi aktif trafik yolunda değildi (yalnızca `t1`, `t4`); CONGESTION etiketi her portun tıkandığını kanıtlamaz.
+- FAILURE ve CONGESTION pencereleri elle yürütülen işlemlerin zamanına dayanır; `down`/`up` saatleri ile anotasyon aralıkları arasında birkaç saniyelik belirsizlik vardır (anotasyon aralıkları işlem saatlerinden birkaç saniye daha dardır). Kenar pencerelerden 4'ü CSV'ye alınmamıştır (biri `port_count=16 < 50`; diğer üçünün gerekçesi depoda kayıtlı değildir).
+- `latency_ms`/`e2e_loss_percent` port düzeyinde boştur ve ağ düzeyi özelliklere alınmamıştır. v3 birleştirme betiği depoda yoktur; yukarıdaki doğrulama bağımsız olarak yazılıp çalıştırılmıştır.
+- Ham port CSV'leri (≈14 MB) ve ara `*_labeled.csv` dosyaları depoya alınmamış, yerelde kalmıştır; depoda anotasyonlar, özet/sayaç, ping, `tc`, state ve FAILURE Controller olay kayıtları vardır.
+
+Yardımcı kodlar: [`utils/congestion_experiment.py`](utils/congestion_experiment.py), [`utils/failure_experiment.py`](utils/failure_experiment.py).
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
@@ -635,6 +701,7 @@ Nihai dosyalar: [`datasets/stage9_ag_duzeyi_final.csv`](datasets/stage9_ag_duzey
 - **Koşullu kurtarma.** Alternatif yol veya bilinen host trafiği yoksa recovery uygulanmaz.
 - **Deney sınırları.** n = 3, tek arıza noktası, tek ICMP akışı, elle uygulanan Suspend/Resume, zaman damgasız ping kaydı, pcap yok.
 - **Laboratuvar ortamı.** GNS3/Docker/VirtualBox sonuçları üretim ortamı için garanti değildir.
+- **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Model başarısı bu veriyle henüz ölçülmemiştir.
 - **Yapay zekâ bileşeni yoktur.**
 
 ## 21. Gelecek geliştirmeler
@@ -658,4 +725,4 @@ Nihai dosyalar: [`datasets/stage9_ag_duzeyi_final.csv`](datasets/stage9_ag_duzey
 - **Depo:** <https://github.com/betulaltunyuva/smart-sdn-gns3>
 - **Proje türü:** Bitirme projesi, GNS3 laboratuvar uygulaması.
 - **Haftalık gelişme kayıtları:** [`HAFTALIK_GELISME.md`](HAFTALIK_GELISME.md)
-- **Güncel doküman tarihi:** 24 Kasım 2026
+- **Güncel doküman tarihi:** 1 Aralık 2026 (Aşama 9 v3 veri seti, bölüm 19.7)

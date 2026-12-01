@@ -1,0 +1,120 @@
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=6 dst_dpid=00002ee93494ae4b dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=00002ee93494ae4b src_port=6 dst_dpid=0000a6e4b3448f46 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=6 dst_dpid=00002ee93494ae4b dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+[ROUTING] ALTERNATIVE_PATH trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b hop_count=3 path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b] excluded_edges=0
+[RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b]
+[RECOVERY] SKIPPED trigger=LINK_FAILURE reason=insufficient_forwarding_context known_hosts=0
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=00002ee93494ae4b src_port=6 dst_dpid=0000a6e4b3448f46 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000ee18eefc3841 src_port=4 dst_dpid=0000a6e4b3448f46 dst_port=17
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=7 dst_dpid=0000ee18eefc3841 dst_port=6
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=7 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=6 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000a6e4b3448f46 src_port=17 dst_dpid=0000ee18eefc3841 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 reason=link_down
+[ROUTING] ALTERNATIVE_PATH trigger=LINK_FAILURE reason=link_down src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 hop_count=3 path=[0000a6e4b3448f46, 00002ee93494ae4b, 0000c2e223c3c544, 0000ee18eefc3841] excluded_edges=0
+[RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 path=[0000a6e4b3448f46, 00002ee93494ae4b, 0000c2e223c3c544, 0000ee18eefc3841]
+[RECOVERY] SKIPPED trigger=LINK_FAILURE reason=insufficient_forwarding_context known_hosts=0
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000ee18eefc3841 src_port=6 dst_dpid=0000c2e223c3c544 dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000ee18eefc3841 dst_dpid=0000c2e223c3c544 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000ee18eefc3841 dst_dpid=0000c2e223c3c544 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=6 dst_dpid=00002ee93494ae4b dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=00002ee93494ae4b src_port=6 dst_dpid=0000a6e4b3448f46 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=6 dst_dpid=00002ee93494ae4b dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+[ROUTING] ALTERNATIVE_PATH trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b hop_count=3 path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b] excluded_edges=0
+[RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b]
+[RECOVERY] SKIPPED trigger=LINK_FAILURE reason=insufficient_forwarding_context known_hosts=0
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=00002ee93494ae4b src_port=6 dst_dpid=0000a6e4b3448f46 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000ee18eefc3841 src_port=4 dst_dpid=0000a6e4b3448f46 dst_port=17
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=7 dst_dpid=0000ee18eefc3841 dst_port=6
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=7 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=6 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=6 dst_dpid=00002ee93494ae4b dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+[ROUTING] ALTERNATIVE_PATH trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b hop_count=3 path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b] excluded_edges=0
+[RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b]
+[RECOVERY] SKIPPED trigger=LINK_FAILURE reason=insufficient_forwarding_context known_hosts=0
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=00002ee93494ae4b src_port=6 dst_dpid=0000a6e4b3448f46 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=7 dst_dpid=0000ee18eefc3841 dst_port=6
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=7 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=6 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000ee18eefc3841 src_port=4 dst_dpid=0000a6e4b3448f46 dst_port=17
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=6 dst_dpid=00002ee93494ae4b dst_port=7
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+[ROUTING] ALTERNATIVE_PATH trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b hop_count=3 path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b] excluded_edges=0
+[RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b]
+[RECOVERY] SKIPPED trigger=LINK_FAILURE reason=insufficient_forwarding_context known_hosts=0
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=00002ee93494ae4b src_port=6 dst_dpid=0000a6e4b3448f46 dst_port=4
+[FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000c2e223c3c544 src_port=7 dst_dpid=0000ee18eefc3841 dst_port=6
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000c2e223c3c544 dst_dpid=0000ee18eefc3841 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=7 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=6 previous=HEALTHY reason=link_down
+[MONITORING] LINK_DOWN detected src_dpid=0000ee18eefc3841 src_port=4 dst_dpid=0000a6e4b3448f46 dst_port=17
+[FAILURE] LINK_FAILURE confirmed src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=link_down
+[ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000ee18eefc3841 dst_dpid=0000a6e4b3448f46 reason=disconnected
+[FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+[FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down

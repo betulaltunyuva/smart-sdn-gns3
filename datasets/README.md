@@ -196,3 +196,71 @@ Sütunlar (13): `experiment_id, window_start_utc, label, port_count, switch_coun
 - Etiket deney düzeyindedir; CONGESTION etiketi her portun ayrı ayrı tıkandığını kanıtlamaz.
 - Bozuk `s98_load_t3_port.csv` ve ham deney kayıtları veri setine alınmamıştır.
 - Model eğitilmemiştir; başarı ölçütü yoktur. Aşama 10 başlamamıştır.
+
+## 8. Aşama 9 v3 — güncel ağ düzeyi veri seti (1 Aralık 2026)
+
+> **Makine öğrenmesi için kullanılacak güncel veri seti: `stage9_ag_duzeyi_v3.csv`** (441 gözlem, 23 deney, 13 sütun). Diğer CSV'ler tarihsel/ara çıktıdır ve silinmemiştir.
+
+### 8.1 Hangi dosya hangi sürüm?
+
+| Dosya | Satır | Deney | Durum |
+|:--|--:|--:|:--|
+| `stage9_birlesik_etiketli.csv` | 6373 (31 sütun, port düzeyi) | 4 | İlk veri seti (24 Kasım); tarihsel |
+| `stage9_ag_duzeyi_final.csv` | 258 (13 sütun) | 11 | Önceki nihai sürüm (30 Kasım); v3'ün ilk 258 satırı olarak aynen korunmuştur |
+| **`stage9_ag_duzeyi_v3.csv`** | **441** (13 sütun) | **23** | **Güncel sürüm**; kalite raporu `stage9_v3_kalite_raporu.txt` |
+
+v3 = 258 eski gözlem (11 deney) + 183 yeni gözlem (12 deney, 1 Aralık 2026). Eski sayılar (6373, 258) geçmiş sürümlere aittir ve v3 için geçerli değildir.
+
+### 8.2 Sütunlar (13)
+
+`experiment_id`, `window_start_utc` (5 sn'lik UTC pencere başlangıcı), `label`, `port_count` (pencerede gözlenen port; 59), `switch_count` (4), `active_port_count`, `sum_rx_mbps`, `sum_tx_mbps`, `max_rx_mbps`, `max_tx_mbps`, `max_port_throughput_mbps`, `link_down_port_count`, `admin_down_port_count`. `experiment_id` ve `label` model özelliği olarak kullanılmamalıdır. `sum_*` değerleri pencere içindeki tüm portların toplamıdır.
+
+### 8.3 Sınıf dağılımı
+
+| Sınıf | Gözlem | Oran | Deney | Deney kimlikleri (gözlem) |
+|:--|--:|--:|--:|:--|
+| NORMAL | 280 | %63,5 | 5 | `stage9_normal_t1` (71), `normal_t2` (48), `normal_t3` (70), `v3_normal_t1` (33), `v3_normal_t2` (58) |
+| LOAD | 53 | %12,0 | 6 | `stage9_load_t2` (10), `s98_load_t3_retry2` (3), `s98_load_t4` (3), `s98_load_t5` (11), `v3_load_t1` (16), `v3_load_t3` (10) |
+| CONGESTION | 72 | %16,3 | 6 | `stage9_congestion_t1` (21), `congestion_t3` (11), `v3_cong_manual_20261201_t1..t4` (4 x 10) |
+| FAILURE | 36 | %8,2 | 6 | `stage9_failure_t1` (5), `failure_t3_retry1` (5), `v3_fail_manual_20261201_t1` (4), `t2` (5), `t3` (6), `t4` (11) |
+| **Toplam** | **441** | | **23** | |
+
+**Veri seti dengesizdir.** NORMAL çoğunluktadır (%63,5), FAILURE yalnızca %8,2'dir. Dengeleme (yeniden örnekleme, SMOTE, silme, ağırlıklandırma) **uygulanmamıştır**; Aşama 10 kapsamındadır.
+
+### 8.4 Etiketleme kanıtları
+
+| Sınıf | Kanıt |
+|:--|:--|
+| NORMAL | Arıza/yük/`tc` yok; `annotations_v3_normal_t*.csv`, `stage9_v3_experiments/v3_normal_t*_e2e_ping.csv` |
+| LOAD | `nc` TCP; sayaçla ölçülen A1 TX / A2 RX: `v3_load_t1` 2,881 Mbps (bildirilen 3,0), `v3_load_t3` 3,385 Mbps (bildirilen 3,5); `v3_load_t*_ozet.json`, `*_sayac.csv`, `annotations_v3_load_t*.csv` |
+| CONGESTION | `tc` TBF 1 / 1,5 / 3 / 0,5 Mbps; `tc` düşen paket 119 / 117 / 93 / 124 (`*_tc_sonra.txt`); ping 100/100, ort. RTT 86 / 65 / 47 / 146 ms (`*_ping.txt`); kural deney sonunda kaldırıldı (`*_tc_temizlik.txt`: yalnızca `fq_codel`); `*_annotations.csv` |
+| FAILURE | Controller `LINK_FAILURE confirmed` ve `LINK_UP` (`*_controller_events.txt`), `down_utc`/`up_utc` (`*_down.txt`, `*_up.txt`), state kopyaları (`*_state_down.json`, `*_state_after.json`), ping (`*_ping.txt`); `*_annotations.csv` |
+
+FAILURE deneyleri: `t1` ve `t4` aktif trafik yolundaki bağlantıyı keser (alternatif yol + failback tamamlandı; ping kaybı %6 ve %5); `t2` ve `t3` aktif yolda olmayan bağlantıları keser (`RECOVERY SKIPPED reason=no_affected_host_traffic`, ping kaybı %0; recovery/failback uygulanmadı). Kanıtlar `README.md` §19.7'de ayrıntılıdır. Kayıt dosyaları: **`datasets/stage9_v3_experiments/`**.
+
+### 8.5 Başarısız deneylerin ayrılması
+
+Doğrulanmayan denemeler veri setine alınmamıştır: `stage9_v3_experiments/failed_attempts/` (3 deneme: 3 Mbps `host_stall`; 4 Mbps `controller: edge_count=0` ve `host_stall`; hepsi `load_verified=False`, anotasyonsuz). `v3_load_t2_port.csv` (4 Mbps) yerelde kalır, veri setinde yoktur. Eski dönemden bozuk `s98_load_t3_port.csv` ve `congestion_t2_*`, `failure_t2_*`, `failure_t3_*` (retry olmayan) kayıtları da dışarıdadır.
+
+### 8.6 Veri hazırlama
+
+port kayıtları (deney başına `*_port.csv`) → deney anotasyon aralığına sığan 5 sn'lik UTC pencereleri → ağ düzeyi toplama (13 sütun) → en az 50 port koşulu → eski 258 gözlemle birleştirme → v3. Kenar pencerelerden 4'ü CSV'ye alınmamıştır (`v3_load_t3` 10:22:10, `port_count=16`; `v3_load_t1` 10:06:10 ve 10:07:35; `v3_normal_t1` 09:52:05; son üçünün gerekçesi kayıtlı değildir). v3 birleştirme betiği depoda yoktur. Ham `*_port.csv` ve `*_labeled.csv` dosyaları (≈14 MB+) depoya alınmamış, yerelde kalmıştır.
+
+### 8.7 Kalite kontrol sonuçları (1 Aralık 2026, CSV ve ham kayıtlardan yeniden hesaplanarak)
+
+- 441 satır, 23 deney, 13 sütun; sınıf sayıları 280 / 53 / 72 / 36.
+- Boş, NaN, sonsuz veya negatif değer: 0. Tekrarlanan satır: 0. Tekrarlanan (deney, pencere): 0.
+- Tüm pencereler 5 sn'ye hizalı; bazı deneylerde ardışık pencereler arasında 10 sn (`stage9_congestion_t1`'de bir yerde 30 sn) boşluk vardır; boşluk nedenleri bu doğrulamada incelenmemiştir. Her deneyde tek etiket. `switch_count=4`, `port_count=59` her satırda.
+- Eski 258 satır `stage9_ag_duzeyi_final.csv` ile birebir aynı.
+- 183 yeni satır: `sum_rx/tx`, `max_rx/tx`, `max_port_throughput`, `port_count`, `switch_count`, `link_down_port_count` ve `admin_down_port_count` ham port CSV'lerinden yeniden hesaplandı; **0 uyuşmazlık**.
+- 4 yeni FAILURE deneyinde `link_down_port_count = admin_down_port_count = 0`'dır ve bu ham kayıtlarla tutarlıdır (tüm port satırlarında `link_up=1`, `admin_up=1`): GNS3 Suspend/Resume OVS port durumunu değiştirmemiş, arıza yalnızca Controller topoloji olaylarında görünmüştür.
+
+### 8.8 Sınırlamalar ve değerlendirme kuralları
+
+- **Gözlemler bağımsız değildir.** Aynı deneyin ardışık 5 sn pencereleri güçlü biçimde ilişkilidir. Eğitim/test ayrımı **deney bazlı** olmalıdır (aynı `experiment_id` hem eğitimde hem testte bulunmamalı); satır bazlı rastgele bölme sızıntı yaratır. Bağımsız birim 23 deneydir; FAILURE ve CONGESTION için 6'şar deney vardır.
+- **Dengesizlik:** NORMAL %63,5, FAILURE %8,2; dengeleme kararı Aşama 10'dadır.
+- **FAILURE ayrılabilirliği kanıtlanmış değildir:** 36 FAILURE satırının yalnızca 5'inde (`stage9_failure_t1`) `link_down`/`admin_down` > 0; ortalama `sum_rx_mbps` FAILURE ≈ 0,009, NORMAL ≈ 0,003, LOAD ≈ 4,3, CONGESTION ≈ 3,1. Arızalar yalnızca `t1`/`t4`'te aktif yoldaydı. FAILURE için olay tabanlı özellik gerekebilir.
+- Etiketler deney düzeyindedir; CONGESTION etiketi her portun tıkandığını kanıtlamaz. CONGESTION'daki iki yönlü trafik bildirimi kayıt dosyalarından doğrulanamamıştır.
+- İşlemler elle yürütüldüğünden zaman sınırlarında birkaç saniyelik belirsizlik vardır.
+- `latency_ms`/`e2e_loss_percent` ağ düzeyi özelliklerde yoktur.
+- Model eğitilmemiştir; hiçbir başarı ölçütü yoktur. Aşama 10 başlamamıştır.
