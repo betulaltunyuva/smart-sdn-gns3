@@ -65,3 +65,6 @@ Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.
 - Dinlediği olaylar: `PORT_METRICS`, `TIMER_TICK`, `LINK_FAILURE`, `LINK_UP`, `PORT_HEALTH_CHANGED`, `TOPO_SWITCH_REMOVED`. Yayınladığı tek olay: `ANOMALY_PREDICTION` (abonesi yok). Controller'a **bağlı değildir**.
 - Testler: `ml/tests/test_anomaly_agent.py` (16 test) — eğitim/gerçek zaman özellik uyumu, UNKNOWN, FAILURE'ın kural onayından ayrı değerlendirilmesi, gözlemci-yalnız davranış, hata yalıtımı.
 - Entegrasyon engeli: Controller'ın `.venv`'inde scikit-learn yok (ajan bu durumda kendini devre dışı bırakır).
+
+## Aşama 10.6 — ayrı süreç
+Ajan `ai_service/run_ai_agent.py` ile `ml/.venv`'de çalışır; Controller'dan `utils/ai_bridge.py` üzerinden yalnızca gözlem olayları alır. Ayrıntı: ana `README.md` §19.11. Testler: `ml/tests/test_ai_bridge.py`, `test_anomaly_integration.py`.

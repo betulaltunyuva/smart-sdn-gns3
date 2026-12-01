@@ -83,6 +83,14 @@ try:
 except ImportError:
     DatasetCollector = None
 
+# Aşama 10.6: AI Agent AYRI süreçte çalışır (ml/.venv). Controller yalnızca gözlem
+# olaylarını tek yönlü bir UNIX soketine iletir (SDN_AI_AGENT=shadow; varsayılan
+# KAPALI). Yalnızca standart kütüphane; yüklenemezse controller etkilenmez.
+try:
+    from utils.ai_bridge import AIEventForwarder
+except Exception:
+    AIEventForwarder = None
+
 
 class RecoveryFlowOps(object):
     """Aşama 6.5: RecoveryAgent'a verilen MİNİMUM OpenFlow yeteneği.
@@ -237,6 +245,17 @@ class SDNController(app_manager.OSKenApp):
             except Exception:
                 self.logger.exception("Veri seti toplayıcı başlatılamadı "
                                       "(toplama olmayacak)")
+        # Aşama 10.6: AI Agent köprüsü (SHADOW; varsayılan KAPALI). Yalnızca
+        # gözlem olaylarını ayrı AI sürecine iletir; geri kanal yoktur, hiçbir
+        # akış/link/switch'e dokunmaz. Her hata yutulur, controller etkilenmez.
+        self.ai_forwarder = None
+        if AIEventForwarder is not None:
+            try:
+                self.ai_forwarder = AIEventForwarder.from_env(
+                    self.event_bus, self.logger)
+            except Exception:
+                self.ai_forwarder = None
+                self.logger.exception("AI köprüsü başlatılamadı (devre dışı)")
         # Aşama 6.2: aktif switchlerden periyodik port istatistiği iste
         self.stats_thread = hub.spawn(self._stats_loop)
         self.logger.info("SDN Controller başlatıldı (OpenFlow 1.3)")

@@ -749,6 +749,23 @@ Ayrıntılar: [`ml/reports/feature_availability.md`](ml/reports/feature_availabi
 - **Dikkat:** 0,7 eşiğinde (LOGO OOF) FAILURE recall'u 0,53'tür ve FAILURE gözlemlerinin %31'i UNKNOWN olur; model arıza tespiti için kural tabanlı Failure Agent'ın yerine geçemez.
 - **Sınırlar:** aktif yol dışındaki arızalar ve farklı trafik üreticileri için genelleme kanıtlanmamıştır; paket boyutu özelliği LOAD/CONGESTION üreticilerinden etkilenmiş olabilir (§19.9).
 
+### 19.11 Aşama 10.6: AI Agent'ın SHADOW entegrasyonu — ayrı süreç mimarisi (1 Aralık 2026, yalnızca çevrimdışı test)
+
+**Sorun:** Controller sistem `python3`'ünde çalışır (numpy 1.21.5, sklearn/pandas yok; sistem networkx'i numpy 2'yle çalışmaz). Model ise `ml/.venv`'dedir (numpy 2.2.6, sklearn 1.7.2). İkisi aynı süreçte birleştirilemez.
+
+**Çözüm:** AI Agent ayrı süreçte çalışır; Controller ortamına hiçbir paket eklenmedi.
+
+```
+Controller (sistem python3) --UNIX datagram, tek yön--> ai_service/run_ai_agent.py (ml/.venv) -> AnomalyDetectionAgent
+  EventBus -> AIEventForwarder (utils/ai_bridge.py)             -> logs/ai_predictions.jsonl
+```
+
+- **İletilen (yalnızca gözlem):** `PORT_METRICS`, `LINK_FAILURE`, `LINK_UP`, `PORT_HEALTH_CHANGED`, `TIMER_TICK`, `TOPO_SWITCH_REMOVED`. Komut olayları (`RECOVERY_REQUEST` vb.) iletilmez; alıcı beyaz liste dışını reddeder. Geri kanal yoktur: Controller soketi okumaz.
+- **Dayanıklılık:** gönderim engellemez; AI süreci kapalı/çökmüş/doluysa olaylar sayaçla atılır, Controller etkilenmez. Soket dosyası 0600; bayat dosya yeniden başlatmada devralınır, canlı olan reddedilir.
+- **Kaynak:** AI süreci boşta ~148 MB RSS, boşta CPU ihmal edilebilir (testte 4 sn'de <0,2 sn); `nice -n 10` ile başlar. Ajan aynı kodu kullandığından köprülü ve doğrudan tahminler birebir aynıdır (testle doğrulandı).
+- **Başlatma:** Controller: `SDN_AI_AGENT=shadow osken-manager --observe-links controller/sdn_controller.py` (ayarsız = köprü yok). AI: `./start_ai_agent.sh` (ayrı terminal). `SDN_AI_SOCKET`, `SDN_AI_MODEL`, `SDN_AI_LOG` ortam değişkenleri/argümanları ile değiştirilebilir. Önce hangisinin başladığı önemli değildir.
+- **Controller değişikliği:** yalnızca `controller/sdn_controller.py` (korumalı import + `AIEventForwarder.from_env`). Gerçek ağda **denenmemiştir**.
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
