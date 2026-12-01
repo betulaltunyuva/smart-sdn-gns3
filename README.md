@@ -741,6 +741,14 @@ Ayrıntılar: [`ml/reports/feature_availability.md`](ml/reports/feature_availabi
 - **FAILURE hâlâ çözülmedi:** recall 0,77 (ext_temporal/RF), ancak aktif yolda olmayan arızalarda (`v3_fail_t2`, `t3`) doğru oran 0,40 ve 0,23; bu arızalarda trafik değişmediği için beklenen bir sınırdır. Karıştırıcı sayaçlı tanı seti FAILURE recall'unu ≈1,0'a çıkarıyor; bu başarı değil, oturum artefaktının belirtisidir.
 - `v3_cong_manual_20261201_t3` (3 Mbps sınır) hâlâ doğru sınıflanmıyor (0,10).
 
+### 19.10 Aşama 10.5: AI Anomaly Detection Agent — ilk sürüm (1 Aralık 2026)
+
+- **Kapsam:** `agents/anomaly_agent.py` + `ml/realtime_features.py`. Yalnızca gözlem/tahmin; Routing/Recovery'ye olay göndermez, akış değiştirmez. Controller'a **bağlı değildir** (bkz. Aşama 10.6).
+- **Model:** `ext_temporal` + RandomForest (441 gözlem, tohum 42), UNKNOWN eşiği 0,7 (LOGO OOF olasılıklarıyla seçildi: [`ml/reports/anomaly_agent/threshold_study.md`](ml/reports/anomaly_agent/threshold_study.md)). Model dosyası depoda yoktur; `ml/train_final.py` ile birebir yeniden üretilir ([`ml/models/MANIFEST.md`](ml/models/MANIFEST.md)).
+- **FAILURE:** model tek başına arıza ilan etmez; Failure Agent onayı varsa `FAILURE_CONFIRMED`, yoksa `FAILURE_SUSPECTED_UNCONFIRMED`.
+- **Dikkat:** 0,7 eşiğinde (LOGO OOF) FAILURE recall'u 0,53'tür ve FAILURE gözlemlerinin %31'i UNKNOWN olur; model arıza tespiti için kural tabanlı Failure Agent'ın yerine geçemez.
+- **Sınırlar:** aktif yol dışındaki arızalar ve farklı trafik üreticileri için genelleme kanıtlanmamıştır; paket boyutu özelliği LOAD/CONGESTION üreticilerinden etkilenmiş olabilir (§19.9).
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.

@@ -13,6 +13,9 @@ datasets/*.csv
 # Aşama 9 v3 güncel ağ düzeyi veri seti (küçük, paylaşılır)
 !datasets/stage9_ag_duzeyi_v3.csv
 
+# Aşama 10.5: eğitilmiş modeller (joblib=pickle; yüklemek kod çalıştırabilir). Yeniden üretim: ml/train_final.py
+ml/models/*.joblib
+
 # IDE / editor
 .vscode/
 .idea/

@@ -555,3 +555,15 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 3. **Yeniden değerlendirme:** aynı grup fold'ları, 5 model tohumu, LOGO. Paket hızı özellikleri (`ext`, `ext_temporal`) Balanced Accuracy'yi 0,717'den 0,885'e, LOGO'yu 0,628'den 0,817–0,867'ye çıkardı; LOAD→CONGESTION karışması 31'den 0–1'e düştü.
 4. **Dikkat:** kazanç ağırlıklı olarak ortalama paket boyutundan geliyor ve LOAD/CONGESTION'ın farklı trafik üreticileriyle üretilmesinden etkilenmiş olabilir (doğrulanmadı). FAILURE'da aktif yolda olmayan arızalar hâlâ ayrılamıyor; karıştırıcı sayaçla FAILURE recall'unun ≈1,0 çıkması başarı sayılmadı.
 5. **Karar:** model ajan olarak entegre edilmedi; iki aday (`ext_temporal/RF`, `ext/RF`) çevrimdışı kaldı.
+
+## 1 Aralık 2026 (devam) — Aşama 10.5: AI Anomaly Detection Agent (ilk sürüm, yalnızca gözlem)
+
+> GNS3/Docker çalıştırılmadı; Controller değiştirilmedi. Ajan Controller'a **bağlı değildir**. Ayrıntı: `README.md` §19.10, `ml/README.md`.
+
+1. **Aşama 10.4 GitHub'da** (commit `980f457`).
+2. **Ajan** (`agents/anomaly_agent.py`) `PORT_METRICS`'i 5 sn'lik ağ düzeyi pencerelere toplar (`ml/realtime_features.py`), eğitimdeki `features_ext.build_ext` ile özellikleri üretir, `ext_temporal` RandomForest ile tahmin eder ve `ANOMALY_PREDICTION` yayınlar. Güven < 0,7 ise `UNKNOWN`.
+3. **FAILURE ayrı değerlendirilir:** Failure Agent onayı (`LINK_FAILURE`, `PORT_HEALTH_CHANGED=FAILED`) varsa `FAILURE_CONFIRMED`; yalnızca model diyorsa `FAILURE_SUSPECTED_UNCONFIRMED`.
+4. **Uyum testi:** `active_port_count` tanımı (`throughput_mbps > 0,2`) v3 CSV'nin 441 satırında yeniden üretildi; eğitim/gerçek zaman özellik eşliği testlerle doğrulandı.
+5. **Model dosyası depoya konmadı** (pickle; yeniden üretilebilir, SHA-256 `ml/models/MANIFEST.md`'de).
+6. **Testler:** `ml/tests` 30 geçti.
+
