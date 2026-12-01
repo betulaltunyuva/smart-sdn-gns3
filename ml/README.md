@@ -59,3 +59,9 @@ ml/.venv/bin/python -m pytest -q ml/tests      # 8 test
 
 ## Aşama 10.4 — genişletilmiş özellikler
 Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.py` → `data/stage9_v3_ext_features.csv` (v3 CSV'ye dokunmaz; yerel ham port CSV'leri gerekir); değerlendirme: `train_eval_ext.py` + `report_ext.py` → `reports/ext/`. Özet ve yorum: ana `README.md` §19.9. Testler: `ml/tests` (14 test).
+
+## Aşama 10.5 — AI Anomaly Detection Agent (ilk sürüm, yalnızca gözlem)
+- Ajan: `agents/anomaly_agent.py`; gerçek zamanlı özellik toplayıcı: `ml/realtime_features.py` (eğitimdeki `features_ext.build_ext` fonksiyonunu yeniden kullanır); model: `train_final.py` → `ml/models/anomaly_rf_ext_temporal.joblib` (ext_temporal RandomForest, 441 gözlem, tohum 42); eşik çalışması: `reports/anomaly_agent/threshold_study.md` (UNKNOWN eşiği 0,7).
+- Dinlediği olaylar: `PORT_METRICS`, `TIMER_TICK`, `LINK_FAILURE`, `LINK_UP`, `PORT_HEALTH_CHANGED`, `TOPO_SWITCH_REMOVED`. Yayınladığı tek olay: `ANOMALY_PREDICTION` (abonesi yok). Controller'a **bağlı değildir**.
+- Testler: `ml/tests/test_anomaly_agent.py` (16 test) — eğitim/gerçek zaman özellik uyumu, UNKNOWN, FAILURE'ın kural onayından ayrı değerlendirilmesi, gözlemci-yalnız davranış, hata yalıtımı.
+- Entegrasyon engeli: Controller'ın `.venv`'inde scikit-learn yok (ajan bu durumda kendini devre dışı bırakır).
