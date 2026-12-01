@@ -11,7 +11,7 @@ Smart SDN, bir omurga bağlantısı arızalandığında bunu Controller'ın otom
 
 > **Dürüst özet.** Mekanizma (arıza onayı, alternatif yol, akış kurulumu, failback) çalışmaktadır ve canlı olarak gösterilmiştir. Aşama 8'de yapılan 12 ölçümlü deneyde ise sonuçlar karışıktır: 6 deney analiz programının ölçütlerine göre `BASARILI`, 6 deney `BASARISIZ` bulunmuştur; bir normal ağ denemesinde %64, bir bağlantı kopması denemesinde %70 paket kaybı yaşanmıştır. Ayrıntılar [Aşama 8 bölümünde](#16-aşama-8-performans-deneyleri) ve [sonuç raporunda](deneyler/ASAMA_8_SONUC_RAPORU.md) yer alır.
 >
-> **Güncel durum (1 Aralık 2026).** **Aşama 9 veri toplama çalışmaları tamamlandı.** Güncel veri seti [`datasets/stage9_ag_duzeyi_v3.csv`](datasets/stage9_ag_duzeyi_v3.csv): **441 gözlem, 23 deney** (NORMAL 280, LOAD 53, CONGESTION 72, FAILURE 36). Sınıflar hâlâ dengesizdir (NORMAL %63,5; FAILURE %8,2) ve gözlemler bağımsız değildir ([bölüm 19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026)). **Aşama 10'un ilk bölümü (10.1–10.3, çevrimdışı model değerlendirmesi) yapılmıştır; ajan Controller'a entegre edilmemiştir** ([bölüm 19.8](#198-aşama-101103-ilk-model-eğitimi-ve-değerlendirmesi-1-aralık-2026)).
+> **Güncel durum (1 Aralık 2026).** **Aşama 9 veri toplama çalışmaları tamamlandı.** Güncel veri seti [`datasets/stage9_ag_duzeyi_v3.csv`](datasets/stage9_ag_duzeyi_v3.csv): **441 gözlem, 23 deney** (NORMAL 280, LOAD 53, CONGESTION 72, FAILURE 36). Sınıflar hâlâ dengesizdir (NORMAL %63,5; FAILURE %8,2) ve gözlemler bağımsız değildir ([bölüm 19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026)). **Aşama 10 (10.1–10.8) tamamlandı: AI ajanı SHADOW modunda gerçek GNS3 ağında dört durumda denendi (1 Aralık 2026, tek deneme/durum; model doğruluğu değil, uçtan uca işleyiş kanıtı)** — [rapor](deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md), [§19.12](#1912-aşama-1078-canlı-gns3-shadow-testi-ve-rapor-1-aralık-2026). İlk çevrimdışı çalışma: ([bölüm 19.8](#198-aşama-101103-ilk-model-eğitimi-ve-değerlendirmesi-1-aralık-2026)).
 >
 > **Önceki nihai sürüm (30 Kasım 2026, tarihsel).** Aşama 9 ağ düzeyi veri seti hazırlandı: 258 gözlem, 11 deney (NORMAL 189, LOAD 27, CONGESTION 32, FAILURE 10); sınıflar dengeli değildir ve model eğitilmemiştir ([bölüm 19.6](#196-aşama-9-nihai-ağ-düzeyi-veri-seti-30-kasım-2026-haftası)).
 >
@@ -451,7 +451,7 @@ Offline test başarısı, gerçek ağdaki performansı veya tüm GNS3 senaryolar
 | 7 | Multi-Agent entegrasyonu, arıza-recovery-failback doğrulaması; 7.7 Sunum Modu | Tamamlandı |
 | 8 | Ölçümlü self-healing deneyleri (8.1-8.4 ön denemeler, 8.5 tekrarlı 12 deney, 8.6 raporlama) | **Deneyler tamamlandı, sonuçlar karışık** |
 | 9 | İzleme metriklerinden etiketli veri seti (toplayıcı, etiketleme, 4 senaryo, 6373 kayıt, kalite kontrolü) | **Veri toplama ve etiketleme tamamlandı; latency/e2e kayıp alanları boş, bağımsız tekrar yok** |
-| 10 | AI / anomali tespit ajanı | **Başlanmadı** |
+| 10 | AI / anomali tespit ajanı (10.1–10.3 ML, 10.4 özellikler, 10.5 ajan, 10.6 SHADOW köprüsü, 10.7 canlı GNS3 testi, 10.8 rapor) | **Tamamlandı (SHADOW/gözlemci); canlı kanıt sınırlı** ([rapor](deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md)) |
 | 11 | Gelişmiş güvenlik ve politika senaryoları | **Başlanmadı** |
 | 12 | Deneysel karşılaştırma ve akademik değerlendirme | **Başlanmadı** |
 
@@ -749,7 +749,7 @@ Ayrıntılar: [`ml/reports/feature_availability.md`](ml/reports/feature_availabi
 - **Dikkat:** 0,7 eşiğinde (LOGO OOF) FAILURE recall'u 0,53'tür ve FAILURE gözlemlerinin %31'i UNKNOWN olur; model arıza tespiti için kural tabanlı Failure Agent'ın yerine geçemez.
 - **Sınırlar:** aktif yol dışındaki arızalar ve farklı trafik üreticileri için genelleme kanıtlanmamıştır; paket boyutu özelliği LOAD/CONGESTION üreticilerinden etkilenmiş olabilir (§19.9).
 
-### 19.11 Aşama 10.6: AI Agent'ın SHADOW entegrasyonu — ayrı süreç mimarisi (1 Aralık 2026, yalnızca çevrimdışı test)
+### 19.11 Aşama 10.6: AI Agent'ın SHADOW entegrasyonu — ayrı süreç mimarisi (1 Aralık 2026, çevrimdışı test; canlı test için §19.12)
 
 **Sorun:** Controller sistem `python3`'ünde çalışır (numpy 1.21.5, sklearn/pandas yok; sistem networkx'i numpy 2'yle çalışmaz). Model ise `ml/.venv`'dedir (numpy 2.2.6, sklearn 1.7.2). İkisi aynı süreçte birleştirilemez.
 
@@ -764,7 +764,22 @@ Controller (sistem python3) --UNIX datagram, tek yön--> ai_service/run_ai_agent
 - **Dayanıklılık:** gönderim engellemez; AI süreci kapalı/çökmüş/doluysa olaylar sayaçla atılır, Controller etkilenmez. Soket dosyası 0600; bayat dosya yeniden başlatmada devralınır, canlı olan reddedilir.
 - **Kaynak:** AI süreci boşta ~148 MB RSS, boşta CPU ihmal edilebilir (testte 4 sn'de <0,2 sn); `nice -n 10` ile başlar. Ajan aynı kodu kullandığından köprülü ve doğrudan tahminler birebir aynıdır (testle doğrulandı).
 - **Başlatma:** Controller: `SDN_AI_AGENT=shadow osken-manager --observe-links controller/sdn_controller.py` (ayarsız = köprü yok). AI: `./start_ai_agent.sh` (ayrı terminal). `SDN_AI_SOCKET`, `SDN_AI_MODEL`, `SDN_AI_LOG` ortam değişkenleri/argümanları ile değiştirilebilir. Önce hangisinin başladığı önemli değildir.
-- **Controller değişikliği:** yalnızca `controller/sdn_controller.py` (korumalı import + `AIEventForwarder.from_env`). Gerçek ağda **denenmemiştir**.
+- **Controller değişikliği:** yalnızca `controller/sdn_controller.py` (korumalı import + `AIEventForwarder.from_env`). Gerçek ağda §19.12'de denenmiştir.
+
+### 19.12 Aşama 10.7–10.8: canlı GNS3 SHADOW testi ve rapor (1 Aralık 2026)
+
+AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 UTC); NORMAL, LOAD, FAILURE (OVS arası Suspend/Resume), CONGESTION (`tc` TBF 1 Mbit) denendi. Tüm sayılar `logs/` kayıtlarından yeniden hesaplanmıştır; ayrıntı ve kanıt eşleştirmesi: [`deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md`](deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md), kanıt özetleri `deneyler/sonuclar/asama10_canli_test/`.
+
+| Durum | Ağ tarafı (doğrulanan) | Ajan (analiz aralığındaki pencereler) |
+|:--|:--|:--|
+| NORMAL | 30/30 ping, 10,418 ms **rapor edildi, kayıt dosyası yok → doğrulanamadı** | 26 NORMAL, 3 UNKNOWN (29) |
+| LOAD | Mbps ölçülmedi, kayıt yok | 13 LOAD (güven ort. 0,94, maks 0,997) |
+| FAILURE | 100/88 ping (%12 kayıp), Controller `LINK_FAILURE` + `PATH_ACTIVE` + `FAILBACK_COMPLETE` | 18 NORMAL, 2 FAILURE_CONFIRMED, 4 SUSPECTED, 2 UNKNOWN (26); ham model FAILURE 5 |
+| CONGESTION | 90/88 ping (%2,2), RTT ort 81,842 / maks 168,882 ms, `tc` 109 düşme | 10 CONGESTION, 1 NORMAL, 1 UNKNOWN (12); yük içinde 11 CONGESTION |
+
+**Dürüstlük notları:** (1) Pencere sayıları model doğruluğu değildir. (2) Kurtarmanın kaybı azalttığı gösterilemez (12 paket kaybolmuştur). (3) fq_codel geri yüklemesinin komut çıktısı kayıtlı değildir. (4) CONGESTION kurulumu sırasında Controller günlüğünde 4 bağlantının tamamı için eşzamanlı LINK_FAILURE/NO_ALTERNATIVE_PATH görüldü (kök neden bilinmiyor, günlük zaman damgasız) ve 19:46:05–19:46:15Z için AI kaydı yoktur. (5) Ajan hiçbir kararı etkilemedi (`advisory_only`).
+
+**Aşama 10 durumu:** 10.1–10.3 ✔, 10.4 ✔, 10.5 ✔, 10.6 ✔ (GitHub), 10.7 ✔ (yapıldı, kanıt eksikleriyle), 10.8 ✔ (rapor/README). Offline testler: kök+deneyler 195, ML 45 geçti.
 
 ## 20. Bilinen sorunlar ve sınırlamalar
 
@@ -779,7 +794,8 @@ Controller (sistem python3) --UNIX datagram, tek yön--> ai_service/run_ai_agent
 - **Deney sınırları.** n = 3, tek arıza noktası, tek ICMP akışı, elle uygulanan Suspend/Resume, zaman damgasız ping kaydı, pcap yok.
 - **Laboratuvar ortamı.** GNS3/Docker/VirtualBox sonuçları üretim ortamı için garanti değildir.
 - **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Model başarısı bu veriyle henüz ölçülmemiştir.
-- **Yapay zekâ bileşeni sisteme entegre değildir.** Yalnızca çevrimdışı ilk modeller değerlendirilmiştir (§19.8).
+- **Yapay zekâ bileşeni yalnızca SHADOW (gözlemci) modundadır** ve kontrol kararı vermez; canlı doğrulama dört senaryoda tek denemedir (§19.12). Bu sayılar model doğruluğu değildir; çevrimdışı skorlar için §19.8–19.9'daki sızıntı/genelleme uyarıları geçerlidir.
+- **Canlı testte kök nedeni bilinmeyen 4-bağlantılı sahte LINK_FAILURE** (CONGESTION kurulumu sırasında, tahmini) ve AI tahmin akışında ~15 sn boşluk gözlendi (§19.12).
 
 ## 21. Gelecek geliştirmeler
 
@@ -792,7 +808,6 @@ Controller (sistem python3) --UNIX datagram, tek yön--> ai_service/run_ai_agent
 
 ### Henüz başlanmayan çalışmalar
 
-- **Aşama 10:** AI / anomali tespit ajanı (model eğitimi, doğrulama, Controller entegrasyonu).
 - **Aşama 11:** Gelişmiş güvenlik ve politika senaryoları.
 - **Aşama 12:** Deneysel karşılaştırma ve akademik değerlendirme.
 

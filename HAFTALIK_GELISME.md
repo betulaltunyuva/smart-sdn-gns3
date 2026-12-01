@@ -575,3 +575,15 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 2. **Python ortamı uyuşmazlığı** (Controller sistem python'u numpy 1.21 / sklearn yok; model numpy 2.2.6) **ayrı süreç mimarisiyle** çözüldü: Controller yalnızca gözlem olaylarını tek yönlü UNIX soketiyle iletir (`utils/ai_bridge.py`), AI süreci `ml/.venv`'de çalışır (`ai_service/run_ai_agent.py`, `start_ai_agent.sh`). Controller bağımlılıkları değişmedi.
 3. Etkinleştirme: Controller `SDN_AI_AGENT=shadow`, AI `./start_ai_agent.sh`; varsayılan kapalı.
 4. Testler: kök 168, ML 45 geçti (köprü parite testi, süreç çökmesi, bozuk model, boşta CPU dahil).
+
+## 1 Aralık 2026 (devam) — Aşama 10.7–10.8: AI Agent canlı SHADOW testi ve rapor
+
+> Bu bölüm önceki bölümleri değiştirmez. 10.8'de yeni deney yapılmadı; GNS3, Controller, ajanlar, model ve veri setleri değiştirilmedi. Rapor: `deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md`. Saatler UTC (yerel = UTC+3).
+
+1. **19:34 – SHADOW başlatma:** Controller `SDN_AI_AGENT=shadow` ile, AI ajanı ayrı süreçte (`ml/.venv`) başlatıldı; 59 port izlendi.
+2. **19:35–19:37 – NORMAL:** ajan 29 pencerede 26 NORMAL, 3 UNKNOWN (ham model 29/29 NORMAL). Rapor edilen 30/30 ping ve 10,418 ms için kayıt dosyası bulunamadı; doğrulanamadı.
+3. **19:37:40–19:38:40 – LOAD:** ajan NORMAL/UNKNOWN'dan 13 ardışık LOAD'a geçti (güven maks 0,997). Başlangıç/bitiş işareti ve throughput ölçümü yok; Mbps sonucu yazılmadı.
+4. **19:40:22 – FAILURE:** OVS arası Suspend/Resume; 100 ping, 88 alındı (%12; ardışık 12 kayıp). Controller günlüğü: `LINK_FAILURE confirmed` → 8 akışlı alternatif yol → `PORT_RECOVERED` → `FAILBACK_COMPLETE`. Ajan 26 pencerede: 18 NORMAL, 2 FAILURE_CONFIRMED, 4 FAILURE_SUSPECTED_UNCONFIRMED, 2 UNKNOWN; ham model FAILURE 5. Kurtarmanın kaybı azalttığı gösterilemedi. Son durum: 4 anahtar, 4 bağlantı, 2 host.
+5. **19:45:55–19:47:43 – CONGESTION:** `tc` TBF 1 Mbit; 90 ping/88 alındı (%2,2), RTT ort 81,842 / maks 168,882 ms, 109 düşme. Ajan 12 pencerede 10 CONGESTION, 1 NORMAL, 1 UNKNOWN. fq_codel geri yüklemesinin komut çıktısı kayıtlı değil.
+6. **Sorunlar:** CONGESTION kurulumu sırasında (tahmini) Controller'da 4 bağlantılı eşzamanlı LINK_FAILURE/NO_ALTERNATIVE_PATH (kök neden bilinmiyor); 19:46:05–19:46:15 için AI kaydı yok.
+7. **Aşama 10 durumu:** 10.1–10.8 tamamlandı (SHADOW/gözlemci). Küçük kanıt özetleri `deneyler/sonuclar/asama10_canli_test/`. Testler: kök+deneyler 195, ML 45 geçti.

@@ -68,3 +68,6 @@ Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.
 
 ## Aşama 10.6 — ayrı süreç
 Ajan `ai_service/run_ai_agent.py` ile `ml/.venv`'de çalışır; Controller'dan `utils/ai_bridge.py` üzerinden yalnızca gözlem olayları alır. Ayrıntı: ana `README.md` §19.11. Testler: `ml/tests/test_ai_bridge.py`, `test_anomaly_integration.py`.
+
+## Aşama 10.7–10.8 — canlı SHADOW testi (1 Aralık 2026)
+Ajan gerçek GNS3 ağında SHADOW modunda NORMAL, LOAD, FAILURE ve CONGESTION durumlarında çalıştırıldı (tek deneme/durum). Pencere sayıları (ör. LOAD 13/13, CONGESTION yük içinde 11 CONGESTION, FAILURE'da ham model FAILURE 5 pencere) **model doğruluğu değildir**; çevrimdışı grup-doğrulamalı skorlar (yukarıda) ve sızıntı/genelleme uyarıları geçerlidir. Model eğitimi tekrarlanmadı. FAILURE'da kural onayı olan ilk pencerede model NORMAL demiştir; CONGESTION sırasında Controller günlüğünde kök nedeni bilinmeyen 4-bağlantılı sahte arıza olayı ve ~15 sn tahmin boşluğu görülmüştür. Ayrıntı: `deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md`, kanıt özeti `deneyler/sonuclar/asama10_canli_test/ozet.json`.
