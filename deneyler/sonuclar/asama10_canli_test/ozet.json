@@ -1,0 +1,181 @@
+{
+ "normal": {
+  "aralik": [
+   "2026-12-01T19:35:15Z",
+   "2026-12-01T19:37:35Z"
+  ],
+  "pencere": 29,
+  "assessment": {
+   "NORMAL": 26,
+   "UNKNOWN": 3
+  },
+  "predicted_label": {
+   "NORMAL": 26,
+   "UNKNOWN": 3
+  },
+  "ham_model_etiketi": {
+   "NORMAL": 29
+  },
+  "kural_onayli_failure": 0,
+  "guven_ort": 0.833,
+  "guven_min": 0.598,
+  "guven_max": 0.997
+ },
+ "load_model_penceresi": {
+  "aralik": [
+   "2026-12-01T19:37:40Z",
+   "2026-12-01T19:38:40Z"
+  ],
+  "pencere": 13,
+  "assessment": {
+   "LOAD": 13
+  },
+  "predicted_label": {
+   "LOAD": 13
+  },
+  "ham_model_etiketi": {
+   "LOAD": 13
+  },
+  "kural_onayli_failure": 0,
+  "guven_ort": 0.941,
+  "guven_min": 0.725,
+  "guven_max": 0.997
+ },
+ "failure": {
+  "ping": {
+   "gonderilen": 100,
+   "alinan": 88,
+   "kayip_yuzde": 12.0,
+   "busybox_min_avg_max": "3.075/7.718/35.235",
+   "rtt_p50": 6.23,
+   "rtt_ort_hesap": 7.718,
+   "rtt_max": 35.235,
+   "kayip_seq": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  "tahmin": {
+   "aralik": [
+    "2026-12-01T19:40:30Z",
+    "2026-12-01T19:42:35Z"
+   ],
+   "pencere": 26,
+   "assessment": {
+    "NORMAL": 18,
+    "FAILURE_CONFIRMED": 2,
+    "FAILURE_SUSPECTED_UNCONFIRMED": 4,
+    "UNKNOWN": 2
+   },
+   "predicted_label": {
+    "NORMAL": 19,
+    "UNKNOWN": 3,
+    "FAILURE": 4
+   },
+   "ham_model_etiketi": {
+    "NORMAL": 21,
+    "FAILURE": 5
+   },
+   "kural_onayli_failure": 2,
+   "guven_ort": 0.878,
+   "guven_min": 0.627,
+   "guven_max": 1.0
+  }
+ },
+ "congestion": {
+  "ping": {
+   "gonderilen": 90,
+   "alinan": 88,
+   "kayip_yuzde": 2.22,
+   "busybox_min_avg_max": "3.317/81.842/168.882",
+   "rtt_p50": 113.09,
+   "rtt_ort_hesap": 81.843,
+   "rtt_max": 168.882,
+   "kayip_seq": [
+    12,
+    13
+   ]
+  },
+  "tahmin_kullanici_tanimi_46_00_47_10": {
+   "aralik": [
+    "2026-12-01T19:46:00Z",
+    "2026-12-01T19:47:10Z"
+   ],
+   "pencere": 12,
+   "assessment": {
+    "NORMAL": 1,
+    "UNKNOWN": 1,
+    "CONGESTION": 10
+   },
+   "predicted_label": {
+    "NORMAL": 1,
+    "UNKNOWN": 1,
+    "CONGESTION": 10
+   },
+   "ham_model_etiketi": {
+    "NORMAL": 1,
+    "FAILURE": 1,
+    "CONGESTION": 10
+   },
+   "kural_onayli_failure": 0,
+   "guven_ort": 0.917,
+   "guven_min": 0.489,
+   "guven_max": 0.999
+  },
+  "tahmin_yuk_ici_46_05_47_17": {
+   "aralik": [
+    "2026-12-01T19:46:05Z",
+    "2026-12-01T19:47:17Z"
+   ],
+   "pencere": 12,
+   "assessment": {
+    "UNKNOWN": 1,
+    "CONGESTION": 11
+   },
+   "predicted_label": {
+    "UNKNOWN": 1,
+    "CONGESTION": 11
+   },
+   "ham_model_etiketi": {
+    "FAILURE": 1,
+    "CONGESTION": 11
+   },
+   "kural_onayli_failure": 0,
+   "guven_ort": 0.904,
+   "guven_min": 0.489,
+   "guven_max": 0.999
+  }
+ },
+ "tum_oturum": {
+  "aralik": [
+   "2026-12-01T19:34:50Z",
+   "2026-12-01T19:50:00Z"
+  ],
+  "pencere": 180,
+  "assessment": {
+   "UNKNOWN": 21,
+   "NORMAL": 129,
+   "LOAD": 13,
+   "FAILURE_CONFIRMED": 2,
+   "FAILURE_SUSPECTED_UNCONFIRMED": 4,
+   "CONGESTION": 11
+  },
+  "ham_model_etiketi": {
+   "NORMAL": 147,
+   "LOAD": 13,
+   "CONGESTION": 14,
+   "FAILURE": 6
+  }
+ },
+ "_not": "Bu dosya logs/ai_predictions.jsonl (ilk 180 satır, 19:34:50Z-19:50:00Z) ve ping/tc kayıtlarından türetilmiştir. Pencere sayıları kısa deneylere dayanır; model doğruluğu DEĞİLDİR."
+}

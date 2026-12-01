@@ -1,0 +1,38 @@
+# Controller olay çıkarımı (logs/controller.log, 22:34:34 oturumu). Log zaman damgasızdır; 'döngü' = a6e4:17 portunun METRIC satır sayısı (~5 sn).
+dongu=74 satir=4559 [FAILURE] LINK_FAILURE confirmed src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 reason=link_down
+dongu=74 satir=4561 [RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 path=[0000a6e4b3448f46, 00002ee93494ae4b, 0000c2e223c3c544, 0000ee18eefc3841]
+dongu=74 satir=4562 [RECOVERY] FLOW_INSTALL_START trigger=LINK_FAILURE link=0000a6e4b3448f46:17<->0000ee18eefc3841:4 pairs=1 flows=8
+dongu=74 satir=4571 [RECOVERY] PATH_ACTIVE trigger=LINK_FAILURE link=0000a6e4b3448f46:17<->0000ee18eefc3841:4 pair=02:42:8b:a9:fa:00<->02:42:ac:52:ee:00 path=[0000ee18eefc3841, 0000c2e223c3c544, 00002ee93494ae4b, 0000a6e
+dongu=74 satir=4572 [FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down
+dongu=74 satir=4573 [FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+dongu=76 satir=4706 [FAILURE] PORT_RECOVERED dpid=0000a6e4b3448f46 port=17 state=HEALTHY previous=FAILED reason=link_up
+dongu=76 satir=4707 [FAILURE] PORT_RECOVERED dpid=0000ee18eefc3841 port=4 state=HEALTHY previous=FAILED reason=link_up
+dongu=76 satir=4708 [RECOVERY] FAILBACK_PENDING link=0000a6e4b3448f46:17<->0000ee18eefc3841:4 trigger=LINK_FAILURE stable_seconds=10
+dongu=78 satir=4827 [RECOVERY] FAILBACK_START link=0000a6e4b3448f46:17<->0000ee18eefc3841:4 trigger=LINK_FAILURE pairs=1
+dongu=78 satir=4828 [RECOVERY] RECOVERY_FLOWS_REMOVED link=0000a6e4b3448f46:17<->0000ee18eefc3841:4 removed=8/8
+dongu=78 satir=4829 [RECOVERY] FAILBACK_COMPLETE link=0000a6e4b3448f46:17<->0000ee18eefc3841:4 (normal learning forwarding restored)
+dongu=135 satir=8223 [FAILURE] LINK_FAILURE confirmed src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b reason=link_down
+dongu=135 satir=8225 [RECOVERY] REQUEST trigger=LINK_FAILURE reason=link_down src_dpid=0000c2e223c3c544 dst_dpid=00002ee93494ae4b path=[0000c2e223c3c544, 0000ee18eefc3841, 0000a6e4b3448f46, 00002ee93494ae4b]
+dongu=135 satir=8226 [RECOVERY] SKIPPED trigger=LINK_FAILURE reason=no_affected_host_traffic link=00002ee93494ae4b:7<->0000c2e223c3c544:6
+dongu=135 satir=8227 [FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=6 previous=HEALTHY reason=link_down
+dongu=135 satir=8228 [FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=7 previous=HEALTHY reason=link_down
+dongu=135 satir=8239 [FAILURE] LINK_FAILURE confirmed src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=link_down
+dongu=135 satir=8240 [ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=00002ee93494ae4b dst_dpid=0000a6e4b3448f46 reason=disconnected
+dongu=135 satir=8241 [FAILURE] PORT_FAILED dpid=00002ee93494ae4b port=6 previous=HEALTHY reason=link_down
+dongu=135 satir=8242 [FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=4 previous=HEALTHY reason=link_down
+dongu=135 satir=8253 [FAILURE] LINK_FAILURE confirmed src_dpid=0000ee18eefc3841 dst_dpid=0000c2e223c3c544 reason=link_down
+dongu=135 satir=8254 [ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000ee18eefc3841 dst_dpid=0000c2e223c3c544 reason=disconnected
+dongu=135 satir=8255 [FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=6 previous=HEALTHY reason=link_down
+dongu=135 satir=8256 [FAILURE] PORT_FAILED dpid=0000c2e223c3c544 port=7 previous=HEALTHY reason=link_down
+dongu=135 satir=8267 [FAILURE] LINK_FAILURE confirmed src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 reason=link_down
+dongu=135 satir=8268 [ROUTING] NO_ALTERNATIVE_PATH trigger=LINK_FAILURE src_dpid=0000a6e4b3448f46 dst_dpid=0000ee18eefc3841 reason=disconnected
+dongu=135 satir=8269 [FAILURE] PORT_FAILED dpid=0000a6e4b3448f46 port=17 previous=HEALTHY reason=link_down
+dongu=135 satir=8270 [FAILURE] PORT_FAILED dpid=0000ee18eefc3841 port=4 previous=HEALTHY reason=link_down
+dongu=136 satir=8373 [FAILURE] PORT_RECOVERED dpid=0000c2e223c3c544 port=7 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8374 [FAILURE] PORT_RECOVERED dpid=0000ee18eefc3841 port=6 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8440 [FAILURE] PORT_RECOVERED dpid=0000c2e223c3c544 port=6 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8441 [FAILURE] PORT_RECOVERED dpid=00002ee93494ae4b port=7 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8547 [FAILURE] PORT_RECOVERED dpid=00002ee93494ae4b port=6 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8548 [FAILURE] PORT_RECOVERED dpid=0000a6e4b3448f46 port=4 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8590 [FAILURE] PORT_RECOVERED dpid=0000a6e4b3448f46 port=17 state=HEALTHY previous=FAILED reason=link_up
+dongu=136 satir=8591 [FAILURE] PORT_RECOVERED dpid=0000ee18eefc3841 port=4 state=HEALTHY previous=FAILED reason=link_up
