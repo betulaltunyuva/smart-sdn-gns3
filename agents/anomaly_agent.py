@@ -12,13 +12,20 @@ Smart SDN (GNS3) - Aşama 10.5: AI Anomaly Detection Agent (yalnızca gözlem/ta
   Routing/Recovery'ye hiçbir olay göndermez, akış kurmaz, durum dosyasına yazmaz.
 * Model/sklearn bulunamazsa ya da herhangi bir hata olursa ajan kendini devre dışı bırakır;
   Controller'ı etkilemez (EventBus zaten subscriber hatalarını yutar, burada ayrıca yakalanır).
-Varsayılan olarak Controller'a BAĞLI DEĞİLDİR (entegrasyon sonraki adımdır).
+Aşama 10.6: Controller yalnızca AnomalyDetectionAgent.from_env() çağırır. SDN_AI_AGENT ayarsız/kapalıysa
+ajan hiç oluşturulmaz (varsayılan: KAPALI). Tek geçerli etkin mod "shadow"dur; başka bir değer (ör. "active")
+REDDEDİLİR ve ajan kapalı kalır - müdahale eden bir mod yoktur.
+  SDN_AI_AGENT=shadow          etkinleştir (1/true/on/yes de "shadow" sayılır)
+  SDN_AI_MODEL=<yol>           model dosyası (varsayılan ml/models/anomaly_rf_ext_temporal.joblib)
+  SDN_AI_LOG=<yol>             tahmin JSONL kaydı (varsayılan logs/ai_predictions.jsonl; "off" = yazma)
 """
 import collections
+import json
 import logging
 import os
 import sys
 import time
+from datetime import datetime, timezone
 
 from utils.event_bus import (PORT_METRICS, LINK_FAILURE, LINK_UP, PORT_HEALTH_CHANGED,
                              TIMER_TICK, TOPO_SWITCH_REMOVED)
@@ -28,12 +35,19 @@ UNKNOWN = "UNKNOWN"
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MODEL = os.path.join(_ROOT, "ml", "models", "anomaly_rf_ext_temporal.joblib")
 CLASSES = ("NORMAL", "LOAD", "CONGESTION", "FAILURE")
+MODE = "shadow"
+DEFAULT_LOG = os.path.join(_ROOT, "logs", "ai_predictions.jsonl")
+_ON = ("1", "true", "yes", "on", "shadow")
+_OFF = ("", "0", "false", "no", "off")
 
 
 class AnomalyDetectionAgent(object):
     def __init__(self, event_bus, logger=None, model_path=None, clock=None, threshold=None,
-                 model_bundle=None):
+                 model_bundle=None, log_path=None):
         self.bus = event_bus
+        self.mode = MODE
+        self.log_path = log_path
+        self.log_errors = 0
         self.logger = logger or logging.getLogger(__name__)
         self._clock = clock or time.time          # UTC epoch (PORT_METRICS'te mutlak zaman yok)
         self.enabled = False
@@ -56,6 +70,27 @@ class AnomalyDetectionAgent(object):
         self.enabled = True
         self.logger.info("[AI] AnomalyDetectionAgent etkin model=%s threshold=%.2f (yalnızca gözlem)",
                          self.model_info["feature_set"], self.threshold)
+
+    @classmethod
+    def from_env(cls, event_bus, logger=None, environ=None, **kw):
+        """SDN_AI_AGENT kapalıysa None döner (hiçbir şey kurulmaz/abone olunmaz). Etkinse ajanı döner;
+        model yüklenemediyse dönen ajanın .enabled değeri False'tur (abone olmaz)."""
+        env = environ if environ is not None else os.environ
+        log = logger or logging.getLogger(__name__)
+        val = (env.get("SDN_AI_AGENT") or "").strip().lower()
+        if val in _OFF:
+            return None
+        if val not in _ON:
+            log.warning("[AI] SDN_AI_AGENT=%r tanınmıyor; yalnızca 'shadow' desteklenir -> AI Agent KAPALI", val)
+            return None
+        lp = (env.get("SDN_AI_LOG") or DEFAULT_LOG).strip()
+        kw.setdefault("model_path", (env.get("SDN_AI_MODEL") or "").strip() or None)
+        return cls(event_bus, log, log_path=None if lp.lower() == "off" else lp, **kw)
+
+    def status(self):
+        return {"enabled": self.enabled, "mode": self.mode, "errors": self.errors,
+                "log_errors": self.log_errors, "predictions": len(self.history),
+                "last_prediction": self.last_prediction}
 
     # ------------------------------------------------------------------
     def _load(self, bundle, path, threshold):
@@ -118,6 +153,7 @@ class AnomalyDetectionAgent(object):
         self.logger.exception("[AI] hata (%s); tahmin atlandı (hata sayısı=%d)", where, self.errors)
 
     def _predict(self, row):
+        t0 = time.perf_counter()
         X, feats = self.builder.build(row)
         if feats != self.features:                 # eğitim/gerçek zaman uyumsuzluğu -> sessizce yanlış tahmin yok
             raise ValueError("özellik listesi modelle uyuşmuyor")
@@ -137,11 +173,30 @@ class AnomalyDetectionAgent(object):
                 "model_label": model_label, "confidence": confidence, "probabilities": probs,
                 "rule_confirmed_failure": confirmed, "assessment": assessment,
                 "model_agrees_with_rule": (model_label == "FAILURE") == confirmed,
-                "port_count": row["port_count"], "model": self.model_info["feature_set"]}
+                "port_count": row["port_count"], "model": self.model_info["feature_set"],
+                "mode": self.mode, "advisory_only": True,
+                "predicted_at_utc": datetime.fromtimestamp(self._clock(), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "inference_ms": round((time.perf_counter() - t0) * 1000, 2)}
         self.last_prediction = pred
         self.history.append(pred)
         log = self.logger.warning if assessment in ("FAILURE_CONFIRMED", "FAILURE_SUSPECTED_UNCONFIRMED") else self.logger.info
         log("[AI] PREDICTION window=%s label=%s model=%s confidence=%.3f assessment=%s rule_failure=%s",
             row["window_start_utc"], label, model_label, confidence, assessment, confirmed)
+        self._write_log(pred)
         self.bus.publish(ANOMALY_PREDICTION, dict(pred))
         return pred
+
+    def _write_log(self, pred):
+        """JSONL kaydı; hata (disk/izin) tahmini ve Controller'ı etkilemez."""
+        if not self.log_path:
+            return
+        try:
+            d = os.path.dirname(self.log_path)
+            if d:
+                os.makedirs(d, exist_ok=True)
+            with open(self.log_path, "a") as f:
+                f.write(json.dumps(pred, sort_keys=True) + "\n")
+        except Exception:
+            self.log_errors += 1
+            if self.log_errors == 1:
+                self.logger.warning("[AI] tahmin kaydı yazılamadı (%s); tahminler yalnızca EventBus/log'a gider", self.log_path)

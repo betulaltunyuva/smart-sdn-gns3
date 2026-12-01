@@ -567,3 +567,11 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 5. **Model dosyası depoya konmadı** (pickle; yeniden üretilebilir, SHA-256 `ml/models/MANIFEST.md`'de).
 6. **Testler:** `ml/tests` 30 geçti.
 
+## 1 Aralık 2026 (devam) — Aşama 10.6: SHADOW entegrasyonu, ayrı AI süreci (yerel, henüz GitHub'da değil)
+
+> GNS3/Docker çalıştırılmadı. Ayrıntı: `README.md` §19.11.
+
+1. 10.5 GitHub'a yüklendi (commit `1e29d42`); model dosyası pickle olduğu için depoya konmadı (`ml/models/MANIFEST.md`).
+2. **Python ortamı uyuşmazlığı** (Controller sistem python'u numpy 1.21 / sklearn yok; model numpy 2.2.6) **ayrı süreç mimarisiyle** çözüldü: Controller yalnızca gözlem olaylarını tek yönlü UNIX soketiyle iletir (`utils/ai_bridge.py`), AI süreci `ml/.venv`'de çalışır (`ai_service/run_ai_agent.py`, `start_ai_agent.sh`). Controller bağımlılıkları değişmedi.
+3. Etkinleştirme: Controller `SDN_AI_AGENT=shadow`, AI `./start_ai_agent.sh`; varsayılan kapalı.
+4. Testler: kök 168, ML 45 geçti (köprü parite testi, süreç çökmesi, bozuk model, boşta CPU dahil).
