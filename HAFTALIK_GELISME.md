@@ -530,3 +530,18 @@ Aşağıdaki çalışmaların varlığı depodaki dosyalar veya belgelerle deste
 **Başarısız / zayıf yönler:** 4 Mbps LOAD gerçekleştirilemedi; iki FAILURE deneyinde recovery uygulanmadı (aktif yolda değildi); FAILURE port durumu özelliklerinde görünmüyor; sınıf dengesizliği sürüyor; CONGESTION'daki iki yönlü trafik kayıtlardan doğrulanamadı.
 
 **Güncel veri seti:** `datasets/stage9_ag_duzeyi_v3.csv` · rapor: `datasets/stage9_v3_kalite_raporu.txt` · ayrıntı: `datasets/README.md` §8 ve `README.md` §19.7.
+
+## 1 Aralık 2026 (devam) — Aşama 10.1–10.3: ilk makine öğrenmesi modelleri
+
+> Veri toplama sonrası Aşama 10'un ilk bölümü yapıldı. Yeni deney yapılmadı, GNS3 çalıştırılmadı, Controller/ajanlar değiştirilmedi, ajan sisteme entegre edilmedi. Kod ve raporlar: `ml/`.
+
+1. **Altyapı:** izole `ml/.venv` (scikit-learn 1.7.2, numpy 2.2.6, pandas 2.3.3); sürümler `ml/requirements.txt` içinde.
+2. **Veri hazırlama:** hedef `label`; `experiment_id`, `window_start_utc` ve sabit `port_count`/`switch_count` girdi dışı. İki özellik seti: `base` (8) ve `temporal` (+10, yalnızca geçmiş pencerelere bakan).
+3. **Doğrulama:** deney bazlı 3 katlı StratifiedGroupKFold. Seed 42 geçersizdi (bir katmanın testinde CONGESTION yok); ilk geçerli tohum 6 kullanıldı. Yardımcı olarak Leave-One-Group-Out. Ön işleme yalnızca eğitimde öğrenildi.
+4. **Modeller:** Dummy, Logistic Regression, Random Forest, Extra Trees (`class_weight="balanced"`).
+5. **Sonuç:** en iyisi temporal Random Forest: Balanced Accuracy 0,730 ± 0,016, Macro F1 0,697, FAILURE recall 0,759 (LOGO Balanced Accuracy 0,634). Temporal Extra Trees: 0,722 ± 0,116, 0,687, FAILURE recall 0,900 (LOGO 0,584). Dummy Balanced Accuracy 0,25.
+6. **Sorunlar:** LOAD ve CONGESTION sık karışıyor (30/53 LOAD → CONGESTION; 21/72 CONGESTION → LOAD). FAILURE sinyali güvenilir değil: port durumu özellikleri yalnızca bir deneyde var, port durumu çıkarılınca recall düşmüyor (model küçük arka plan trafik farkına dayanıyor olabilir), aktif yolda olmayan arızalar zayıf.
+7. **Testler:** 8 ML testi (grup ayrımı, özellik nedenselliği, sızıntı yok, etiket karıştırınca şans düzeyi, rapor tutarlılığı); sonuçlar yeniden çalıştırmada birebir aynı çıktı.
+8. **Sonraki adım:** olay/topoloji tabanlı özelliklerin kullanılabilirliğinin araştırılması (deney kayıtlarında hangi özelliklerin gerçekten bulunduğu).
+
+Ayrıntı: `README.md` §19.8, `ml/README.md`.

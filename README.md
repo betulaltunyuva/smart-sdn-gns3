@@ -11,7 +11,7 @@ Smart SDN, bir omurga bağlantısı arızalandığında bunu Controller'ın otom
 
 > **Dürüst özet.** Mekanizma (arıza onayı, alternatif yol, akış kurulumu, failback) çalışmaktadır ve canlı olarak gösterilmiştir. Aşama 8'de yapılan 12 ölçümlü deneyde ise sonuçlar karışıktır: 6 deney analiz programının ölçütlerine göre `BASARILI`, 6 deney `BASARISIZ` bulunmuştur; bir normal ağ denemesinde %64, bir bağlantı kopması denemesinde %70 paket kaybı yaşanmıştır. Ayrıntılar [Aşama 8 bölümünde](#16-aşama-8-performans-deneyleri) ve [sonuç raporunda](deneyler/ASAMA_8_SONUC_RAPORU.md) yer alır.
 >
-> **Güncel durum (1 Aralık 2026).** **Aşama 9 veri toplama çalışmaları tamamlandı.** Güncel veri seti [`datasets/stage9_ag_duzeyi_v3.csv`](datasets/stage9_ag_duzeyi_v3.csv): **441 gözlem, 23 deney** (NORMAL 280, LOAD 53, CONGESTION 72, FAILURE 36). Sınıflar hâlâ dengesizdir (NORMAL %63,5; FAILURE %8,2) ve gözlemler bağımsız değildir ([bölüm 19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026)). **Aşama 10 henüz başlamamıştır; model eğitilmemiştir.**
+> **Güncel durum (1 Aralık 2026).** **Aşama 9 veri toplama çalışmaları tamamlandı.** Güncel veri seti [`datasets/stage9_ag_duzeyi_v3.csv`](datasets/stage9_ag_duzeyi_v3.csv): **441 gözlem, 23 deney** (NORMAL 280, LOAD 53, CONGESTION 72, FAILURE 36). Sınıflar hâlâ dengesizdir (NORMAL %63,5; FAILURE %8,2) ve gözlemler bağımsız değildir ([bölüm 19.7](#197-aşama-9-v3--genişletilmiş-ağ-durumu-veri-seti-1-aralık-2026)). **Aşama 10'un ilk bölümü (10.1–10.3, çevrimdışı model değerlendirmesi) yapılmıştır; ajan Controller'a entegre edilmemiştir** ([bölüm 19.8](#198-aşama-101103-ilk-model-eğitimi-ve-değerlendirmesi-1-aralık-2026)).
 >
 > **Önceki nihai sürüm (30 Kasım 2026, tarihsel).** Aşama 9 ağ düzeyi veri seti hazırlandı: 258 gözlem, 11 deney (NORMAL 189, LOAD 27, CONGESTION 32, FAILURE 10); sınıflar dengeli değildir ve model eğitilmemiştir ([bölüm 19.6](#196-aşama-9-nihai-ağ-düzeyi-veri-seti-30-kasım-2026-haftası)).
 >
@@ -689,6 +689,30 @@ Nihai dosyalar: [`datasets/stage9_ag_duzeyi_final.csv`](datasets/stage9_ag_duzey
 
 Yardımcı kodlar: [`utils/congestion_experiment.py`](utils/congestion_experiment.py), [`utils/failure_experiment.py`](utils/failure_experiment.py).
 
+### 19.8 Aşama 10.1–10.3: ilk model eğitimi ve değerlendirmesi (1 Aralık 2026)
+
+Kod, raporlar ve testler [`ml/`](ml/) altındadır (ayrıntı: [`ml/README.md`](ml/README.md)). **Bu çalışma Controller'a veya mevcut ajanlara entegre edilmemiştir; yalnızca çevrimdışı değerlendirmedir.** Veri: `datasets/stage9_ag_duzeyi_v3.csv` (441 gözlem, 23 deney).
+
+- **Modeller:** Dummy (referans), Logistic Regression, Random Forest, Extra Trees (`class_weight="balanced"`; yeniden örnekleme/SMOTE yok).
+- **Özellik setleri:** `base` (8 ham ağ özelliği) ve `temporal` (+10 özellik; yalnızca önceki pencerelere bakan fark, hareketli ortalama/std, trafik düşüş oranı). `experiment_id`, `window_start_utc`, `label` ve sabit `port_count`/`switch_count` girdi değildir.
+- **Doğrulama:** deney bazlı (grup = `experiment_id`) 3 katlı StratifiedGroupKFold; seed 42'de bir katmanın test kümesinde CONGESTION olmadığı için geçerli ilk tohum (6) kullanıldı; ek olarak Leave-One-Group-Out (LOGO). Ön işleme yalnızca eğitimde öğrenilir. Sızıntı ve nedensellik testleri `ml/tests/` (8 test).
+
+| Özellikler / Model | Balanced Acc (3 katlı ort ± std) | Macro F1 | FAILURE recall | LOGO Bal. Acc |
+|:--|--:|--:|--:|--:|
+| base / Dummy | 0,250 | 0,195 | 0,000 | 0,250 |
+| base / LogisticRegression | 0,628 ± 0,093 | 0,608 | 0,111 | 0,558 |
+| base / RandomForest | 0,602 ± 0,024 | 0,557 | 0,825 | 0,537 |
+| base / ExtraTrees | 0,675 ± 0,034 | 0,628 | 0,778 | 0,557 |
+| temporal / LogisticRegression | 0,558 ± 0,072 | 0,486 | 0,399 | 0,531 |
+| temporal / **RandomForest** | **0,730 ± 0,016** | **0,697** | 0,759 | **0,634** |
+| temporal / ExtraTrees | 0,722 ± 0,116 | 0,687 | 0,900 | 0,584 |
+
+**Bulgular ve sınırlılıklar**
+- **LOAD ↔ CONGESTION en sık karışan sınıflardır** (temporal RF: 53 LOAD'ın 30'u CONGESTION, 72 CONGESTION'ın 21'i LOAD tahmin edildi); yalnızca Mbps tabanlı özellikler ikisini ayırmaz.
+- **FAILURE recall'una güvenilmemelidir:** port durumu özellikleri 36 FAILURE satırının yalnızca 5'inde (tek deney) sıfırdan farklıdır; port durumu çıkarıldığında recall düşmemektedir, yani model arıza yerine çok küçük arka plan trafik düzeyi farkını kullanıyor olabilir. Aktif yolda olmayan arızalarda (`t2`, `t3`) doğru oran 0,40 ve 0,17'dir (`ml/reports/failure_analysis.md`).
+- NORMAL çoğunluk sınıfıdır; Dummy'nin Accuracy'si 0,635 iken Balanced Accuracy'si 0,25'tir.
+- Sekiz model/özellik kombinasyonu aynı katmanlarda karşılaştırıldığından "en iyi" seçimi iyimserdir; sınıf başına 5–6 deney vardır. **Sonuçlar üretim kullanımı için yeterli değildir.**
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
@@ -702,7 +726,7 @@ Yardımcı kodlar: [`utils/congestion_experiment.py`](utils/congestion_experimen
 - **Deney sınırları.** n = 3, tek arıza noktası, tek ICMP akışı, elle uygulanan Suspend/Resume, zaman damgasız ping kaydı, pcap yok.
 - **Laboratuvar ortamı.** GNS3/Docker/VirtualBox sonuçları üretim ortamı için garanti değildir.
 - **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Model başarısı bu veriyle henüz ölçülmemiştir.
-- **Yapay zekâ bileşeni yoktur.**
+- **Yapay zekâ bileşeni sisteme entegre değildir.** Yalnızca çevrimdışı ilk modeller değerlendirilmiştir (§19.8).
 
 ## 21. Gelecek geliştirmeler
 
