@@ -713,6 +713,34 @@ Kod, raporlar ve testler [`ml/`](ml/) altındadır (ayrıntı: [`ml/README.md`](
 - NORMAL çoğunluk sınıfıdır; Dummy'nin Accuracy'si 0,635 iken Balanced Accuracy'si 0,25'tir.
 - Sekiz model/özellik kombinasyonu aynı katmanlarda karşılaştırıldığından "en iyi" seçimi iyimserdir; sınıf başına 5–6 deney vardır. **Sonuçlar üretim kullanımı için yeterli değildir.**
 
+### 19.9 Aşama 10.4: özellik envanteri ve genişletilmiş özelliklerle yeniden değerlendirme (1 Aralık 2026)
+
+Ayrıntılar: [`ml/reports/feature_availability.md`](ml/reports/feature_availability.md), [`ml/reports/ext/rapor.md`](ml/reports/ext/rapor.md). Yeni özellikler ayrı dosyadadır (`ml/data/stage9_v3_ext_features.csv`); `datasets/stage9_ag_duzeyi_v3.csv` değiştirilmemiştir. Yeni deney yapılmamış, Controller/ajanlar değiştirilmemiştir.
+
+**Özellik kullanılabilirliği (23 deney)**
+- **Kullanılabilir (23/23):** port paket hızları (`sum/max_pps`, `rx/tx_pps`) ve türevi ortalama paket boyutu; geçmişe bakan trafik/paket hızı değişimi.
+- **Bilgi taşımıyor:** trafik taşıyan portlarda `rx/tx_dropped` ve `rx/tx_errors` farkları 23 deneyin hepsinde 0 (CONGESTION kayıpları host tarafındaki `tc` kuyruğunda oluşur, OVS sayaçlarına yansımaz). Sayaç sıfırlanması görülmedi.
+- **Güvenilmez:** boşta (paketsiz) portlardaki `tx_dropped` artışı 12/23 deneyde var ama NORMAL'de ve `v3_load_t1`'de yok, 1 Aralık'ta yük sonrası başlıyor: oturum/zaman artefaktı. Modele alınmadı; yalnızca "karıştırıcı" tanı setinde gösterildi.
+- **Eksik:** zaman damgalı e2e RTT/kayıp 7/23 deneyde (CONGESTION ve FAILURE yok); Controller olay günlükleri 9/23 deneyde ve zaman damgasız; `latency_ms`/`e2e_loss_percent` sütunları 0/23. Bunlar pencere özelliği yapılmadı, eksik deneyler için olay üretilmedi; `LINK_FAILURE` gibi etiketi doğrudan veren olaylar kontrolsüz eklenmedi.
+
+**Sonuçlar** (aynı grup fold'ları; 5 model tohumu ortalaması ± std; LOGO = 23 deney)
+
+| Özellik seti / Model | Bal. Acc (3 katlı) | Macro F1 | FAILURE recall | LOGO Bal. Acc | LOGO Macro F1 | LOAD→CONG / CONG→LOAD |
+|:--|--:|--:|--:|--:|--:|--:|
+| temporal (eski) / RF | 0,717 ± 0,010 | 0,673 | 0,759 | 0,628 | 0,623 | 31 / 20 |
+| temporal (eski) / ET | 0,713 ± 0,006 | 0,677 | 0,900 | 0,597 | 0,601 | 31 / 34 |
+| ext / RF | 0,865 ± 0,010 | 0,827 | 0,867 | 0,867 | 0,870 | 0 / 18 |
+| ext / ET | 0,837 ± 0,003 | 0,795 | 0,929 | 0,796 | 0,796 | 11 / 18 |
+| **ext_temporal / RF** | **0,885 ± 0,004** | **0,860** | 0,767 | 0,817 | 0,821 | 1 / 9 |
+| ext_temporal / ET | 0,795 ± 0,011 | 0,766 | 0,922 | 0,764 | 0,767 | 14 / 27 |
+
+(Önceki bölümde tek tohumla 0,730 bildirilen temporal RF, 5 tohumda 0,717'dir.)
+
+- **Yeni özellikli model eskisinden belirgin biçimde iyidir** (Balanced Accuracy +0,17, LOGO +0,19) ve LOAD/CONGESTION karışması büyük ölçüde azaldı. Kazanç ağırlıklı olarak **ortalama paket boyutundan** gelir (CONGESTION ≈ 700–970 B, `nc` LOAD ≈ 1140–1310 B). Bu gerçek bir ağ etkisi olabilir (tc düşmeleri, yeniden iletim, ACK oranı), ancak LOAD ve CONGESTION deneylerinin **farklı trafik üreticileriyle** yapılmış olması da aynı farkı doğurabilir; mevcut veriyle ayrıştırılamaz, ayrı bir doğrulama deneyi gerektirir. `stage9_load_t2` (VPCS, 964 B) bu örüntüye uymaz.
+- **İki aday var:** `ext_temporal/RF` (en iyi 3 katlı sonuç, NORMAL'i LOAD sanma hatası az) ve `ext/RF` (en iyi LOGO ve FAILURE recall'u, ancak 62 NORMAL gözlemini LOAD sanıyor). Kesin üstünlük iddia edilmez.
+- **FAILURE hâlâ çözülmedi:** recall 0,77 (ext_temporal/RF), ancak aktif yolda olmayan arızalarda (`v3_fail_t2`, `t3`) doğru oran 0,40 ve 0,23; bu arızalarda trafik değişmediği için beklenen bir sınırdır. Karıştırıcı sayaçlı tanı seti FAILURE recall'unu ≈1,0'a çıkarıyor; bu başarı değil, oturum artefaktının belirtisidir.
+- `v3_cong_manual_20261201_t3` (3 Mbps sınır) hâlâ doğru sınıflanmıyor (0,10).
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.

@@ -545,3 +545,13 @@ Aşağıdaki çalışmaların varlığı depodaki dosyalar veya belgelerle deste
 8. **Sonraki adım:** olay/topoloji tabanlı özelliklerin kullanılabilirliğinin araştırılması (deney kayıtlarında hangi özelliklerin gerçekten bulunduğu).
 
 Ayrıntı: `README.md` §19.8, `ml/README.md`.
+
+## 1 Aralık 2026 (devam) — Aşama 10.4: özellik envanteri ve yeniden değerlendirme
+
+> Yeni deney yapılmadı, GNS3 çalıştırılmadı, Controller/ajanlar ve v3 veri seti değiştirilmedi. Ayrıntı: `README.md` §19.9, `ml/reports/`.
+
+1. **Önceki ML çalışması GitHub'a yüklendi** (commit `6f784e0`).
+2. **Özellik envanteri:** ham port kayıtlarından 23 deneyin tamamı için paket hızları ve sayaç farkları çıkarıldı (`ml/extract_port_features.py`; 1 bozuk NUL satırı atlandı). Trafik taşıyan portlarda dropped/error farkları her yerde 0; boşta-port `tx_dropped` artışı oturuma bağlı artefakt (12/23 deney); RTT yalnızca 7/23, Controller olayları 9/23 deneyde ve zaman damgasız → modele alınmadı.
+3. **Yeniden değerlendirme:** aynı grup fold'ları, 5 model tohumu, LOGO. Paket hızı özellikleri (`ext`, `ext_temporal`) Balanced Accuracy'yi 0,717'den 0,885'e, LOGO'yu 0,628'den 0,817–0,867'ye çıkardı; LOAD→CONGESTION karışması 31'den 0–1'e düştü.
+4. **Dikkat:** kazanç ağırlıklı olarak ortalama paket boyutundan geliyor ve LOAD/CONGESTION'ın farklı trafik üreticileriyle üretilmesinden etkilenmiş olabilir (doğrulanmadı). FAILURE'da aktif yolda olmayan arızalar hâlâ ayrılamıyor; karıştırıcı sayaçla FAILURE recall'unun ≈1,0 çıkması başarı sayılmadı.
+5. **Karar:** model ajan olarak entegre edilmedi; iki aday (`ext_temporal/RF`, `ext/RF`) çevrimdışı kaldı.

@@ -56,3 +56,6 @@ ml/.venv/bin/python -m pytest -q ml/tests      # 8 test
 
 ## Sonraki adım önerisi
 (a) v3 deney olay kayıtlarından olay/topoloji tabanlı özellikleri geriye dönük çıkaran bir betik yazmak ve bunları yalnızca FAILURE deneylerinin olay kaydı bulunan alt kümesinde ayrıca değerlendirmek; (b) LOAD ile CONGESTION'ı ayıran düşme/RTT özelliklerinin kaydının tüm deneylerde olup olmadığını denetlemek; (c) özellik seti sabitlendikten sonra tekrarlı grup CV ve kalibrasyon; (d) ancak ardından Controller dışı, yalnızca-gözlemci bir ajan prototipi.
+
+## Aşama 10.4 — genişletilmiş özellikler
+Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.py` → `data/stage9_v3_ext_features.csv` (v3 CSV'ye dokunmaz; yerel ham port CSV'leri gerekir); değerlendirme: `train_eval_ext.py` + `report_ext.py` → `reports/ext/`. Özet ve yorum: ana `README.md` §19.9. Testler: `ml/tests` (14 test).
