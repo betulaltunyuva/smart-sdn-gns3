@@ -1,0 +1,38 @@
+ASAMA 9 V3 - KALITE VE SINIF DAGILIMI
+====================================
+Eski gozlem: 258
+Yeni gozlem: 183
+Toplam gozlem: 441
+Bagimsiz deney oturumu: 23
+
+SINIF DAGILIMI:
+NORMAL: 280 gozlem (%63.5), 5 deney
+LOAD: 53 gozlem (%12.0), 6 deney
+CONGESTION: 72 gozlem (%16.3), 6 deney
+FAILURE: 36 gozlem (%8.2), 6 deney
+
+YENI DENEYLER:
+v3_cong_manual_20261201_t1: 10 gozlem
+v3_cong_manual_20261201_t2: 10 gozlem
+v3_cong_manual_20261201_t3: 10 gozlem
+v3_cong_manual_20261201_t4: 10 gozlem
+v3_fail_manual_20261201_t1: 4 gozlem
+v3_fail_manual_20261201_t2: 5 gozlem
+v3_fail_manual_20261201_t3: 6 gozlem
+v3_fail_manual_20261201_t4: 11 gozlem
+v3_load_t1: 16 gozlem
+v3_load_t3: 10 gozlem
+v3_normal_t1: 33 gozlem
+v3_normal_t2: 58 gozlem
+
+Elenen pencereler: {}
+Minimum port sayisi: 50
+Pencere boyutu: 5 saniye
+
+SINIRLAMALAR:
+- Ayni deneyin zaman pencereleri bagimsiz degildir.
+- Model testinde deney bazli ayirim gerekir.
+- Sinif dengesi deney ve gozlem bazinda ayri incelenmelidir.
+- Port duzeyi gecikme ve e2e kayip alanlari eksiktir.
+- Deney zamanlarinda olcum/manuel islem belirsizligi vardir.
+- Eski 258 gozlemli veri seti korunmustur.

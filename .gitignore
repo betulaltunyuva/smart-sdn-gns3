@@ -10,6 +10,8 @@ datasets/*.csv
 # Aşama 9: yalnızca birleşik veri seti (~1.4 MB) ve küçük anotasyonlar paylaşılır; ham/ara CSV'ler yerelde kalır
 !datasets/stage9_birlesik_etiketli.csv
 !datasets/annotations_*.csv
+# Aşama 9 v3 güncel ağ düzeyi veri seti (küçük, paylaşılır)
+!datasets/stage9_ag_duzeyi_v3.csv
 
 # IDE / editor
 .vscode/

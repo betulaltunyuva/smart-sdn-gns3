@@ -1,0 +1,2 @@
+experiment_id,start_utc,end_utc,label,evidence_type,evidence_note
+v3_normal_t2,2026-12-01T09:57:16.308Z,2026-12-01T10:02:21.421Z,NORMAL,ping_and_port_stats,"ek yuk/ariza/tc yok; e2e ping kayip 0%; olculen yanit sayisi ozette"

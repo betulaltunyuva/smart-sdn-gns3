@@ -1,0 +1,72 @@
+ping_start_utc=2026-11-30T15:49:44Z
+PING 10.0.0.102 (10.0.0.102): 56 data bytes
+64 bytes from 10.0.0.102: seq=0 ttl=64 time=105.480 ms
+64 bytes from 10.0.0.102: seq=1 ttl=64 time=92.688 ms
+64 bytes from 10.0.0.102: seq=2 ttl=64 time=60.912 ms
+64 bytes from 10.0.0.102: seq=3 ttl=64 time=87.265 ms
+64 bytes from 10.0.0.102: seq=4 ttl=64 time=90.223 ms
+64 bytes from 10.0.0.102: seq=5 ttl=64 time=102.381 ms
+64 bytes from 10.0.0.102: seq=6 ttl=64 time=112.420 ms
+64 bytes from 10.0.0.102: seq=7 ttl=64 time=62.382 ms
+64 bytes from 10.0.0.102: seq=8 ttl=64 time=97.778 ms
+64 bytes from 10.0.0.102: seq=9 ttl=64 time=97.358 ms
+64 bytes from 10.0.0.102: seq=10 ttl=64 time=91.476 ms
+64 bytes from 10.0.0.102: seq=11 ttl=64 time=106.946 ms
+64 bytes from 10.0.0.102: seq=12 ttl=64 time=102.721 ms
+64 bytes from 10.0.0.102: seq=13 ttl=64 time=94.194 ms
+64 bytes from 10.0.0.102: seq=14 ttl=64 time=81.477 ms
+64 bytes from 10.0.0.102: seq=15 ttl=64 time=105.072 ms
+64 bytes from 10.0.0.102: seq=16 ttl=64 time=102.787 ms
+64 bytes from 10.0.0.102: seq=17 ttl=64 time=96.936 ms
+64 bytes from 10.0.0.102: seq=18 ttl=64 time=88.867 ms
+64 bytes from 10.0.0.102: seq=19 ttl=64 time=104.942 ms
+64 bytes from 10.0.0.102: seq=20 ttl=64 time=106.228 ms
+64 bytes from 10.0.0.102: seq=21 ttl=64 time=98.197 ms
+64 bytes from 10.0.0.102: seq=22 ttl=64 time=87.347 ms
+64 bytes from 10.0.0.102: seq=23 ttl=64 time=102.501 ms
+64 bytes from 10.0.0.102: seq=24 ttl=64 time=107.974 ms
+64 bytes from 10.0.0.102: seq=25 ttl=64 time=99.718 ms
+64 bytes from 10.0.0.102: seq=26 ttl=64 time=85.708 ms
+64 bytes from 10.0.0.102: seq=27 ttl=64 time=97.850 ms
+64 bytes from 10.0.0.102: seq=28 ttl=64 time=97.042 ms
+64 bytes from 10.0.0.102: seq=29 ttl=64 time=102.061 ms
+64 bytes from 10.0.0.102: seq=30 ttl=64 time=88.529 ms
+64 bytes from 10.0.0.102: seq=31 ttl=64 time=104.114 ms
+64 bytes from 10.0.0.102: seq=32 ttl=64 time=104.045 ms
+64 bytes from 10.0.0.102: seq=33 ttl=64 time=93.026 ms
+64 bytes from 10.0.0.102: seq=34 ttl=64 time=80.421 ms
+64 bytes from 10.0.0.102: seq=35 ttl=64 time=108.376 ms
+64 bytes from 10.0.0.102: seq=36 ttl=64 time=107.841 ms
+64 bytes from 10.0.0.102: seq=37 ttl=64 time=94.357 ms
+64 bytes from 10.0.0.102: seq=38 ttl=64 time=88.641 ms
+64 bytes from 10.0.0.102: seq=39 ttl=64 time=103.244 ms
+64 bytes from 10.0.0.102: seq=40 ttl=64 time=99.435 ms
+64 bytes from 10.0.0.102: seq=41 ttl=64 time=71.873 ms
+64 bytes from 10.0.0.102: seq=42 ttl=64 time=113.300 ms
+64 bytes from 10.0.0.102: seq=43 ttl=64 time=70.406 ms
+64 bytes from 10.0.0.102: seq=44 ttl=64 time=100.201 ms
+64 bytes from 10.0.0.102: seq=45 ttl=64 time=109.013 ms
+64 bytes from 10.0.0.102: seq=46 ttl=64 time=87.000 ms
+64 bytes from 10.0.0.102: seq=47 ttl=64 time=84.695 ms
+64 bytes from 10.0.0.102: seq=48 ttl=64 time=106.161 ms
+64 bytes from 10.0.0.102: seq=49 ttl=64 time=97.931 ms
+64 bytes from 10.0.0.102: seq=50 ttl=64 time=86.858 ms
+64 bytes from 10.0.0.102: seq=51 ttl=64 time=75.364 ms
+64 bytes from 10.0.0.102: seq=52 ttl=64 time=109.386 ms
+64 bytes from 10.0.0.102: seq=53 ttl=64 time=36.977 ms
+64 bytes from 10.0.0.102: seq=54 ttl=64 time=7.913 ms
+64 bytes from 10.0.0.102: seq=55 ttl=64 time=18.485 ms
+64 bytes from 10.0.0.102: seq=56 ttl=64 time=4.709 ms
+64 bytes from 10.0.0.102: seq=57 ttl=64 time=5.453 ms
+64 bytes from 10.0.0.102: seq=58 ttl=64 time=5.198 ms
+64 bytes from 10.0.0.102: seq=59 ttl=64 time=4.055 ms
+64 bytes from 10.0.0.102: seq=60 ttl=64 time=4.513 ms
+64 bytes from 10.0.0.102: seq=61 ttl=64 time=5.370 ms
+64 bytes from 10.0.0.102: seq=62 ttl=64 time=4.223 ms
+64 bytes from 10.0.0.102: seq=63 ttl=64 time=3.158 ms
+64 bytes from 10.0.0.102: seq=64 ttl=64 time=3.762 ms
+
+--- 10.0.0.102 ping statistics ---
+65 packets transmitted, 65 packets received, 0% packet loss
+round-trip min/avg/max = 3.158/79.337/113.300 ms
+ping_end_utc=2026-11-30T15:50:49Z

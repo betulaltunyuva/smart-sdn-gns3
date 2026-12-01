@@ -1,0 +1,6 @@
+qdisc prio 1: root refcnt 2 bands 3 priomap 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+ Sent 3783380 bytes 2582 pkt (dropped 124, overlimits 0 requeues 0) 
+ backlog 12112b 8p requeues 0
+qdisc tbf 30: parent 1:3 rate 500Kbit burst 15Kb lat 50ms 
+ Sent 3782180 bytes 2562 pkt (dropped 124, overlimits 5243 requeues 0) 
+ backlog 12112b 8p requeues 0

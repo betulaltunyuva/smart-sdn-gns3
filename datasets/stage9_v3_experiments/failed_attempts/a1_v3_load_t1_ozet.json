@@ -1,0 +1,81 @@
+{
+  "experiment_id": "v3_load_t1",
+  "declared_load_mbps": 3.0,
+  "config": {
+    "duration_sec": 90,
+    "pre_sec": 20,
+    "post_sec": 20,
+    "chunk_bytes": 37500,
+    "period_sec": 0.1,
+    "dst_ip": "10.0.0.102",
+    "port": 5001
+  },
+  "preflight": [
+    [
+      "OK",
+      "A1 konteyner çalışıyor (GNS3.AlpineLinux-1.f281cd99-94ce-4bb7-aa2f-347e96ba6b32)"
+    ],
+    [
+      "OK",
+      "A2 konteyner çalışıyor (GNS3.AlpineLinux-2.f281cd99-94ce-4bb7-aa2f-347e96ba6b32)"
+    ],
+    [
+      "OK",
+      "A2 eth0 IP = 10.0.0.102"
+    ],
+    [
+      "OK",
+      "A1 üzerinde çalışan (canlı) nc yok"
+    ],
+    [
+      "OK",
+      "A1 eth0 sayaçları okunabiliyor"
+    ],
+    [
+      "OK",
+      "A2 üzerinde çalışan (canlı) nc yok"
+    ],
+    [
+      "OK",
+      "A2 eth0 sayaçları okunabiliyor"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/stage9_v3_experiments/e2e_ping_v3_load_t1.csv"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/stage9_v3_experiments/v3_load_t1_sayac.csv"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/stage9_v3_experiments/v3_load_t1_ozet.json"
+    ],
+    [
+      "OK",
+      "çıktı yok (üzerine yazılmaz): datasets/stage9_v3_experiments/annotations_v3_load_t1.csv"
+    ],
+    [
+      "OK",
+      "Controller (pid 34414) dataset ortamı uyuşuyor"
+    ],
+    [
+      "OK",
+      "Controller ONLINE, 4 switch, edge_count=4 10 sn kararlı"
+    ],
+    [
+      "OK",
+      "yük ortalaması 0.87 <= 6.0"
+    ]
+  ],
+  "aborted": true,
+  "abort_reason": "host_stall: döngü 6.7 sn geç kaldı",
+  "started": true,
+  "ping_start_utc": "2026-12-01T10:04:56.510Z",
+  "ping_end_utc": "2026-12-01T10:05:21.531Z",
+  "slots_skipped": 6,
+  "cleanup_no_nc_left": true,
+  "load_verified": false,
+  "verdict": {},
+  "annotation_written": false
+}

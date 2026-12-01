@@ -1,0 +1,2 @@
+experiment_id,start_utc,end_utc,label,evidence_type,evidence_note
+v3_fail_manual_20261201_t3,2026-12-01T10:51:12Z,2026-12-01T10:51:45Z,FAILURE,physical_link_down,GNS3 manuel Suspend/Resume; Controller LINK_FAILURE ve LINK_UP kayitlari.
