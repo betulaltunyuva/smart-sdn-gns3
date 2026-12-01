@@ -67,3 +67,37 @@ def test_results_files_match_data(df):
 def test_preprocessing_inside_pipeline():
     lr = te.models()["LogisticRegression"]
     assert [s[0] for s in lr.steps][1].startswith("standardscaler")  # fold içinde, yalnızca eğitimde fit edilir
+
+
+# ---- Aşama 10.4 (genişletilmiş özellikler) ----
+from features_ext import load_ext, build_ext, EXT_FILE
+
+@pytest.fixture(scope="module")
+def dfx():
+    if not EXT_FILE.exists(): pytest.skip("önce extract_port_features.py çalıştırın")
+    return load_ext()
+
+def test_ext_rows_identical_to_v3(dfx, df):
+    assert (dfx[[c.GROUP, c.TIME, c.TARGET]].values == df[[c.GROUP, c.TIME, c.TARGET]].values).all()
+    assert (dfx.n_ports_with_delta + dfx.n_delta_missing >= 0).all()
+    assert (dfx.n_counter_reset == 0).all()
+
+@pytest.mark.parametrize("kind", ["ext", "ext_temporal", "ext_confounded"])
+def test_ext_features_no_forbidden(dfx, kind):
+    X, feats = build_ext(dfx, kind)
+    assert not any(k in f for f in feats for k in ("label", "experiment", "window", "event", "failure"))
+    assert np.isfinite(X.values).all()
+
+def test_confounded_set_is_diagnostic_only(dfx):
+    assert "idle_tx_dropped_delta_sum" in build_ext(dfx, "ext_confounded")[1]
+    for k in ("ext", "ext_temporal"):
+        assert "idle_tx_dropped_delta_sum" not in build_ext(dfx, k)[1]
+
+def test_ext_temporal_is_causal(dfx):
+    X0, _ = build_ext(dfx, "ext_temporal")
+    d2 = dfx.copy(); g = d2[c.GROUP].iloc[200]
+    idx = list(d2.index[d2[c.GROUP] == g]); cut = idx[len(idx) // 2]
+    for col in ["sum_pps", "sum_rx_mbps", "sum_tx_mbps", "max_port_throughput_mbps", "sum_rx_pps"]:
+        d2.loc[[i for i in idx if i > cut], col] *= 5
+    X1, _ = build_ext(d2, "ext_temporal")
+    pd.testing.assert_frame_equal(X0.loc[:cut], X1.loc[:cut])
