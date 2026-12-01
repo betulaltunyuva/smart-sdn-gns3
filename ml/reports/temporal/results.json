@@ -1,0 +1,3238 @@
+{
+ "meta": {
+  "feature_set": "temporal",
+  "features": [
+   "active_port_count",
+   "sum_rx_mbps",
+   "sum_tx_mbps",
+   "max_rx_mbps",
+   "max_tx_mbps",
+   "max_port_throughput_mbps",
+   "link_down_port_count",
+   "admin_down_port_count",
+   "sum_rx_mbps_delta",
+   "sum_rx_mbps_roll_mean3",
+   "sum_rx_mbps_roll_std3",
+   "sum_tx_mbps_delta",
+   "sum_tx_mbps_roll_mean3",
+   "sum_tx_mbps_roll_std3",
+   "max_port_throughput_mbps_delta",
+   "max_port_throughput_mbps_roll_mean3",
+   "max_port_throughput_mbps_roll_std3",
+   "sum_rx_drop_ratio"
+  ],
+  "excluded": [
+   "experiment_id",
+   "label",
+   "window_start_utc"
+  ],
+  "constant_dropped": [
+   "port_count",
+   "switch_count"
+  ],
+  "fold_seed": 6,
+  "model_seed": 42,
+  "default_seed_42_valid": false,
+  "versions": {
+   "python": "3.10.12",
+   "sklearn": "1.7.2",
+   "numpy": "2.2.6",
+   "pandas": "2.3.3"
+  },
+  "n_rows": 441,
+  "n_groups": 23
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 352,
+   "n_test": 89,
+   "train_classes": {
+    "NORMAL": 222,
+    "CONGESTION": 62,
+    "LOAD": 42,
+    "FAILURE": 26
+   },
+   "test_classes": {
+    "NORMAL": 58,
+    "LOAD": 11,
+    "FAILURE": 10,
+    "CONGESTION": 10
+   },
+   "test_groups": [
+    "failure_t3_retry1",
+    "s98_load_t5",
+    "v3_cong_manual_20261201_t2",
+    "v3_fail_manual_20261201_t2",
+    "v3_normal_t2"
+   ],
+   "group_overlap": []
+  },
+  {
+   "fold": 1,
+   "n_train": 254,
+   "n_test": 187,
+   "train_classes": {
+    "NORMAL": 162,
+    "LOAD": 40,
+    "CONGESTION": 31,
+    "FAILURE": 21
+   },
+   "test_classes": {
+    "NORMAL": 118,
+    "CONGESTION": 41,
+    "FAILURE": 15,
+    "LOAD": 13
+   },
+   "test_groups": [
+    "normal_t2",
+    "normal_t3",
+    "s98_load_t3_retry2",
+    "stage9_congestion_t1",
+    "stage9_failure_t1",
+    "v3_cong_manual_20261201_t3",
+    "v3_cong_manual_20261201_t4",
+    "v3_fail_manual_20261201_t1",
+    "v3_fail_manual_20261201_t3",
+    "v3_load_t3"
+   ],
+   "group_overlap": []
+  },
+  {
+   "fold": 2,
+   "n_train": 276,
+   "n_test": 165,
+   "train_classes": {
+    "NORMAL": 176,
+    "CONGESTION": 51,
+    "FAILURE": 25,
+    "LOAD": 24
+   },
+   "test_classes": {
+    "NORMAL": 104,
+    "LOAD": 29,
+    "CONGESTION": 21,
+    "FAILURE": 11
+   },
+   "test_groups": [
+    "congestion_t3",
+    "s98_load_t4",
+    "stage9_load_t2",
+    "stage9_normal_t1",
+    "v3_cong_manual_20261201_t1",
+    "v3_fail_manual_20261201_t4",
+    "v3_load_t1",
+    "v3_normal_t1"
+   ],
+   "group_overlap": []
+  }
+ ],
+ "models": {
+  "Dummy(most_frequent)": {
+   "cv3_summary": {
+    "accuracy": {
+     "mean": 0.6376681554474021,
+     "std": 0.009915957294061193
+    },
+    "balanced_accuracy": {
+     "mean": 0.25,
+     "std": 0.0
+    },
+    "macro_f1": {
+     "mean": 0.1946766949004397,
+     "std": 0.0018408589574980246
+    },
+    "failure_recall": {
+     "mean": 0.0,
+     "std": 0.0
+    }
+   },
+   "cv3_per_fold": [
+    {
+     "accuracy": 0.651685393258427,
+     "balanced_accuracy": 0.25,
+     "macro_f1": 0.19727891156462585,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.651685393258427,
+       "recall": 1.0,
+       "f1": 0.7891156462585034,
+       "support": 58
+      },
+      "LOAD": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 11
+      },
+      "CONGESTION": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 10
+      },
+      "FAILURE": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 10
+      }
+     },
+     "confusion_matrix": [
+      [
+       58,
+       0,
+       0,
+       0
+      ],
+      [
+       11,
+       0,
+       0,
+       0
+      ],
+      [
+       10,
+       0,
+       0,
+       0
+      ],
+      [
+       10,
+       0,
+       0,
+       0
+      ]
+     ],
+     "fold": 0,
+     "test_groups": [
+      "failure_t3_retry1",
+      "s98_load_t5",
+      "v3_cong_manual_20261201_t2",
+      "v3_fail_manual_20261201_t2",
+      "v3_normal_t2"
+     ]
+    },
+    {
+     "accuracy": 0.6310160427807486,
+     "balanced_accuracy": 0.25,
+     "macro_f1": 0.19344262295081968,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.6310160427807486,
+       "recall": 1.0,
+       "f1": 0.7737704918032787,
+       "support": 118
+      },
+      "LOAD": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 13
+      },
+      "CONGESTION": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 41
+      },
+      "FAILURE": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 15
+      }
+     },
+     "confusion_matrix": [
+      [
+       118,
+       0,
+       0,
+       0
+      ],
+      [
+       13,
+       0,
+       0,
+       0
+      ],
+      [
+       41,
+       0,
+       0,
+       0
+      ],
+      [
+       15,
+       0,
+       0,
+       0
+      ]
+     ],
+     "fold": 1,
+     "test_groups": [
+      "normal_t2",
+      "normal_t3",
+      "s98_load_t3_retry2",
+      "stage9_congestion_t1",
+      "stage9_failure_t1",
+      "v3_cong_manual_20261201_t3",
+      "v3_cong_manual_20261201_t4",
+      "v3_fail_manual_20261201_t1",
+      "v3_fail_manual_20261201_t3",
+      "v3_load_t3"
+     ]
+    },
+    {
+     "accuracy": 0.6303030303030303,
+     "balanced_accuracy": 0.25,
+     "macro_f1": 0.19330855018587362,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.6303030303030303,
+       "recall": 1.0,
+       "f1": 0.7732342007434945,
+       "support": 104
+      },
+      "LOAD": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 29
+      },
+      "CONGESTION": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 21
+      },
+      "FAILURE": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 11
+      }
+     },
+     "confusion_matrix": [
+      [
+       104,
+       0,
+       0,
+       0
+      ],
+      [
+       29,
+       0,
+       0,
+       0
+      ],
+      [
+       21,
+       0,
+       0,
+       0
+      ],
+      [
+       11,
+       0,
+       0,
+       0
+      ]
+     ],
+     "fold": 2,
+     "test_groups": [
+      "congestion_t3",
+      "s98_load_t4",
+      "stage9_load_t2",
+      "stage9_normal_t1",
+      "v3_cong_manual_20261201_t1",
+      "v3_fail_manual_20261201_t4",
+      "v3_load_t1",
+      "v3_normal_t1"
+     ]
+    }
+   ],
+   "cv3_pooled": {
+    "accuracy": 0.6349206349206349,
+    "balanced_accuracy": 0.25,
+    "macro_f1": 0.1941747572815534,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.6349206349206349,
+      "recall": 1.0,
+      "f1": 0.7766990291262136,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      280,
+      0,
+      0,
+      0
+     ],
+     [
+      53,
+      0,
+      0,
+      0
+     ],
+     [
+      72,
+      0,
+      0,
+      0
+     ],
+     [
+      36,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "cv3_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 48
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 70
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 11
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 21
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 71
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 4
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 6
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 11
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 16
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 33
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 58
+     }
+    }
+   ],
+   "logo_pooled": {
+    "accuracy": 0.6349206349206349,
+    "balanced_accuracy": 0.25,
+    "macro_f1": 0.1941747572815534,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.6349206349206349,
+      "recall": 1.0,
+      "f1": 0.7766990291262136,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      280,
+      0,
+      0,
+      0
+     ],
+     [
+      53,
+      0,
+      0,
+      0
+     ],
+     [
+      72,
+      0,
+      0,
+      0
+     ],
+     [
+      36,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "logo_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 48
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 70
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 11
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 21
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 71
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 4
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 6
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 11
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 16
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 33
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 58
+     }
+    }
+   ]
+  },
+  "LogisticRegression": {
+   "cv3_summary": {
+    "accuracy": {
+     "mean": 0.6466996468318346,
+     "std": 0.028454596410254433
+    },
+    "balanced_accuracy": {
+     "mean": 0.558280866017926,
+     "std": 0.07192296234033467
+    },
+    "macro_f1": {
+     "mean": 0.48586600287003034,
+     "std": 0.06787037046828566
+    },
+    "failure_recall": {
+     "mean": 0.39898989898989895,
+     "std": 0.2597629459388861
+    }
+   },
+   "cv3_per_fold": [
+    {
+     "accuracy": 0.651685393258427,
+     "balanced_accuracy": 0.47758620689655173,
+     "macro_f1": 0.39015794618511085,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.8392857142857143,
+       "recall": 0.8103448275862069,
+       "f1": 0.8245614035087719,
+       "support": 58
+      },
+      "LOAD": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "support": 11
+      },
+      "CONGESTION": {
+       "precision": 0.47619047619047616,
+       "recall": 1.0,
+       "f1": 0.6451612903225806,
+       "support": 10
+      },
+      "FAILURE": {
+       "precision": 0.08333333333333333,
+       "recall": 0.1,
+       "f1": 0.09090909090909091,
+       "support": 10
+      }
+     },
+     "confusion_matrix": [
+      [
+       47,
+       0,
+       0,
+       11
+      ],
+      [
+       0,
+       0,
+       11,
+       0
+      ],
+      [
+       0,
+       0,
+       10,
+       0
+      ],
+      [
+       9,
+       0,
+       0,
+       1
+      ]
+     ],
+     "fold": 0,
+     "test_groups": [
+      "failure_t3_retry1",
+      "s98_load_t5",
+      "v3_cong_manual_20261201_t2",
+      "v3_fail_manual_20261201_t2",
+      "v3_normal_t2"
+     ]
+    },
+    {
+     "accuracy": 0.6096256684491979,
+     "balanced_accuracy": 0.6522532621023733,
+     "macro_f1": 0.5400094425880239,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9125,
+       "recall": 0.6186440677966102,
+       "f1": 0.7373737373737373,
+       "support": 118
+      },
+      "LOAD": {
+       "precision": 0.35714285714285715,
+       "recall": 0.7692307692307693,
+       "f1": 0.4878048780487805,
+       "support": 13
+      },
+      "CONGESTION": {
+       "precision": 0.8695652173913043,
+       "recall": 0.4878048780487805,
+       "f1": 0.625,
+       "support": 41
+      },
+      "FAILURE": {
+       "precision": 0.19642857142857142,
+       "recall": 0.7333333333333333,
+       "f1": 0.30985915492957744,
+       "support": 15
+      }
+     },
+     "confusion_matrix": [
+      [
+       73,
+       0,
+       0,
+       45
+      ],
+      [
+       0,
+       10,
+       3,
+       0
+      ],
+      [
+       3,
+       18,
+       20,
+       0
+      ],
+      [
+       4,
+       0,
+       0,
+       11
+      ]
+     ],
+     "fold": 1,
+     "test_groups": [
+      "normal_t2",
+      "normal_t3",
+      "s98_load_t3_retry2",
+      "stage9_congestion_t1",
+      "stage9_failure_t1",
+      "v3_cong_manual_20261201_t3",
+      "v3_cong_manual_20261201_t4",
+      "v3_fail_manual_20261201_t1",
+      "v3_fail_manual_20261201_t3",
+      "v3_load_t3"
+     ]
+    },
+    {
+     "accuracy": 0.6787878787878788,
+     "balanced_accuracy": 0.5450031290548532,
+     "macro_f1": 0.5274306198369563,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9111111111111111,
+       "recall": 0.7884615384615384,
+       "f1": 0.845360824742268,
+       "support": 104
+      },
+      "LOAD": {
+       "precision": 0.5925925925925926,
+       "recall": 0.5517241379310345,
+       "f1": 0.5714285714285714,
+       "support": 29
+      },
+      "CONGESTION": {
+       "precision": 0.5,
+       "recall": 0.47619047619047616,
+       "f1": 0.4878048780487805,
+       "support": 21
+      },
+      "FAILURE": {
+       "precision": 0.14285714285714285,
+       "recall": 0.36363636363636365,
+       "f1": 0.20512820512820512,
+       "support": 11
+      }
+     },
+     "confusion_matrix": [
+      [
+       82,
+       0,
+       0,
+       22
+      ],
+      [
+       1,
+       16,
+       10,
+       2
+      ],
+      [
+       0,
+       11,
+       10,
+       0
+      ],
+      [
+       7,
+       0,
+       0,
+       4
+      ]
+     ],
+     "fold": 2,
+     "test_groups": [
+      "congestion_t3",
+      "s98_load_t4",
+      "stage9_load_t2",
+      "stage9_normal_t1",
+      "v3_cong_manual_20261201_t1",
+      "v3_fail_manual_20261201_t4",
+      "v3_load_t1",
+      "v3_normal_t1"
+     ]
+    }
+   ],
+   "cv3_pooled": {
+    "accuracy": 0.6439909297052154,
+    "balanced_accuracy": 0.5529986522911051,
+    "macro_f1": 0.5276399975888466,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.8938053097345132,
+      "recall": 0.7214285714285714,
+      "f1": 0.7984189723320159,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.4727272727272727,
+      "recall": 0.49056603773584906,
+      "f1": 0.48148148148148145,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.625,
+      "recall": 0.5555555555555556,
+      "f1": 0.5882352941176471,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.16666666666666666,
+      "recall": 0.4444444444444444,
+      "f1": 0.24242424242424243,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      202,
+      0,
+      0,
+      78
+     ],
+     [
+      1,
+      26,
+      24,
+      2
+     ],
+     [
+      3,
+      29,
+      40,
+      0
+     ],
+     [
+      20,
+      0,
+      0,
+      16
+     ]
+    ]
+   },
+   "cv3_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.2,
+     "pred_counts": {
+      "NORMAL": 4,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 0.7291666666666666,
+     "pred_counts": {
+      "NORMAL": 35,
+      "FAILURE": 13
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 0.5428571428571428,
+     "pred_counts": {
+      "NORMAL": 38,
+      "FAILURE": 32
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 11
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.42857142857142855,
+     "pred_counts": {
+      "CONGESTION": 9,
+      "LOAD": 9,
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 7,
+      "FAILURE": 2,
+      "NORMAL": 1
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 0.7746478873239436,
+     "pred_counts": {
+      "NORMAL": 55,
+      "FAILURE": 16
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.1,
+     "pred_counts": {
+      "LOAD": 9,
+      "CONGESTION": 1
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 0.75,
+     "pred_counts": {
+      "FAILURE": 3,
+      "NORMAL": 1
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.5,
+     "pred_counts": {
+      "FAILURE": 3,
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 0.36363636363636365,
+     "pred_counts": {
+      "NORMAL": 7,
+      "FAILURE": 4
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.8125,
+     "pred_counts": {
+      "LOAD": 13,
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 0.8181818181818182,
+     "pred_counts": {
+      "NORMAL": 27,
+      "FAILURE": 6
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 0.8103448275862069,
+     "pred_counts": {
+      "NORMAL": 47,
+      "FAILURE": 11
+     }
+    }
+   ],
+   "logo_pooled": {
+    "accuracy": 0.6598639455782312,
+    "balanced_accuracy": 0.5308662773285414,
+    "macro_f1": 0.5163748278177924,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.8921161825726142,
+      "recall": 0.7678571428571429,
+      "f1": 0.8253358925143954,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.4444444444444444,
+      "recall": 0.4528301886792453,
+      "f1": 0.4485981308411215,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.6,
+      "recall": 0.5416666666666666,
+      "f1": 0.5693430656934306,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.16049382716049382,
+      "recall": 0.3611111111111111,
+      "f1": 0.2222222222222222,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      215,
+      0,
+      0,
+      65
+     ],
+     [
+      0,
+      24,
+      26,
+      3
+     ],
+     [
+      3,
+      30,
+      39,
+      0
+     ],
+     [
+      23,
+      0,
+      0,
+      13
+     ]
+    ]
+   },
+   "logo_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.2,
+     "pred_counts": {
+      "NORMAL": 4,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 0.75,
+     "pred_counts": {
+      "NORMAL": 36,
+      "FAILURE": 12
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 0.8571428571428571,
+     "pred_counts": {
+      "NORMAL": 60,
+      "FAILURE": 10
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.3333333333333333,
+     "pred_counts": {
+      "CONGESTION": 2,
+      "LOAD": 1
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 11
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.42857142857142855,
+     "pred_counts": {
+      "CONGESTION": 9,
+      "LOAD": 9,
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 7,
+      "FAILURE": 3
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 0.7605633802816901,
+     "pred_counts": {
+      "NORMAL": 54,
+      "FAILURE": 17
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 0.5,
+     "pred_counts": {
+      "NORMAL": 2,
+      "FAILURE": 2
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "NORMAL": 5
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.16666666666666666,
+     "pred_counts": {
+      "NORMAL": 5,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 0.36363636363636365,
+     "pred_counts": {
+      "NORMAL": 7,
+      "FAILURE": 4
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.8125,
+     "pred_counts": {
+      "LOAD": 13,
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 0.696969696969697,
+     "pred_counts": {
+      "NORMAL": 23,
+      "FAILURE": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 0.7241379310344828,
+     "pred_counts": {
+      "NORMAL": 42,
+      "FAILURE": 16
+     }
+    }
+   ]
+  },
+  "RandomForest": {
+   "cv3_summary": {
+    "accuracy": {
+     "mean": 0.8289063803934921,
+     "std": 0.012214352246420408
+    },
+    "balanced_accuracy": {
+     "mean": 0.7299352593051186,
+     "std": 0.016003959111795217
+    },
+    "macro_f1": {
+     "mean": 0.6971600044871447,
+     "std": 0.02524425677522371
+    },
+    "failure_recall": {
+     "mean": 0.7585858585858586,
+     "std": 0.10728965606687854
+    }
+   },
+   "cv3_per_fold": [
+    {
+     "accuracy": 0.8314606741573034,
+     "balanced_accuracy": 0.7236677115987461,
+     "macro_f1": 0.6995261984392419,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9473684210526315,
+       "recall": 0.9310344827586207,
+       "f1": 0.9391304347826087,
+       "support": 58
+      },
+      "LOAD": {
+       "precision": 0.8,
+       "recall": 0.36363636363636365,
+       "f1": 0.5,
+       "support": 11
+      },
+      "CONGESTION": {
+       "precision": 0.5625,
+       "recall": 0.9,
+       "f1": 0.6923076923076923,
+       "support": 10
+      },
+      "FAILURE": {
+       "precision": 0.6363636363636364,
+       "recall": 0.7,
+       "f1": 0.6666666666666666,
+       "support": 10
+      }
+     },
+     "confusion_matrix": [
+      [
+       54,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       4,
+       7,
+       0
+      ],
+      [
+       0,
+       1,
+       9,
+       0
+      ],
+      [
+       3,
+       0,
+       0,
+       7
+      ]
+     ],
+     "fold": 0,
+     "test_groups": [
+      "failure_t3_retry1",
+      "s98_load_t5",
+      "v3_cong_manual_20261201_t2",
+      "v3_fail_manual_20261201_t2",
+      "v3_normal_t2"
+     ]
+    },
+    {
+     "accuracy": 0.8128342245989305,
+     "balanced_accuracy": 0.7142347971719614,
+     "macro_f1": 0.6651271166716765,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9576271186440678,
+       "recall": 0.9576271186440678,
+       "f1": 0.9576271186440678,
+       "support": 118
+      },
+      "LOAD": {
+       "precision": 0.3225806451612903,
+       "recall": 0.7692307692307693,
+       "f1": 0.45454545454545453,
+       "support": 13
+      },
+      "CONGESTION": {
+       "precision": 0.8636363636363636,
+       "recall": 0.4634146341463415,
+       "f1": 0.6031746031746031,
+       "support": 41
+      },
+      "FAILURE": {
+       "precision": 0.625,
+       "recall": 0.6666666666666666,
+       "f1": 0.6451612903225806,
+       "support": 15
+      }
+     },
+     "confusion_matrix": [
+      [
+       113,
+       4,
+       0,
+       1
+      ],
+      [
+       0,
+       10,
+       3,
+       0
+      ],
+      [
+       0,
+       17,
+       19,
+       5
+      ],
+      [
+       5,
+       0,
+       0,
+       10
+      ]
+     ],
+     "fold": 1,
+     "test_groups": [
+      "normal_t2",
+      "normal_t3",
+      "s98_load_t3_retry2",
+      "stage9_congestion_t1",
+      "stage9_failure_t1",
+      "v3_cong_manual_20261201_t3",
+      "v3_cong_manual_20261201_t4",
+      "v3_fail_manual_20261201_t1",
+      "v3_fail_manual_20261201_t3",
+      "v3_load_t3"
+     ]
+    },
+    {
+     "accuracy": 0.8424242424242424,
+     "balanced_accuracy": 0.7519032691446484,
+     "macro_f1": 0.7268266983505156,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9719626168224299,
+       "recall": 1.0,
+       "f1": 0.985781990521327,
+       "support": 104
+      },
+      "LOAD": {
+       "precision": 0.7,
+       "recall": 0.2413793103448276,
+       "f1": 0.358974358974359,
+       "support": 29
+      },
+      "CONGESTION": {
+       "precision": 0.47368421052631576,
+       "recall": 0.8571428571428571,
+       "f1": 0.6101694915254238,
+       "support": 21
+      },
+      "FAILURE": {
+       "precision": 1.0,
+       "recall": 0.9090909090909091,
+       "f1": 0.9523809523809523,
+       "support": 11
+      }
+     },
+     "confusion_matrix": [
+      [
+       104,
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       7,
+       20,
+       0
+      ],
+      [
+       0,
+       3,
+       18,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       10
+      ]
+     ],
+     "fold": 2,
+     "test_groups": [
+      "congestion_t3",
+      "s98_load_t4",
+      "stage9_load_t2",
+      "stage9_normal_t1",
+      "v3_cong_manual_20261201_t1",
+      "v3_fail_manual_20261201_t4",
+      "v3_load_t1",
+      "v3_normal_t1"
+     ]
+    }
+   ],
+   "cv3_pooled": {
+    "accuracy": 0.8276643990929705,
+    "balanced_accuracy": 0.6882431117100929,
+    "macro_f1": 0.6875007211623015,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.9609929078014184,
+      "recall": 0.9678571428571429,
+      "f1": 0.9644128113879004,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.45652173913043476,
+      "recall": 0.39622641509433965,
+      "f1": 0.42424242424242425,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.6052631578947368,
+      "recall": 0.6388888888888888,
+      "f1": 0.6216216216216216,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.7297297297297297,
+      "recall": 0.75,
+      "f1": 0.7397260273972602,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      271,
+      4,
+      0,
+      5
+     ],
+     [
+      2,
+      21,
+      30,
+      0
+     ],
+     [
+      0,
+      21,
+      46,
+      5
+     ],
+     [
+      9,
+      0,
+      0,
+      27
+     ]
+    ]
+   },
+   "cv3_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 0.9791666666666666,
+     "pred_counts": {
+      "NORMAL": 47,
+      "LOAD": 1
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 0.9428571428571428,
+     "pred_counts": {
+      "NORMAL": 66,
+      "LOAD": 3,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.36363636363636365,
+     "pred_counts": {
+      "CONGESTION": 7,
+      "LOAD": 4
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.47619047619047616,
+     "pred_counts": {
+      "CONGESTION": 10,
+      "LOAD": 6,
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 8,
+      "NORMAL": 2
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 71
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.7,
+     "pred_counts": {
+      "CONGESTION": 7,
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.9,
+     "pred_counts": {
+      "CONGESTION": 9,
+      "LOAD": 1
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.9,
+     "pred_counts": {
+      "CONGESTION": 9,
+      "LOAD": 1
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 4
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.4,
+     "pred_counts": {
+      "NORMAL": 3,
+      "FAILURE": 2
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.16666666666666666,
+     "pred_counts": {
+      "NORMAL": 5,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 0.9090909090909091,
+     "pred_counts": {
+      "FAILURE": 10,
+      "NORMAL": 1
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.25,
+     "pred_counts": {
+      "CONGESTION": 12,
+      "LOAD": 4
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 33
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 0.9310344827586207,
+     "pred_counts": {
+      "NORMAL": 54,
+      "FAILURE": 4
+     }
+    }
+   ],
+   "logo_pooled": {
+    "accuracy": 0.8049886621315193,
+    "balanced_accuracy": 0.6337601078167115,
+    "macro_f1": 0.6312300514300133,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.9608540925266904,
+      "recall": 0.9642857142857143,
+      "f1": 0.9625668449197861,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.4473684210526316,
+      "recall": 0.32075471698113206,
+      "f1": 0.37362637362637363,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.5411764705882353,
+      "recall": 0.6388888888888888,
+      "f1": 0.5859872611464968,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.5945945945945946,
+      "recall": 0.6111111111111112,
+      "f1": 0.6027397260273972,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      270,
+      1,
+      0,
+      9
+     ],
+     [
+      2,
+      17,
+      34,
+      0
+     ],
+     [
+      0,
+      20,
+      46,
+      6
+     ],
+     [
+      9,
+      0,
+      5,
+      22
+     ]
+    ]
+   },
+   "logo_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 48
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 0.9857142857142858,
+     "pred_counts": {
+      "NORMAL": 69,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.6666666666666666,
+     "pred_counts": {
+      "LOAD": 2,
+      "CONGESTION": 1
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.2727272727272727,
+     "pred_counts": {
+      "CONGESTION": 8,
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.42857142857142855,
+     "pred_counts": {
+      "CONGESTION": 9,
+      "LOAD": 6,
+      "FAILURE": 6
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 8,
+      "NORMAL": 2
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 0.9859154929577465,
+     "pred_counts": {
+      "NORMAL": 70,
+      "LOAD": 1
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.7,
+     "pred_counts": {
+      "CONGESTION": 7,
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.9,
+     "pred_counts": {
+      "CONGESTION": 9,
+      "LOAD": 1
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 4
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.4,
+     "pred_counts": {
+      "NORMAL": 3,
+      "FAILURE": 2
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.16666666666666666,
+     "pred_counts": {
+      "NORMAL": 5,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 0.9090909090909091,
+     "pred_counts": {
+      "FAILURE": 10,
+      "NORMAL": 1
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.3125,
+     "pred_counts": {
+      "CONGESTION": 11,
+      "LOAD": 5
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.7,
+     "pred_counts": {
+      "LOAD": 7,
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 0.9696969696969697,
+     "pred_counts": {
+      "NORMAL": 32,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 0.8793103448275862,
+     "pred_counts": {
+      "NORMAL": 51,
+      "FAILURE": 7
+     }
+    }
+   ]
+  },
+  "ExtraTrees": {
+   "cv3_summary": {
+    "accuracy": {
+     "mean": 0.7695087023573475,
+     "std": 0.14760694251280468
+    },
+    "balanced_accuracy": {
+     "mean": 0.7217606960361875,
+     "std": 0.11554616677837024
+    },
+    "macro_f1": {
+     "mean": 0.6868518977541532,
+     "std": 0.14655076327149544
+    },
+    "failure_recall": {
+     "mean": 0.9,
+     "std": 0.08164965809277258
+    }
+   },
+   "cv3_per_fold": [
+    {
+     "accuracy": 0.9438202247191011,
+     "balanced_accuracy": 0.884090909090909,
+     "macro_f1": 0.8874831309041835,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9830508474576272,
+       "recall": 1.0,
+       "f1": 0.9914529914529915,
+       "support": 58
+      },
+      "LOAD": {
+       "precision": 1.0,
+       "recall": 0.6363636363636364,
+       "f1": 0.7777777777777778,
+       "support": 11
+      },
+      "CONGESTION": {
+       "precision": 0.7142857142857143,
+       "recall": 1.0,
+       "f1": 0.8333333333333334,
+       "support": 10
+      },
+      "FAILURE": {
+       "precision": 1.0,
+       "recall": 0.9,
+       "f1": 0.9473684210526315,
+       "support": 10
+      }
+     },
+     "confusion_matrix": [
+      [
+       58,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7,
+       4,
+       0
+      ],
+      [
+       0,
+       0,
+       10,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       9
+      ]
+     ],
+     "fold": 0,
+     "test_groups": [
+      "failure_t3_retry1",
+      "s98_load_t5",
+      "v3_cong_manual_20261201_t2",
+      "v3_fail_manual_20261201_t2",
+      "v3_normal_t2"
+     ]
+    },
+    {
+     "accuracy": 0.5828877005347594,
+     "balanced_accuracy": 0.6243767290997552,
+     "macro_f1": 0.5415249433106576,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9615384615384616,
+       "recall": 0.635593220338983,
+       "f1": 0.7653061224489796,
+       "support": 118
+      },
+      "LOAD": {
+       "precision": 0.12987012987012986,
+       "recall": 0.7692307692307693,
+       "f1": 0.2222222222222222,
+       "support": 13
+      },
+      "CONGESTION": {
+       "precision": 0.8,
+       "recall": 0.2926829268292683,
+       "f1": 0.42857142857142855,
+       "support": 41
+      },
+      "FAILURE": {
+       "precision": 0.7058823529411765,
+       "recall": 0.8,
+       "f1": 0.75,
+       "support": 15
+      }
+     },
+     "confusion_matrix": [
+      [
+       75,
+       43,
+       0,
+       0
+      ],
+      [
+       0,
+       10,
+       3,
+       0
+      ],
+      [
+       0,
+       24,
+       12,
+       5
+      ],
+      [
+       3,
+       0,
+       0,
+       12
+      ]
+     ],
+     "fold": 1,
+     "test_groups": [
+      "normal_t2",
+      "normal_t3",
+      "s98_load_t3_retry2",
+      "stage9_congestion_t1",
+      "stage9_failure_t1",
+      "v3_cong_manual_20261201_t3",
+      "v3_cong_manual_20261201_t4",
+      "v3_fail_manual_20261201_t1",
+      "v3_fail_manual_20261201_t3",
+      "v3_load_t3"
+     ]
+    },
+    {
+     "accuracy": 0.7818181818181819,
+     "balanced_accuracy": 0.6568144499178982,
+     "macro_f1": 0.631547619047619,
+     "per_class": {
+      "NORMAL": {
+       "precision": 0.9811320754716981,
+       "recall": 1.0,
+       "f1": 0.9904761904761905,
+       "support": 104
+      },
+      "LOAD": {
+       "precision": 0.23076923076923078,
+       "recall": 0.10344827586206896,
+       "f1": 0.14285714285714285,
+       "support": 29
+      },
+      "CONGESTION": {
+       "precision": 0.3142857142857143,
+       "recall": 0.5238095238095238,
+       "f1": 0.39285714285714285,
+       "support": 21
+      },
+      "FAILURE": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "support": 11
+      }
+     },
+     "confusion_matrix": [
+      [
+       104,
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       3,
+       24,
+       0
+      ],
+      [
+       0,
+       10,
+       11,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       11
+      ]
+     ],
+     "fold": 2,
+     "test_groups": [
+      "congestion_t3",
+      "s98_load_t4",
+      "stage9_load_t2",
+      "stage9_normal_t1",
+      "v3_cong_manual_20261201_t1",
+      "v3_fail_manual_20261201_t4",
+      "v3_load_t1",
+      "v3_normal_t1"
+     ]
+    }
+   ],
+   "cv3_pooled": {
+    "accuracy": 0.7301587301587301,
+    "balanced_accuracy": 0.6427523210542079,
+    "macro_f1": 0.6337457161287208,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.9753086419753086,
+      "recall": 0.8464285714285714,
+      "f1": 0.9063097514340345,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.20618556701030927,
+      "recall": 0.37735849056603776,
+      "f1": 0.26666666666666666,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.515625,
+      "recall": 0.4583333333333333,
+      "f1": 0.4852941176470588,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.8648648648648649,
+      "recall": 0.8888888888888888,
+      "f1": 0.8767123287671232,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      237,
+      43,
+      0,
+      0
+     ],
+     [
+      2,
+      20,
+      31,
+      0
+     ],
+     [
+      0,
+      34,
+      33,
+      5
+     ],
+     [
+      4,
+      0,
+      0,
+      32
+     ]
+    ]
+   },
+   "cv3_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 0.6875,
+     "pred_counts": {
+      "NORMAL": 33,
+      "LOAD": 15
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 0.6,
+     "pred_counts": {
+      "NORMAL": 42,
+      "LOAD": 28
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.6363636363636364,
+     "pred_counts": {
+      "LOAD": 7,
+      "CONGESTION": 4
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.5238095238095238,
+     "pred_counts": {
+      "CONGESTION": 11,
+      "LOAD": 5,
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 8,
+      "NORMAL": 2
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 71
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.1,
+     "pred_counts": {
+      "LOAD": 9,
+      "CONGESTION": 1
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 4
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.8,
+     "pred_counts": {
+      "FAILURE": 4,
+      "NORMAL": 1
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.5,
+     "pred_counts": {
+      "FAILURE": 3,
+      "NORMAL": 3
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 11
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 16
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 33
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 58
+     }
+    }
+   ],
+   "logo_pooled": {
+    "accuracy": 0.7845804988662132,
+    "balanced_accuracy": 0.5835785414794848,
+    "macro_f1": 0.590224483212408,
+    "per_class": {
+     "NORMAL": {
+      "precision": 0.972027972027972,
+      "recall": 0.9928571428571429,
+      "f1": 0.9823321554770318,
+      "support": 280
+     },
+     "LOAD": {
+      "precision": 0.22727272727272727,
+      "recall": 0.18867924528301888,
+      "f1": 0.20618556701030927,
+      "support": 53
+     },
+     "CONGESTION": {
+      "precision": 0.4177215189873418,
+      "recall": 0.4583333333333333,
+      "f1": 0.4370860927152318,
+      "support": 72
+     },
+     "FAILURE": {
+      "precision": 0.78125,
+      "recall": 0.6944444444444444,
+      "f1": 0.7352941176470589,
+      "support": 36
+     }
+    },
+    "confusion_matrix": [
+     [
+      278,
+      0,
+      0,
+      2
+     ],
+     [
+      2,
+      10,
+      41,
+      0
+     ],
+     [
+      0,
+      34,
+      33,
+      5
+     ],
+     [
+      6,
+      0,
+      5,
+      25
+     ]
+    ]
+   },
+   "logo_per_experiment": [
+    {
+     "experiment_id": "congestion_t3",
+     "true_label": "CONGESTION",
+     "n": 11,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 11
+     }
+    },
+    {
+     "experiment_id": "failure_t3_retry1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "normal_t2",
+     "true_label": "NORMAL",
+     "n": 48,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 48
+     }
+    },
+    {
+     "experiment_id": "normal_t3",
+     "true_label": "NORMAL",
+     "n": 70,
+     "correct_rate": 0.9857142857142858,
+     "pred_counts": {
+      "NORMAL": 69,
+      "FAILURE": 1
+     }
+    },
+    {
+     "experiment_id": "s98_load_t3_retry2",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t4",
+     "true_label": "LOAD",
+     "n": 3,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "LOAD": 3
+     }
+    },
+    {
+     "experiment_id": "s98_load_t5",
+     "true_label": "LOAD",
+     "n": 11,
+     "correct_rate": 0.6363636363636364,
+     "pred_counts": {
+      "LOAD": 7,
+      "CONGESTION": 4
+     }
+    },
+    {
+     "experiment_id": "stage9_congestion_t1",
+     "true_label": "CONGESTION",
+     "n": 21,
+     "correct_rate": 0.5238095238095238,
+     "pred_counts": {
+      "CONGESTION": 11,
+      "LOAD": 5,
+      "FAILURE": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_failure_t1",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 5
+     }
+    },
+    {
+     "experiment_id": "stage9_load_t2",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 8,
+      "NORMAL": 2
+     }
+    },
+    {
+     "experiment_id": "stage9_normal_t1",
+     "true_label": "NORMAL",
+     "n": 71,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 71
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t1",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t2",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t3",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.1,
+     "pred_counts": {
+      "LOAD": 9,
+      "CONGESTION": 1
+     }
+    },
+    {
+     "experiment_id": "v3_cong_manual_20261201_t4",
+     "true_label": "CONGESTION",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "LOAD": 10
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t1",
+     "true_label": "FAILURE",
+     "n": 4,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 4
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t2",
+     "true_label": "FAILURE",
+     "n": 5,
+     "correct_rate": 0.6,
+     "pred_counts": {
+      "FAILURE": 3,
+      "NORMAL": 2
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t3",
+     "true_label": "FAILURE",
+     "n": 6,
+     "correct_rate": 0.3333333333333333,
+     "pred_counts": {
+      "NORMAL": 4,
+      "FAILURE": 2
+     }
+    },
+    {
+     "experiment_id": "v3_fail_manual_20261201_t4",
+     "true_label": "FAILURE",
+     "n": 11,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "FAILURE": 11
+     }
+    },
+    {
+     "experiment_id": "v3_load_t1",
+     "true_label": "LOAD",
+     "n": 16,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 16
+     }
+    },
+    {
+     "experiment_id": "v3_load_t3",
+     "true_label": "LOAD",
+     "n": 10,
+     "correct_rate": 0.0,
+     "pred_counts": {
+      "CONGESTION": 10
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t1",
+     "true_label": "NORMAL",
+     "n": 33,
+     "correct_rate": 1.0,
+     "pred_counts": {
+      "NORMAL": 33
+     }
+    },
+    {
+     "experiment_id": "v3_normal_t2",
+     "true_label": "NORMAL",
+     "n": 58,
+     "correct_rate": 0.9827586206896551,
+     "pred_counts": {
+      "NORMAL": 57,
+      "FAILURE": 1
+     }
+    }
+   ]
+  }
+ }
+}
