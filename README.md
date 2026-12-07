@@ -781,6 +781,21 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 
 **Aşama 10 durumu:** 10.1–10.3 ✔, 10.4 ✔, 10.5 ✔, 10.6 ✔ (GitHub), 10.7 ✔ (yapıldı, kanıt eksikleriyle), 10.8 ✔ (rapor/README). Offline testler: kök+deneyler 195, ML 45 geçti.
 
+### 19.13 Aşama 10 v4 BATCH3 aday veri seti (7 Aralık 2026, yalnızca çevrimdışı)
+
+> Önceki bölümler değiştirilmemiştir. Bu çalışmada yeni deney yapılmadı, model eğitilmedi, SMOTE/yeniden örnekleme uygulanmadı, GNS3/Controller/Docker'a dokunulmadı. **Veri seti FINAL değildir; mevcut sürüm bir ADAY veri setidir.**
+
+- **Boyut:** `datasets/stage10_ag_duzeyi_v4_batch3_aday.csv` **565 gözlem** (batch2'deki 550 + 15 yeni FAILURE; ilk 550 satır bayt bayt aynı). 54 sütunlu özellikli sürüm: `datasets/stage10_ag_duzeyi_v4_batch3_ozellikli_aday.csv` (13 temel + 41 özellik). 40 deney kimliği.
+- **Sınıf dağılımı (hâlâ dengesiz):** NORMAL 280 (%49,6), LOAD 88 (%15,6), CONGESTION 110 (%19,5), FAILURE 87 (%15,4). En büyük/en küçük sınıf oranı 3,22 (batch2'de 3,89). Dengeleme uygulanmamıştır.
+- **Yeni gözlemler:** `v4_div_fail_ovs2_ovs4_t1` 9, `v4_div_fail_ovs3_ovs4_t1` 6 FAILURE penceresi; her biri ayrı bağımsız grup (FAILURE grubu 12 → 14). İkinci deneyde 11:34:15–11:34:20 penceresi (LLDP keşfi ~11:34:18'de bozuldu) karantina/UNKNOWN, sonraki şüpheli pencereler dışarıda; UNKNOWN pencereler NORMAL yapılmadı ve aday dosyaya alınmadı.
+- **Doğrulama:** tekrar eden (deney, pencere) 0; eski veriyle zaman kesişimi yok; eski 550 satırın özellikleri yeniden üretildi (0 uyuşmazlık); gelecek-sızıntı testi 0 uyuşmazlık; yeni satırlarda NaN yok (doldurma yapılmadı).
+- **Bilinen sınırlılık — iki FAILURE deneyinde farklı etiketleme başlangıç kuralı:**
+  - `v4_div_fail_ovs2_ovs4_t1`: başlangıç Controller `LINK_FAILURE` zamanı (11:29:27.668). Fiziksel kopuş (~11:29:18) yaklaşık 9 sn daha erkendi; aynı kural uygulansaydı 2 pencere daha çıkardı, kullanıcı kararıyla 9 pencerede kalındı.
+  - `v4_div_fail_ovs3_ovs4_t1`: Controller `LINK_FAILURE` LLDP zaman aşımıyla 11 sn geç (11:33:53) yazıldığından başlangıç operatör down (11:33:42) + 3 sn pay = 11:33:45 alındı; arızalı bağlantının iki ucunda `rx_packets` sayaçlarının donması ham port CSV'sinden doğrulandı (6 pencere; Controller zamanıyla 4 olurdu).
+  - Bu, FAILURE etiketinin başlangıç tanımında deneyler arası tutarsızlıktır; eğitimde göz önüne alınmalıdır.
+- **Hâlâ eksik:** 6 Aralık ve sonrası için baseline işaretli NORMAL yok (NORMAL yalnız 5 grup); FAILURE gözlemleri çoğunlukla aynı bağlantı/kısa oturum, yüksüz, ping kaybı yok; temel 13 sütunda FAILURE NORMAL'den ayrılamıyor; LOAD/CONGESTION hız profilleri çakışıyor (LOAD tek üreteç); AI Agent 41 özellikten yalnız 4'ünü üretiyor; topoloji tek. Eğitimde deney bazlı bölme şarttır.
+- **Dosyalar:** üretici `ml/build_v4_batch3.py` (batch2 ve önceki yerel aday dosyalarını girdi olarak kullanır; bunlar `.gitignore` nedeniyle depoda yoktur), rapor `datasets/stage10_v4_batch3_durum_raporu.md`, doğrulama `datasets/stage10_v4_batch3_dogrulama.json`, grup haritası, UNKNOWN denetimi, kayıt ve anotasyon dosyaları. Büyük ham port CSV/log dosyaları depoya konmamıştır.
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.

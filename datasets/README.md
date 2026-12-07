@@ -264,3 +264,14 @@ port kayıtları (deney başına `*_port.csv`) → deney anotasyon aralığına 
 - İşlemler elle yürütüldüğünden zaman sınırlarında birkaç saniyelik belirsizlik vardır.
 - `latency_ms`/`e2e_loss_percent` ağ düzeyi özelliklerde yoktur.
 - Model eğitilmemiştir; hiçbir başarı ölçütü yoktur. Aşama 10 başlamamıştır.
+
+### 8.9 v4 BATCH3 aday veri seti (7 Aralık 2026)
+
+> Önceki bölümler değiştirilmemiştir. **Bu sürüm FINAL değil, ADAY veri setidir.** Model eğitilmemiştir; SMOTE/yeniden örnekleme yoktur.
+
+- **Dosyalar:** `stage10_ag_duzeyi_v4_batch3_aday.csv` (565 gözlem × 13 sütun), `stage10_ag_duzeyi_v4_batch3_ozellikli_aday.csv` (565 × 54: 13 temel + 41 özellik), `stage10_v4_batch3_dogrulama.json`, `stage10_v4_batch3_grup_haritasi.csv`, `stage10_v4_batch3_unknown_pencereler.csv` (62 pencere, aday dosyada yok), `stage10_v4_batch3_deney_kayit.json`, `stage10_v4_batch3_durum_raporu.md`, `stage10_v4_manual/annotations_v4_batch3_yeni.csv`. Üretici: `ml/build_v4_batch3.py`.
+- **Sınıflar (dengesiz):** NORMAL 280 (%49,6), LOAD 88 (%15,6), CONGESTION 110 (%19,5), FAILURE 87 (%15,4); 40 deney kimliği, FAILURE 14 grup.
+- **Yeni:** 15 FAILURE (`v4_div_fail_ovs2_ovs4_t1` 9, `v4_div_fail_ovs3_ovs4_t1` 6). Önceki 550 satır değiştirilmedi.
+- **Bilinen sınırlılık:** bu iki deneyde etiket başlangıç kuralı farklıdır — ovs2_ovs4: Controller `LINK_FAILURE`; ovs3_ovs4: operatör down + 3 sn pay (Controller 11 sn gecikmeli; `rx_packets` donması ham kayıtla doğrulandı). Karantina: ovs3_ovs4 11:34:15–11:34:20 (LLDP bozulması), sonrası dışarıda.
+- **Eksikler:** yeni dönemde baseline işaretli NORMAL yok; FAILURE çeşitliliği düşük; temel 13 sütunda FAILURE NORMAL'den ayrılamıyor; LOAD/CONGESTION hız çakışması; eğitimde deney bazlı bölme şart.
+- **Not:** `datasets/*.csv` `.gitignore` ile dışlanır; batch3 CSV'leri depoya açık dosya adıyla zorla eklenmiştir. Ham port CSV ve loglar depoda yoktur.

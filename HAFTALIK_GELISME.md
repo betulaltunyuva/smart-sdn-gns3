@@ -587,3 +587,13 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 5. **19:45:55–19:47:43 – CONGESTION:** `tc` TBF 1 Mbit; 90 ping/88 alındı (%2,2), RTT ort 81,842 / maks 168,882 ms, 109 düşme. Ajan 12 pencerede 10 CONGESTION, 1 NORMAL, 1 UNKNOWN. fq_codel geri yüklemesinin komut çıktısı kayıtlı değil.
 6. **Sorunlar:** CONGESTION kurulumu sırasında (tahmini) Controller'da 4 bağlantılı eşzamanlı LINK_FAILURE/NO_ALTERNATIVE_PATH (kök neden bilinmiyor); 19:46:05–19:46:15 için AI kaydı yok.
 7. **Aşama 10 durumu:** 10.1–10.8 tamamlandı (SHADOW/gözlemci). Küçük kanıt özetleri `deneyler/sonuclar/asama10_canli_test/`. Testler: kök+deneyler 195, ML 45 geçti.
+
+## 7 Aralık 2026 — Aşama 10 v4 BATCH3 aday veri seti
+
+> Önceki bölümler değiştirilmemiştir. Yalnızca çevrimdışı veri işleme yapıldı: yeni deney, model eğitimi, SMOTE, GNS3/Controller/Docker erişimi yok. Aşama 11'e geçilmedi. **Veri seti FINAL değil, aday veri setidir.** Ayrıntı: `datasets/stage10_v4_batch3_durum_raporu.md`, `README.md` §19.13.
+
+1. **İki yeni FAILURE deneyi eklendi:** `v4_div_fail_ovs2_ovs4_t1` (9 gözlem) ve `v4_div_fail_ovs3_ovs4_t1` (6 gözlem; yalnız ilk 6 güvenilir pencere). 11:34:15–11:34:20 penceresi LLDP bozulması nedeniyle karantina; sonraki şüpheli pencereler dışarıda.
+2. **Veri seti 565 gözleme ulaştı** (550 + 15): NORMAL 280 (%49,6), LOAD 88 (%15,6), CONGESTION 110 (%19,5), FAILURE 87 (%15,4); **hâlâ dengesiz** (oran 3,89 → 3,22). Yapay çoğaltma yok.
+3. **Doğrulama:** önceki 550 satır bayt bayt aynı; tekrar/örtüşme yok; 41 özellik hesaplandı (eski satırlarda 0 uyuşmazlık, sızıntı testi 0); yeni satırlarda NaN yok.
+4. **Bilinen sınırlılık:** iki yeni FAILURE deneyinde etiket başlangıç kuralı farklı (ovs2_ovs4: Controller `LINK_FAILURE`; ovs3_ovs4: operatör down + 3 sn pay, çünkü Controller 11 sn geç yazdı; `rx_packets` sayaç donmasıyla doğrulandı).
+5. **Eksikler:** baseline işaretli yeni NORMAL yok, FAILURE çeşitliliği düşük (aynı kısa oturum, yüksüz), LOAD/CONGESTION çakışması, temel sütunlarda FAILURE ≈ NORMAL, Agent yalnız 4 özelliği üretiyor.
