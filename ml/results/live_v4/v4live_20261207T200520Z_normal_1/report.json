@@ -1,0 +1,73 @@
+{
+ "experiment_id": "v4live_20261207T200520Z_normal_1",
+ "type": "NORMAL",
+ "ground_truth_source": "marks.jsonl -> annotations.csv",
+ "annotated_intervals": [
+  {
+   "start": "2026-12-07T20:07:08.712Z",
+   "end": "2026-12-07T20:09:19.296Z",
+   "label": "NORMAL"
+  }
+ ],
+ "n_prediction_windows": 26,
+ "labeled_windows": 23,
+ "per_true_class": {
+  "NORMAL": {
+   "windows": 23,
+   "correct": 11,
+   "accuracy": 0.4783,
+   "predicted": {
+    "NORMAL": 11,
+    "UNKNOWN": 12
+   }
+  }
+ },
+ "outside_labeled_interval_predictions": {
+  "UNKNOWN": 3
+ },
+ "unavailable_windows": {
+  "gecmis_penceresi_yetersiz(ısınma)": 14
+ },
+ "inference_ms": {
+  "n": 26,
+  "median": 0.03,
+  "p95": 1.87,
+  "max": 4.84
+ },
+ "rule_confirmed_failure_windows": 0,
+ "model_agrees_with_rule_false": 0,
+ "controller_events": [
+  [
+   "2026-12-07T20:08:54.236Z",
+   "LINK_DOWN"
+  ],
+  [
+   "2026-12-07T20:08:54.236Z",
+   "LINK_FAILURE"
+  ],
+  [
+   "2026-12-07T20:08:54.236Z",
+   "ALTERNATIVE_PATH"
+  ],
+  [
+   "2026-12-07T20:08:54.237Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:08:54.237Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:08:54.264Z",
+   "LINK_UP"
+  ],
+  [
+   "2026-12-07T20:08:54.264Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:08:54.265Z",
+   "PORT_RECOVERED"
+  ]
+ ]
+}

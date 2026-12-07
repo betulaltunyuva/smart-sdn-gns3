@@ -620,3 +620,13 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 1. Paket boyutu çıkarılınca BA ≈0,96→0,87 (CatBoost) / 0,95→0,86 (XGBoost); LOAD–CONG karışması %0→%17–19. Gerçek tıkanıklık tanıma iddiası yok.
 2. FAILURE kaçıranlar yük altındaki tek deney; telemetri özellikleri ayırıyor, 4 sınıflı karar kuralı kaçırıyor; ikili dedektör post-hoc 7/7 (kanıt değil, hipotez).
 3. Canlı özellik üreticisi eğitimle birebir (579/579 pencere, 0 fark); `AnomalyDetectionAgentV4` isteğe bağlı SHADOW, varsayılan değişmedi; kök 228 + ML 80 test geçti. Gerçek GNS3 testi yapılmadı.
+
+## 7 Aralık 2026 (gece, devam) — Aşama 10: CatBoost SHADOW dört gerçek canlı test
+
+> Yalnızca mevcut kayıtların çevrimdışı analizi: yeni deney, GNS3/Docker/Controller müdahalesi, yeniden eğitim, SMOTE, veri seti değişikliği ve Aşama 11 yok.
+
+1. **Sonuç:** etiketli 47 pencerede 35 doğru, 0 yanlış sınıf, 12 UNKNOWN (katı %74,5; cevap verdiğinde 35/35). LOAD 10/10, CONGESTION 10/10, FAILURE 4/4, NORMAL 11/23 (kayıp unavailable).
+2. **FAILURE:** model ≈7 sn sonra tespit etti (Controller'dan ≈4,5 sn önce), arıza öncesi FAILURE yok; `PATH_ACTIVE`/`FAILBACK_COMPLETE` gerçekleşti; 12/150 ardışık ping kaybı PATH_ACTIVE ile bitti; 2 model/kural uyuşmazlığı zaman hizalama farkı (kural 4,5 sn geç; LINK_UP sonrası kural temiz). Recovery faydası karşı deney olmadığından ölçülemedi.
+3. **UNKNOWN:** 3 yerde pencere üretilmedi (neden bilinmiyor) → 30 sn geçmiş boşluğu; NORMAL/LOAD'da planlanmamış LINK_DOWN.
+4. **Eksikler:** tek deney/sınıf, yük altında FAILURE, canlı özellik günlüğü, paket boyutu bağımlılığı, alternatif yol sayaçları.
+5. Ayrıntı: `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`; grafikler: `ml/results/v4_presentation/live_tests/`.

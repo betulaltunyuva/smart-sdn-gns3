@@ -1,0 +1,39 @@
+{
+ "experiment_id": "v4live_20261207T200520Z_congestion_1",
+ "type": "CONGESTION",
+ "ground_truth_source": "marks.jsonl -> annotations.csv",
+ "annotated_intervals": [
+  {
+   "start": "2026-12-07T20:20:02.523Z",
+   "end": "2026-12-07T20:20:57.148Z",
+   "label": "CONGESTION"
+  }
+ ],
+ "n_prediction_windows": 19,
+ "labeled_windows": 10,
+ "per_true_class": {
+  "CONGESTION": {
+   "windows": 10,
+   "correct": 10,
+   "accuracy": 1.0,
+   "predicted": {
+    "CONGESTION": 10
+   }
+  }
+ },
+ "outside_labeled_interval_predictions": {
+  "NORMAL": 4,
+  "UNKNOWN": 2,
+  "CONGESTION": 3
+ },
+ "unavailable_windows": {},
+ "inference_ms": {
+  "n": 19,
+  "median": 0.76,
+  "p95": 1.56,
+  "max": 1.73
+ },
+ "rule_confirmed_failure_windows": 0,
+ "model_agrees_with_rule_false": 0,
+ "controller_events": []
+}

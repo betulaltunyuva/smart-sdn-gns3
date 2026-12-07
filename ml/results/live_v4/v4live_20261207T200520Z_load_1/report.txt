@@ -1,0 +1,61 @@
+Deney v4live_20261207T200520Z_load_1 (LOAD)  pencere=21  etiketli=10
+
+GERÇEK LOAD       doğru 10/10 (100.0%)  tahmin dağılımı: {'LOAD': 10}
+Aralık dışı (geçiş/ön/son) tahminler: {'NORMAL': 2, 'UNKNOWN': 6, 'CONGESTION': 1, 'LOAD': 2}
+UNKNOWN/unavailable nedenleri: {'gecmis_penceresi_yetersiz(ısınma)': 5}
+Gecikme ms: {'n': 21, 'median': 0.5, 'p95': 0.83, 'max': 1.08}
+Kural-onaylı FAILURE pencere: 0; model/kural uyuşmazlığı: 0
+
+Controller olayları (Recovery/Failback doğrulaması için):
+  2026-12-07T20:15:14.271Z LINK_DOWN
+  2026-12-07T20:15:14.271Z LINK_FAILURE
+  2026-12-07T20:15:14.271Z ALTERNATIVE_PATH
+  2026-12-07T20:15:14.275Z PORT_FAILED
+  2026-12-07T20:15:14.275Z PORT_FAILED
+  2026-12-07T20:15:14.276Z LINK_DOWN
+  2026-12-07T20:15:14.276Z LINK_FAILURE
+  2026-12-07T20:15:14.276Z PORT_FAILED
+  2026-12-07T20:15:14.277Z PORT_FAILED
+  2026-12-07T20:15:14.279Z LINK_DOWN
+  2026-12-07T20:15:14.280Z LINK_FAILURE
+  2026-12-07T20:15:14.280Z PORT_FAILED
+  2026-12-07T20:15:14.280Z PORT_FAILED
+  2026-12-07T20:15:14.281Z LINK_DOWN
+  2026-12-07T20:15:14.281Z LINK_FAILURE
+  2026-12-07T20:15:14.281Z PORT_FAILED
+  2026-12-07T20:15:14.281Z PORT_FAILED
+  2026-12-07T20:15:14.884Z LINK_UP
+  2026-12-07T20:15:14.884Z PORT_RECOVERED
+  2026-12-07T20:15:14.884Z PORT_RECOVERED
+  2026-12-07T20:15:15.037Z LINK_UP
+  2026-12-07T20:15:15.037Z PORT_RECOVERED
+  2026-12-07T20:15:15.037Z PORT_RECOVERED
+  2026-12-07T20:15:15.088Z LINK_UP
+  2026-12-07T20:15:15.088Z PORT_RECOVERED
+  2026-12-07T20:15:15.089Z PORT_RECOVERED
+  2026-12-07T20:15:15.141Z LINK_UP
+  2026-12-07T20:15:15.141Z PORT_RECOVERED
+  2026-12-07T20:15:15.142Z PORT_RECOVERED
+
+pencere (UTC)         gerçek      tahmin      model_etiketi  güven  durum
+2026-12-07T20:13:45Z -           NORMAL      NORMAL        0.965  ok
+2026-12-07T20:13:50Z -           UNKNOWN     NORMAL        0.873  ok
+2026-12-07T20:13:55Z -           CONGESTION  CONGESTION    0.948  ok
+2026-12-07T20:14:00Z -           LOAD        LOAD          0.974  ok
+2026-12-07T20:14:05Z LOAD        LOAD        LOAD          0.977  ok
+2026-12-07T20:14:10Z LOAD        LOAD        LOAD          0.977  ok
+2026-12-07T20:14:15Z LOAD        LOAD        LOAD          0.975  ok
+2026-12-07T20:14:20Z LOAD        LOAD        LOAD          0.977  ok
+2026-12-07T20:14:25Z LOAD        LOAD        LOAD          0.977  ok
+2026-12-07T20:14:30Z LOAD        LOAD        LOAD          0.975  ok
+2026-12-07T20:14:35Z LOAD        LOAD        LOAD          0.977  ok
+2026-12-07T20:14:40Z LOAD        LOAD        LOAD          0.976  ok
+2026-12-07T20:14:45Z LOAD        LOAD        LOAD          0.977  ok
+2026-12-07T20:14:50Z LOAD        LOAD        LOAD          0.979  ok
+2026-12-07T20:14:55Z -           LOAD        LOAD          0.977  ok
+2026-12-07T20:15:00Z -           NORMAL      NORMAL        0.948  ok
+2026-12-07T20:15:10Z -           UNKNOWN     None          None   unavailable
+2026-12-07T20:15:15Z -           UNKNOWN     None          None   unavailable
+2026-12-07T20:15:20Z -           UNKNOWN     None          None   unavailable
+2026-12-07T20:15:25Z -           UNKNOWN     None          None   unavailable
+2026-12-07T20:15:30Z -           UNKNOWN     None          None   unavailable
