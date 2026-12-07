@@ -1,0 +1,3 @@
+experiment_id,start_utc,end_utc,label,evidence_type,evidence_note
+v4_cmp_tcp_load_20261207T165602Z,2026-12-07T16:57:39Z,2026-12-07T16:58:19Z,LOAD,traffic_generator,"TCP yuk 2026-12-07T16:57:36Z-2026-12-07T16:58:22Z UTC (operator load_start/load_end); aliciada 8700000 bayt = 1.513 Mbps; ping 75/75, tc/limit yok"
+v4_cmp_tcp_congestion_20261207T165943Z,2026-12-07T17:01:02Z,2026-12-07T17:01:41Z,CONGESTION,drop_counters,"tc TBF 1000 Kbit (limit 2026-12-07T17:00:59Z-2026-12-07T17:01:44Z UTC); tc dropped=100, overlimits=7701; aliciada 5540000 bayt = 0.985 Mbps (sinirin %98.5'i); RTT once medyan 5.0 -> sirasinda 145.8 ms; 75/75 ping; fq_codel geri yuklendi"

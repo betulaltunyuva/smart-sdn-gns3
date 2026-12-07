@@ -597,3 +597,14 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 3. **Doğrulama:** önceki 550 satır bayt bayt aynı; tekrar/örtüşme yok; 41 özellik hesaplandı (eski satırlarda 0 uyuşmazlık, sızıntı testi 0); yeni satırlarda NaN yok.
 4. **Bilinen sınırlılık:** iki yeni FAILURE deneyinde etiket başlangıç kuralı farklı (ovs2_ovs4: Controller `LINK_FAILURE`; ovs3_ovs4: operatör down + 3 sn pay, çünkü Controller 11 sn geç yazdı; `rx_packets` sayaç donmasıyla doğrulandı).
 5. **Eksikler:** baseline işaretli yeni NORMAL yok, FAILURE çeşitliliği düşük (aynı kısa oturum, yüksüz), LOAD/CONGESTION çakışması, temel sütunlarda FAILURE ≈ NORMAL, Agent yalnız 4 özelliği üretiyor.
+
+## 7 Aralık 2026 (devam) — Aşama 10 v4 BATCH4 aday veri seti
+
+> Önceki bölümler değiştirilmemiştir. Yalnızca çevrimdışı veri işleme ve log incelemesi: yeni deney, model eğitimi, SMOTE, GNS3/Controller/Docker/AI Agent değişikliği yok. Aşama 11'e geçilmedi. **Veri seti FINAL değil, aday ve hâlâ dengesizdir.** Ayrıntı: `datasets/stage10_v4_batch4_durum_raporu.md`, `README.md` §19.14.
+
+1. **Yeni LOAD–CONGESTION çifti eklendi:** LOAD +7 (88→95), CONGESTION +7 (110→117). Toplam **579 gözlem**, 42 deney kimliği: NORMAL 280 (%48,4), LOAD 95 (%16,4), CONGESTION 117 (%20,2), FAILURE 87 (%15,0); dengesizlik oranı 3,22. 31 UNKNOWN pencere dışarıda.
+2. **Deney sonuçları:** LOAD 75/75 ping, 1,513 Mbps; CONGESTION 75/75 ping, 0,985 Mbps (tc 1 Mbit, 100 düşme, RTT 29×). İki deney grup haritasında tek çift olarak işaretlendi.
+3. **Controller incelemesi:** CONGESTION'da 17:00:13'te tek bağlantıda ≈0,93 sn'lik `LINK_DOWN`/`LINK_FAILURE`. Neden **bilinmiyor** (LLDP süre aşımıyla uyumlu ama kanıtlanamadı; olay anı için port sayacı yok). Özellikler etkilenmedi (olay etiketten 51 sn önce, yeniden hesaplamada 0 fark).
+4. **Doğrulama:** önceki 565 satır bayt bayt aynı; 41 özellik hesaplandı (eski satırlarda 0 uyuşmazlık, sızıntı testi 0, NaN yok); tekrar/örtüşme yok.
+5. **Bilinen sınırlılık:** iki deneyin aynı trafik komutunu kullandığı kanıtlanamıyor (komut/hedef hız kayıtlı değil). Gelecek deneyler için metadata önerisi raporda.
+6. **Eksikler:** yeni dönemde baseline işaretli NORMAL yok, FAILURE çeşitliliği düşük (batch3'teki kural farkı geçerli), LOAD/CONGESTION çakışması, Agent yalnız 4 özelliği üretiyor.

@@ -1,0 +1,17 @@
+{
+ "batch": "v4_cmp_tcp_batch4",
+ "olusturma": "2026-12-07T17:05:11Z",
+ "kural": "ayni experiment_id, ayni ham port CSV SHA-256 veya ayni (deney,pencere) tekrar eklenmez; betik mevcut ciktilari ezmez",
+ "deneyler": {
+  "v4_cmp_tcp_load_20261207T165602Z": {
+   "ham_port_sha256": "5bf5a94151be46e5b6276918d565508402ba038b6d7d677ee74f06679b13d920",
+   "events_sha256": "0953a19993124d447905befe3eefd32c922ada32444f1430d41d160499b9a4d4",
+   "eklenen_gozlem": 7
+  },
+  "v4_cmp_tcp_congestion_20261207T165943Z": {
+   "ham_port_sha256": "d19efd179e589a380a8aad4a981e3e9d51dad87724c25b98a797ec63898cec07",
+   "events_sha256": "5fdfdecc11812cbd0d165bbdb847651a5b8d6c0cb50cad7daca6207a95dc55c9",
+   "eklenen_gozlem": 7
+  }
+ }
+}

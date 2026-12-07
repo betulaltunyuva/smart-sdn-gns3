@@ -1,0 +1,459 @@
+{
+ "sha256_onceki": {
+  "aday": "2b2b4034a03c58b8c30f91b3782fbcabe8513b3ff5ed8ff2a3291af674be993b",
+  "ozellikli": "d752e17c72ad3dfed1accfbbb5e339746696938c7000c5add5bf80faf143b049",
+  "grup": "76f056d8703227b9547db3f11e47debe92d6834fc2c9c6ecc2b7d1ca91a4630a"
+ },
+ "ayni_ham_dosya_onceden_var": {
+  "v4_cmp_tcp_load_20261207T165602Z": null,
+  "v4_cmp_tcp_congestion_20261207T165943Z": null
+ },
+ "deney_denetimi": {
+  "v4_cmp_tcp_load_20261207T165602Z": {
+   "tur": "LOAD",
+   "isaretler": {
+    "ping_start": "2026-12-07T16:57:28Z",
+    "load_start": "2026-12-07T16:57:36Z",
+    "load_end": "2026-12-07T16:58:22Z",
+    "limit_start": "2026-12-07T16:57:36Z",
+    "limit_end": "2026-12-07T16:58:22Z"
+   },
+   "eksik_isaret_dosyalari": [
+    "ping_end",
+    "tcp_bytes",
+    "receiver_error",
+    "tc_apply_before",
+    "tc_apply_after"
+   ],
+   "etiket_araligi": [
+    "2026-12-07T16:57:39Z",
+    "2026-12-07T16:58:19Z"
+   ],
+   "tcp_alici_bayt": 8700000,
+   "yuk_suresi_s": 46.0,
+   "tcp_alici_mbps": 1.513,
+   "trafik_cikti": "Terminated",
+   "isinma_ping": [
+    "20",
+    "20"
+   ],
+   "ping": {
+    "gonderilen": 75,
+    "alinan": 75,
+    "kayip": 0,
+    "kayip_zamani": [],
+    "evre": {
+     "once": {
+      "n": 8,
+      "medyan": 4.82,
+      "ort": 4.97,
+      "maks": 6.13
+     },
+     "sirasinda": {
+      "n": 46,
+      "medyan": 5.75,
+      "ort": 5.68,
+      "maks": 7.24
+     },
+     "sonra": {
+      "n": 21,
+      "medyan": 4.43,
+      "ort": 4.73,
+      "maks": 6.51
+     }
+    },
+    "genel_ort_ms": 5.34
+   },
+   "ping_ek_not": "ping_end kaydi yok; ping suresi 75 deneme x 1 sn varsayimiyla ping_start'tan hesaplandi",
+   "port": {
+    "3841:18": {
+     "rx_bayt_farki": 81174,
+     "tx_bayt_farki": 9138408
+    },
+    "8f46:18": {
+     "rx_bayt_farki": 9136848,
+     "tx_bayt_farki": 82794
+    },
+    "aktif_portlar": [
+     "3841:18",
+     "3841:4",
+     "8f46:17",
+     "8f46:18"
+    ],
+    "aktif_port_medyan_rx_mbps": {
+     "3841:4": 1.612,
+     "3841:18": 0.013,
+     "8f46:17": 0.013,
+     "8f46:18": 1.612
+    }
+   },
+   "tel_bayt_tcp_bayt_orani": 1.05,
+   "olaylar": {
+    "LINK_FAILURE": 0,
+    "LINK_DOWN": 0,
+    "NO_ALTERNATIVE_PATH": 0,
+    "ALTERNATIVE_PATH": 0,
+    "PORT_FAILED": 0,
+    "LINK_UP": 4
+   },
+   "ariza_benzeri_olaylar": [],
+   "telemetri": {
+    "kayit": 142,
+    "etiket_araliginda": 44,
+    "kalite_bayraklari_tum": {
+     "missing_a": 7,
+     "missing_b": 7,
+     "no_history_15s": 8
+    },
+    "etiket_araligi_down_durumu": 0,
+    "etiket_araligi_mismatch_ratio_maks": 0.0164,
+    "etiket_araligi_mismatch_ratio_medyan": 0.0002
+   },
+   "toplayici_bosluklari": [],
+   "port_csv": {
+    "satir": 1342,
+    "ilk": "2026-12-07T16:56:52.847Z",
+    "son": "2026-12-07T16:58:42.906Z",
+    "deney_idleri": [
+     "v4_cmp_tcp_load_20261207T165602Z"
+    ],
+    "etiket_oncesi_gecmis_sn": 46.2
+   },
+   "rtt_sirasinda_medyan_ms": 5.75,
+   "rtt_once_medyan_ms": 4.82,
+   "kapi_hatalari": []
+  },
+  "v4_cmp_tcp_congestion_20261207T165943Z": {
+   "tur": "CONGESTION",
+   "isaretler": {
+    "ping_start": "2026-12-07T17:00:51Z",
+    "load_start": "2026-12-07T17:00:59Z",
+    "load_end": "2026-12-07T17:01:44Z",
+    "limit_start": "2026-12-07T17:00:59Z",
+    "limit_end": "2026-12-07T17:01:44Z"
+   },
+   "eksik_isaret_dosyalari": [
+    "ping_end",
+    "tcp_bytes",
+    "receiver_error",
+    "tc_apply_before",
+    "tc_apply_after"
+   ],
+   "etiket_araligi": [
+    "2026-12-07T17:01:02Z",
+    "2026-12-07T17:01:41Z"
+   ],
+   "tcp_alici_bayt": 5540000,
+   "yuk_suresi_s": 45.0,
+   "tcp_alici_mbps": 0.985,
+   "trafik_cikti": "Terminated",
+   "isinma_ping": [
+    "20",
+    "11"
+   ],
+   "ping": {
+    "gonderilen": 75,
+    "alinan": 75,
+    "kayip": 0,
+    "kayip_zamani": [],
+    "evre": {
+     "once": {
+      "n": 8,
+      "medyan": 4.98,
+      "ort": 4.94,
+      "maks": 5.86
+     },
+     "sirasinda": {
+      "n": 45,
+      "medyan": 145.78,
+      "ort": 140.37,
+      "maks": 166.63
+     },
+     "sonra": {
+      "n": 22,
+      "medyan": 5.36,
+      "ort": 11.69,
+      "maks": 144.58
+     }
+    },
+    "genel_ort_ms": 88.18
+   },
+   "ping_ek_not": "ping_end kaydi yok; ping suresi 75 deneme x 1 sn varsayimiyla ping_start'tan hesaplandi",
+   "port": {
+    "3841:18": {
+     "rx_bayt_farki": 175962,
+     "tx_bayt_farki": 5799916
+    },
+    "8f46:18": {
+     "rx_bayt_farki": 5925952,
+     "tx_bayt_farki": 177162
+    },
+    "aktif_portlar": [
+     "3841:18",
+     "3841:4",
+     "8f46:17",
+     "8f46:18"
+    ],
+    "aktif_port_medyan_rx_mbps": {
+     "3841:4": 1.001,
+     "3841:18": 0.028,
+     "8f46:17": 0.028,
+     "8f46:18": 1.006
+    }
+   },
+   "tel_bayt_tcp_bayt_orani": 1.07,
+   "olaylar": {
+    "LINK_FAILURE": 1,
+    "LINK_DOWN": 1,
+    "NO_ALTERNATIVE_PATH": 0,
+    "ALTERNATIVE_PATH": 1,
+    "PORT_FAILED": 0,
+    "LINK_UP": 5
+   },
+   "ariza_benzeri_olaylar": [
+    [
+     "2026-12-07T17:00:13.164Z",
+     "TOPO_LINK_REMOVED"
+    ],
+    [
+     "2026-12-07T17:00:13.164Z",
+     "LINK_DOWN"
+    ],
+    [
+     "2026-12-07T17:00:13.165Z",
+     "LINK_FAILURE"
+    ]
+   ],
+   "telemetri": {
+    "kayit": 140,
+    "etiket_araliginda": 44,
+    "kalite_bayraklari_tum": {
+     "missing_a": 8,
+     "missing_b": 8,
+     "no_history_15s": 8
+    },
+    "etiket_araligi_down_durumu": 0,
+    "etiket_araligi_mismatch_ratio_maks": 0.0021,
+    "etiket_araligi_mismatch_ratio_medyan": 0.0001
+   },
+   "toplayici_bosluklari": [],
+   "port_csv": {
+    "satir": 1298,
+    "ilk": "2026-12-07T17:00:18.147Z",
+    "son": "2026-12-07T17:02:03.207Z",
+    "deney_idleri": [
+     "v4_cmp_tcp_congestion_20261207T165943Z"
+    ],
+    "etiket_oncesi_gecmis_sn": 43.9
+   },
+   "rtt_sirasinda_medyan_ms": 145.78,
+   "rtt_once_medyan_ms": 4.98,
+   "tc": {
+    "tbf_kbit": 1000,
+    "gecen_bayt": 5697748,
+    "gecen_paket": 3810,
+    "dropped": 100,
+    "overlimits": 7701,
+    "tc_geri_alindi": true,
+    "geri_yuklenen": "fq_codel"
+   },
+   "tc_sinir_mbps": 1.0,
+   "alici_mbps_tc_sinirina_orani": 0.985,
+   "rtt_artis_carpani": 29.3,
+   "kapi_hatalari": []
+  },
+  "ayni_uretec_kaniti": {
+   "trafik_komutu_kayitli": false,
+   "traffic_txt": {
+    "v4_cmp_tcp_load_20261207T165602Z": "Terminated",
+    "v4_cmp_tcp_congestion_20261207T165943Z": "Terminated"
+   },
+   "meta_git_commit": [
+    "7b66f14"
+   ],
+   "meta_host": [
+    "ubuntu-sdn"
+   ],
+   "meta_params_hepsi_bos": true,
+   "aktif_port_kumeleri": {
+    "v4_cmp_tcp_load_20261207T165602Z": [
+     "3841:18",
+     "3841:4",
+     "8f46:17",
+     "8f46:18"
+    ],
+    "v4_cmp_tcp_congestion_20261207T165943Z": [
+     "3841:18",
+     "3841:4",
+     "8f46:17",
+     "8f46:18"
+    ]
+   },
+   "aktif_port_kumesi_ayni": true,
+   "tel_bayt_tcp_bayt_orani": {
+    "v4_cmp_tcp_load_20261207T165602Z": 1.05,
+    "v4_cmp_tcp_congestion_20261207T165943Z": 1.07
+   },
+   "uyarı": "Komut/parametre dosyaya kaydedilmedi; ayni uretecin kullanildigi yalniz DOLAYLI kanitla (ayni aktif portlar, ayni commit/host, bos params) desteklenir, KANITLANAMADI."
+  },
+  "uygulanan_vs_gerceklesen": {
+   "uygulanan_trafik_hizi": "kayitli degil (komut/hiz parametresi yok)",
+   "LOAD_gerceklesen_tcp_mbps": 1.513,
+   "CONGESTION_gerceklesen_tcp_mbps": 0.985,
+   "CONGESTION_tc_siniri_mbps": 1.0,
+   "oran_CONG_LOAD": 0.651
+  }
+ },
+ "port_satiri_etiketleme": {
+  "v4_cmp_tcp_load_20261207T165602Z": {
+   "rows": 1342,
+   "labeled": 472,
+   "unknown": 870,
+   "conflict": 0,
+   "bad_rows": 0
+  },
+  "v4_cmp_tcp_congestion_20261207T165943Z": {
+   "rows": 1298,
+   "labeled": 472,
+   "unknown": 826,
+   "conflict": 0,
+   "bad_rows": 0
+  }
+ },
+ "ozet": {
+  "onceki": {
+   "NORMAL": 280,
+   "LOAD": 88,
+   "CONGESTION": 110,
+   "FAILURE": 87
+  },
+  "yeni": {
+   "NORMAL": 0,
+   "LOAD": 7,
+   "CONGESTION": 7,
+   "FAILURE": 0
+  },
+  "guncel": {
+   "NORMAL": 280,
+   "LOAD": 95,
+   "CONGESTION": 117,
+   "FAILURE": 87
+  },
+  "yuzde": {
+   "NORMAL": 48.4,
+   "LOAD": 16.4,
+   "CONGESTION": 20.2,
+   "FAILURE": 15.0
+  },
+  "toplam": 579,
+  "grup_deney_kimligi": {
+   "NORMAL": 5,
+   "LOAD": 12,
+   "CONGESTION": 12,
+   "FAILURE": 14
+  },
+  "grup_cift_duyarli": {
+   "NORMAL": 5,
+   "LOAD": 12,
+   "CONGESTION": 12,
+   "FAILURE": 14
+  },
+  "grup_toplam_deney_kimligi": 42,
+  "grup_toplam_cift_duyarli": 37,
+  "dengesizlik_onceki": 3.22,
+  "dengesizlik_guncel": 3.22,
+  "yeni_pencere_deney": {
+   "v4_cmp_tcp_load_20261207T165602Z": 7,
+   "v4_cmp_tcp_congestion_20261207T165943Z": 7
+  },
+  "tum_pencere": {
+   "v4_cmp_tcp_load_20261207T165602Z": 23,
+   "v4_cmp_tcp_congestion_20261207T165943Z": 22
+  },
+  "unknown_yeni": {
+   "toplam": 31,
+   "etiket_oncesi": 17,
+   "etiket_sonrasi": 9,
+   "gecis/pay": 4,
+   "yetersiz_port(<50)": 1
+  },
+  "unknown_deney_evre": {
+   "v4_cmp_tcp_congestion_20261207T165943Z|etiket_oncesi": 9,
+   "v4_cmp_tcp_congestion_20261207T165943Z|etiket_sonrasi": 4,
+   "v4_cmp_tcp_congestion_20261207T165943Z|gecis/pay": 2,
+   "v4_cmp_tcp_load_20261207T165602Z|etiket_oncesi": 8,
+   "v4_cmp_tcp_load_20261207T165602Z|etiket_sonrasi": 5,
+   "v4_cmp_tcp_load_20261207T165602Z|gecis/pay": 2,
+   "v4_cmp_tcp_load_20261207T165602Z|yetersiz_port(<50)": 1
+  }
+ },
+ "yineleme_ve_cakisma": {
+  "yeni_pencere_zamani_eski_veride_var": 0,
+  "yeni_iki_deney_arasi_zaman_kesisimi": false,
+  "yeni_aralik_eski_deneylerle_kesisen": {
+   "v4_cmp_tcp_load_20261207T165602Z": [],
+   "v4_cmp_tcp_congestion_20261207T165943Z": []
+  },
+  "yeni_icinde_tam_ayni_sayisal_satir": 0,
+  "yeni_vs_eski_tam_ayni_sayisal_satir": 0,
+  "tum_veride_tekrar_deney_pencere": 0
+ },
+ "eski_ozellik_yeniden_uretim_uyusmazlik": 0,
+ "nedensellik_uyusmazlik_yeni_satirlar": 0,
+ "ozellik_nan_deney": {
+  "v4_cmp_tcp_congestion_20261207T165943Z": {},
+  "v4_cmp_tcp_load_20261207T165602Z": {}
+ },
+ "ozellikli_boyut": [
+  579,
+  54
+ ],
+ "load_cong_betimleme": {
+  "max_port_throughput_mbps": {
+   "LOAD_medyan": 1.632,
+   "CONG_medyan": 1.0361
+  },
+  "sum_rx_mbps": {
+   "LOAD_medyan": 3.2634,
+   "CONG_medyan": 2.0669
+  },
+  "mean_rx_pkt_bytes": {
+   "LOAD_medyan": 1197.0726,
+   "CONG_medyan": 952.4393
+  },
+  "rx_mbps_cv6": {
+   "LOAD_medyan": 0.6137,
+   "CONG_medyan": 0.4514
+  },
+  "sum_rx_pps": {
+   "LOAD_medyan": 340.3269,
+   "CONG_medyan": 270.529
+  },
+  "max_port_throughput_aralik": {
+   "LOAD": [
+    1.623,
+    1.659
+   ],
+   "CONG": [
+    1.031,
+    1.048
+   ]
+  },
+  "yeni_LOAD_eski_CONG_araliginda_yuzde": 100.0,
+  "yeni_CONG_eski_LOAD_araliginda_yuzde": 100.0
+ },
+ "etiket_plani": [
+  [
+   "v4_cmp_tcp_load_20261207T165602Z",
+   "2026-12-07T16:57:39Z",
+   "2026-12-07T16:58:19Z",
+   "LOAD"
+  ],
+  [
+   "v4_cmp_tcp_congestion_20261207T165943Z",
+   "2026-12-07T17:01:02Z",
+   "2026-12-07T17:01:41Z",
+   "CONGESTION"
+  ]
+ ]
+}
