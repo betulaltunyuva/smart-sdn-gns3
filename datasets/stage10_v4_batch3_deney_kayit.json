@@ -1,0 +1,17 @@
+{
+ "batch": "v4_div_fail_batch3",
+ "olusturma": "2026-12-07T16:49:07Z",
+ "kural": "ayni experiment_id, ayni ham port CSV SHA-256 veya ayni (deney,pencere) tekrar eklenmez; betik mevcut ciktilari ezmez",
+ "deneyler": {
+  "v4_div_fail_ovs2_ovs4_t1": {
+   "ham_port_sha256": "5a5d671c54ae1fa68b32a7631338781104651a9ff33e31976a0caa29fc4fc1a5",
+   "events_sha256": "0fce42066fb72f35ebca686a936a4ddf5898a2c80fc86aa9587566a84fe6b3a8",
+   "eklenen_gozlem": 9
+  },
+  "v4_div_fail_ovs3_ovs4_t1": {
+   "ham_port_sha256": "288f6a829d01430677a61bf5921e39e34352c246d449c6e213e1913e715a5444",
+   "events_sha256": "a918cdfac943446112e387870406bd82b11d24b6d7fde419e10ee59e14b12b84",
+   "eklenen_gozlem": 6
+  }
+ }
+}

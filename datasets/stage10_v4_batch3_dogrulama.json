@@ -1,0 +1,331 @@
+{
+ "sha256_onceki": {
+  "aday": "7d160ff71f770a1d8b4c46be52cce1924fad2b9d356216f7abc377623d9581eb",
+  "ozellikli": "0a5cffc4319196e3dbfaee9c5ed7415f0aaae9a95b22cf5b5891cfbf090923c6",
+  "grup": "30288a9165e86b42b6c8bfbfd917ced357386b8b77262368e16fe8fc4280f2bd"
+ },
+ "ayni_ham_dosya_onceden_var": {
+  "v4_div_fail_ovs2_ovs4_t1": null,
+  "v4_div_fail_ovs3_ovs4_t1": null
+ },
+ "deney_denetimi": {
+  "v4_div_fail_ovs2_ovs4_t1": {
+   "controller_down": "2026-12-07T11:29:27.668Z",
+   "controller_up": "2026-12-07T11:30:15.183Z",
+   "operator_down": "2026-12-07T11:29:18Z",
+   "operator_up": "2026-12-07T11:30:15Z",
+   "link": "3841:6<->c544:7",
+   "olaylar": {
+    "LINK_FAILURE": 1,
+    "ALTERNATIVE_PATH": 1,
+    "NO_ALTERNATIVE_PATH": 0,
+    "LINK_UP": 5
+   },
+   "rx_donma": {
+    "c544:7": {
+     "aralik_icinde_rx_packets_farki": 0,
+     "aralik_icinde_ornek": 10,
+     "aralik_oncesi_son_rx_artisi_ornek": "2026-12-07T11:29:17.666Z"
+    },
+    "3841:6": {
+     "aralik_icinde_rx_packets_farki": 0,
+     "aralik_icinde_ornek": 10,
+     "aralik_oncesi_son_rx_artisi_ornek": "2026-12-07T11:29:17.672Z"
+    }
+   },
+   "ping_ozeti": [
+    "150 packets transmitted, 150 packets received, 0% packet loss",
+    "round-trip min/avg/max = 2.688/6.257/70.975 ms"
+   ],
+   "ping_start": "2026-12-07T11:28:55Z",
+   "ping_end": "2026-12-07T11:31:27Z"
+  },
+  "v4_div_fail_ovs3_ovs4_t1": {
+   "controller_ilk_link_failure": "2026-12-07T11:33:53.160Z",
+   "ilk_ariza_linki": "c544:6<->ae4b:7",
+   "operator_down": "2026-12-07T11:33:42Z",
+   "operator_up": "2026-12-07T11:34:44Z",
+   "etiket_araligi": [
+    "2026-12-07T11:33:45Z",
+    "2026-12-07T11:34:15Z"
+   ],
+   "controller_link_failure_olaylari": [
+    [
+     "2026-12-07T11:33:53.160Z",
+     "c544:6<->ae4b:7"
+    ],
+    [
+     "2026-12-07T11:34:33.171Z",
+     "8f46:4<->ae4b:6"
+    ],
+    [
+     "2026-12-07T11:34:38.173Z",
+     "3841:4<->8f46:17"
+    ],
+    [
+     "2026-12-07T11:34:38.175Z",
+     "c544:7<->3841:6"
+    ]
+   ],
+   "controller_link_up_olaylari_E2_kayit_icinde": [],
+   "rx_donma": {
+    "ae4b:7": {
+     "aralik_icinde_rx_packets_farki": 0,
+     "aralik_icinde_ornek": 7,
+     "aralik_oncesi_son_rx_artisi_ornek": "2026-12-07T11:33:38.159Z"
+    },
+    "c544:6": {
+     "aralik_icinde_rx_packets_farki": 0,
+     "aralik_icinde_ornek": 7,
+     "aralik_oncesi_son_rx_artisi_ornek": "2026-12-07T11:33:38.161Z"
+    }
+   },
+   "ping_ozeti": [
+    "150 packets transmitted, 150 packets received, 0% packet loss",
+    "round-trip min/avg/max = 2.847/7.119/60.594 ms"
+   ],
+   "ping_start": "2026-12-07T11:33:18Z",
+   "ping_end": "2026-12-07T11:35:49Z"
+  },
+  "etiketli_pencereler": {
+   "v4_div_fail_ovs2_ovs4_t1": [
+    {
+     "window_start_utc": "2026-12-07T11:29:30Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:27Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:29:35Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:32Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:29:40Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:37Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:29:45Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:42Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:29:50Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:47Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:29:55Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:52Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:30:00Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:29:57Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:30:05Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:30:02Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:30:10Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:30:07Z"
+    }
+   ],
+   "v4_div_fail_ovs3_ovs4_t1": [
+    {
+     "window_start_utc": "2026-12-07T11:33:45Z",
+     "port_count": 59,
+     "_isl_down_ports": 0,
+     "_min_sample_interval_start_utc": "2026-12-07T11:33:43Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:33:50Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:33:48Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:33:55Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:33:53Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:34:00Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:33:58Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:34:05Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:34:03Z"
+    },
+    {
+     "window_start_utc": "2026-12-07T11:34:10Z",
+     "port_count": 59,
+     "_isl_down_ports": 2,
+     "_min_sample_interval_start_utc": "2026-12-07T11:34:08Z"
+    }
+   ]
+  }
+ },
+ "port_satiri_etiketleme": {
+  "v4_div_fail_ovs2_ovs4_t1": {
+   "rows": 2301,
+   "labeled": 590,
+   "unknown": 1711,
+   "conflict": 0,
+   "bad_rows": 0
+  },
+  "v4_div_fail_ovs3_ovs4_t1": {
+   "rows": 2242,
+   "labeled": 354,
+   "unknown": 1888,
+   "conflict": 0,
+   "bad_rows": 0
+  }
+ },
+ "ozet": {
+  "onceki": {
+   "NORMAL": 280,
+   "LOAD": 88,
+   "CONGESTION": 110,
+   "FAILURE": 72
+  },
+  "yeni": {
+   "NORMAL": 0,
+   "LOAD": 0,
+   "CONGESTION": 0,
+   "FAILURE": 15
+  },
+  "guncel": {
+   "NORMAL": 280,
+   "LOAD": 88,
+   "CONGESTION": 110,
+   "FAILURE": 87
+  },
+  "yuzde": {
+   "NORMAL": 49.6,
+   "LOAD": 15.6,
+   "CONGESTION": 19.5,
+   "FAILURE": 15.4
+  },
+  "grup_deney_kimligi": {
+   "NORMAL": 5,
+   "LOAD": 11,
+   "CONGESTION": 11,
+   "FAILURE": 14
+  },
+  "grup_cift_duyarli": {
+   "NORMAL": 5,
+   "LOAD": 11,
+   "CONGESTION": 11,
+   "FAILURE": 14
+  },
+  "grup_toplam_deney_kimligi": 40,
+  "grup_toplam_cift_duyarli": 36,
+  "dengesizlik_onceki": 3.89,
+  "dengesizlik_guncel": 3.22,
+  "yeni_pencere_deney": {
+   "v4_div_fail_ovs2_ovs4_t1": 9,
+   "v4_div_fail_ovs3_ovs4_t1": 6
+  },
+  "unknown_yeni": {
+   "toplam": 62,
+   "etiket_oncesi": 27,
+   "etiket_sonrasi": 14,
+   "gecis/pay": 2,
+   "karantina(LLDP_kesfi_bozuldu_11:34:18)": 1,
+   "sonraki_supheli(kullanici_karari)": 18
+  },
+  "tum_pencere": {
+   "v4_div_fail_ovs2_ovs4_t1": 39,
+   "v4_div_fail_ovs3_ovs4_t1": 38
+  },
+  "failure_deney_basina": {
+   "failure_t3_retry1": 5,
+   "stage9_failure_t1": 5,
+   "v3_fail_manual_20261201_t1": 4,
+   "v3_fail_manual_20261201_t2": 5,
+   "v3_fail_manual_20261201_t3": 6,
+   "v3_fail_manual_20261201_t4": 11,
+   "v4_div_fail_ovs2_ovs4_t1": 9,
+   "v4_div_fail_ovs3_ovs4_t1": 6,
+   "v4_fail_new_t1": 3,
+   "v4_fail_new_t2": 7,
+   "v4_fail_new_t3": 4,
+   "v4_fail_t1": 2,
+   "v4_fail_t2_retry1": 8,
+   "v4_fail_t3": 12
+  }
+ },
+ "yineleme_ve_cakisma": {
+  "yeni_pencere_zamani_eski_veride_var": 0,
+  "yeni_iki_deney_arasi_zaman_kesisimi": false,
+  "yeni_aralik_eski_deneylerle_kesisen": {
+   "v4_div_fail_ovs2_ovs4_t1": [],
+   "v4_div_fail_ovs3_ovs4_t1": []
+  },
+  "yeni_icinde_tam_ayni_sayisal_satir": 0,
+  "yeni_vs_eski_tam_ayni_sayisal_satir": 0,
+  "tum_veride_tekrar_deney_pencere": 0,
+  "yeni_satir_eski_FAILURE_ile_ayni_deger": 0
+ },
+ "eski_ozellik_yeniden_uretim_uyusmazlik": 0,
+ "nedensellik_uyusmazlik_yeni_satirlar": 0,
+ "ozellik_nan_deney": {
+  "v4_div_fail_ovs2_ovs4_t1": {},
+  "v4_div_fail_ovs3_ovs4_t1": {}
+ },
+ "ozellikli_boyut": [
+  565,
+  54
+ ],
+ "temel_sutun_betimleme": {
+  "sum_rx_mbps": {
+   "yeni_FAILURE_medyan": 0.0042,
+   "NORMAL_medyan": 0.0042
+  },
+  "sum_tx_mbps": {
+   "yeni_FAILURE_medyan": 0.0052,
+   "NORMAL_medyan": 0.0049
+  },
+  "max_port_throughput_mbps": {
+   "yeni_FAILURE_medyan": 0.002,
+   "NORMAL_medyan": 0.0019
+  },
+  "active_port_count": {
+   "yeni_FAILURE_medyan": 0.0,
+   "NORMAL_medyan": 0.0
+  }
+ },
+ "etiket_plani": [
+  [
+   "v4_div_fail_ovs2_ovs4_t1",
+   "2026-12-07T11:29:27.668Z",
+   "2026-12-07T11:30:15.183Z",
+   "FAILURE"
+  ],
+  [
+   "v4_div_fail_ovs3_ovs4_t1",
+   "2026-12-07T11:33:45Z",
+   "2026-12-07T11:34:15Z",
+   "FAILURE"
+  ]
+ ]
+}
