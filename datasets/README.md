@@ -275,3 +275,14 @@ port kayıtları (deney başına `*_port.csv`) → deney anotasyon aralığına 
 - **Bilinen sınırlılık:** bu iki deneyde etiket başlangıç kuralı farklıdır — ovs2_ovs4: Controller `LINK_FAILURE`; ovs3_ovs4: operatör down + 3 sn pay (Controller 11 sn gecikmeli; `rx_packets` donması ham kayıtla doğrulandı). Karantina: ovs3_ovs4 11:34:15–11:34:20 (LLDP bozulması), sonrası dışarıda.
 - **Eksikler:** yeni dönemde baseline işaretli NORMAL yok; FAILURE çeşitliliği düşük; temel 13 sütunda FAILURE NORMAL'den ayrılamıyor; LOAD/CONGESTION hız çakışması; eğitimde deney bazlı bölme şart.
 - **Not:** `datasets/*.csv` `.gitignore` ile dışlanır; batch3 CSV'leri depoya açık dosya adıyla zorla eklenmiştir. Ham port CSV ve loglar depoda yoktur.
+
+### 8.10 v4 BATCH4 aday veri seti (7 Aralık 2026)
+
+> Önceki bölümler değiştirilmemiştir. **Bu sürüm FINAL değil, ADAY veri setidir ve dengesizdir.** Model eğitilmemiştir; SMOTE/yeniden örnekleme yoktur.
+
+- **Dosyalar:** `stage10_ag_duzeyi_v4_batch4_aday.csv` (579 × 13), `stage10_ag_duzeyi_v4_batch4_ozellikli_aday.csv` (579 × 54), `stage10_v4_batch4_dogrulama.json`, `stage10_v4_batch4_grup_haritasi.csv`, `stage10_v4_batch4_unknown_pencereler.csv` (31 pencere, aday dosyada yok), `stage10_v4_batch4_deney_kayit.json`, `stage10_v4_batch4_durum_raporu.md`, `stage10_v4_manual/annotations_v4_batch4_yeni.csv`. Üretici: `ml/build_v4_batch4.py`.
+- **Sınıflar:** NORMAL 280 (%48,4), LOAD 95 (%16,4), CONGESTION 117 (%20,2), FAILURE 87 (%15,0); 42 deney kimliği; oran 3,22.
+- **Yeni:** LOAD +7 (`v4_cmp_tcp_load_20261207T165602Z`), CONGESTION +7 (`v4_cmp_tcp_congestion_20261207T165943Z`); aynı çift-duyarlı grup `v4_cmp_tcp_20261207T1656` (eğitim/test ayrımında birlikte). Önceki 565 satır değiştirilmedi.
+- **Bilinen sınırlılıklar:** trafik komutu/hedef hız kayıtlı değil (aynı komut kanıtlanamadı); `ping_end`, `tcp_bytes`, `receiver_error`, `tc_apply_*` işaretleri yok; CONGESTION'da 17:00:13 tek bağlantı `LINK_DOWN`/`LINK_FAILURE` olayı (neden bilinmiyor, etiket aralığı ve özellikleri etkilemedi); batch3'ten gelen FAILURE başlangıç kuralı farkı.
+- **Eksikler:** yeni dönemde baseline işaretli NORMAL yok; FAILURE çeşitliliği düşük; LOAD/CONGESTION hız çakışması; eğitimde deney bazlı ve çift-duyarlı bölme şart.
+- **Not:** `datasets/*.csv` `.gitignore` ile dışlanır; batch4 CSV'leri açık dosya adıyla zorla eklenmiştir. Ham port CSV ve loglar depoda yoktur.

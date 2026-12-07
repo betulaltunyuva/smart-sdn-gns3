@@ -1,0 +1,43 @@
+experiment_id,grup_deney_kimligi,grup_cift_duyarli,ortam_gunu,NORMAL,LOAD,CONGESTION,FAILURE,yeni_batch2,not,yeni_batch3,yeni_batch4
+congestion_t3,congestion_t3,congestion_t3,2026-11-30,0,0,11,0,False,,False,False
+failure_t3_retry1,failure_t3_retry1,failure_t3_retry1,2026-11-30,0,0,0,5,False,,False,False
+normal_t2,normal_t2,normal_t2,2026-11-30,48,0,0,0,False,,False,False
+normal_t3,normal_t3,normal_t3,2026-11-30,70,0,0,0,False,,False,False
+s98_load_t3_retry2,s98_load_t3_retry2,s98_load_t3_retry2,2026-11-30,0,3,0,0,False,,False,False
+s98_load_t4,s98_load_t4,s98_load_t4,2026-11-30,0,3,0,0,False,,False,False
+s98_load_t5,s98_load_t5,s98_load_t5,2026-11-30,0,11,0,0,False,,False,False
+stage9_congestion_t1,stage9_congestion_t1,stage9_congestion_t1,2026-11-24,0,0,21,0,False,,False,False
+stage9_failure_t1,stage9_failure_t1,stage9_failure_t1,2026-11-24,0,0,0,5,False,,False,False
+stage9_load_t2,stage9_load_t2,stage9_load_t2,2026-11-23,0,10,0,0,False,,False,False
+stage9_normal_t1,stage9_normal_t1,stage9_normal_t1,2026-11-23,71,0,0,0,False,,False,False
+v3_cong_manual_20261201_t1,v3_cong_manual_20261201_t1,v3_cong_manual_20261201_t1,2026-12-01,0,0,10,0,False,,False,False
+v3_cong_manual_20261201_t2,v3_cong_manual_20261201_t2,v3_cong_manual_20261201_t2,2026-12-01,0,0,10,0,False,,False,False
+v3_cong_manual_20261201_t3,v3_cong_manual_20261201_t3,v3_cong_manual_20261201_t3,2026-12-01,0,0,10,0,False,,False,False
+v3_cong_manual_20261201_t4,v3_cong_manual_20261201_t4,v3_cong_manual_20261201_t4,2026-12-01,0,0,10,0,False,,False,False
+v3_fail_manual_20261201_t1,v3_fail_manual_20261201_t1,v3_fail_manual_20261201_t1,2026-12-01,0,0,0,4,False,,False,False
+v3_fail_manual_20261201_t2,v3_fail_manual_20261201_t2,v3_fail_manual_20261201_t2,2026-12-01,0,0,0,5,False,,False,False
+v3_fail_manual_20261201_t3,v3_fail_manual_20261201_t3,v3_fail_manual_20261201_t3,2026-12-01,0,0,0,6,False,,False,False
+v3_fail_manual_20261201_t4,v3_fail_manual_20261201_t4,v3_fail_manual_20261201_t4,2026-12-01,0,0,0,11,False,,False,False
+v3_load_t1,v3_load_t1,v3_load_t1,2026-12-01,0,16,0,0,False,,False,False
+v3_load_t3,v3_load_t3,v3_load_t3,2026-12-01,0,10,0,0,False,,False,False
+v3_normal_t1,v3_normal_t1,v3_normal_t1,2026-12-01,33,0,0,0,False,,False,False
+v3_normal_t2,v3_normal_t2,v3_normal_t2,2026-12-01,58,0,0,0,False,,False,False
+v4_pair01,v4_pair01,v4_pair01,2026-12-06,0,8,8,0,False,,False,False
+v4_fail_t1,v4_fail_t1,v4_fail_t1,2026-12-06,0,0,0,2,False,,False,False
+v4_fail_t2_retry1,v4_fail_t2_retry1,v4_fail_t2_retry1,2026-12-06,0,0,0,8,False,,False,False
+v4_fail_t3,v4_fail_t3,v4_fail_t3,2026-12-06,0,0,0,12,False,,False,False
+v4_load_20261206T171713Z,v4_load_20261206T171713Z,v4_pair_20261206T17,2026-12-06,0,8,0,0,False,"geriye donuk cift: ayni saat/altyapi, 2 dk arayla (v4_load + v4_congestion)",False,False
+v4_congestion_20261206T171935Z,v4_congestion_20261206T171935Z,v4_pair_20261206T17,2026-12-06,0,0,8,0,False,"geriye donuk cift: ayni saat/altyapi, 2 dk arayla (v4_load + v4_congestion)",False,False
+v4_fail_new_t1,v4_fail_new_t1,v4_fail_new_t1,2026-12-06,0,0,0,3,False,,False,False
+v4_fail_new_t2,v4_fail_new_t2,v4_fail_new_t2,2026-12-06,0,0,0,7,False,,False,False
+v4_fail_new_t3,v4_fail_new_t3,v4_fail_new_t3,2026-12-06,0,0,0,4,False,,False,False
+v4b_20261206T195759Z_load_1,v4b_20261206T195759Z_load_1,v4b_20261206T195759Z_pair1,2026-12-06,0,8,0,0,True,yeni: ayni cift/altyapi/uretec (load_i + congestion_i),False,False
+v4b_20261206T195759Z_load_2,v4b_20261206T195759Z_load_2,v4b_20261206T195759Z_pair2,2026-12-06,0,4,0,0,True,yeni: ayni cift/altyapi/uretec (load_i + congestion_i),False,False
+v4b_20261206T195759Z_load_3,v4b_20261206T195759Z_load_3,v4b_20261206T195759Z_pair3,2026-12-06,0,7,0,0,True,yeni: ayni cift/altyapi/uretec (load_i + congestion_i),False,False
+v4b_20261206T195759Z_congestion_1,v4b_20261206T195759Z_congestion_1,v4b_20261206T195759Z_pair1,2026-12-06,0,0,7,0,True,yeni: ayni cift/altyapi/uretec (load_i + congestion_i),False,False
+v4b_20261206T195759Z_congestion_2,v4b_20261206T195759Z_congestion_2,v4b_20261206T195759Z_pair2,2026-12-06,0,0,8,0,True,yeni: ayni cift/altyapi/uretec (load_i + congestion_i),False,False
+v4b_20261206T195759Z_congestion_3,v4b_20261206T195759Z_congestion_3,v4b_20261206T195759Z_pair3,2026-12-06,0,0,7,0,True,yeni: ayni cift/altyapi/uretec (load_i + congestion_i),False,False
+v4_div_fail_ovs2_ovs4_t1,v4_div_fail_ovs2_ovs4_t1,v4_div_fail_ovs2_ovs4_t1,2026-12-07,0,0,0,9,False,yeni (batch3): FAILURE; ayni ortam blogu 07 Aralik 11:27-11:36 (iki ayri Controller kaydi),True,False
+v4_div_fail_ovs3_ovs4_t1,v4_div_fail_ovs3_ovs4_t1,v4_div_fail_ovs3_ovs4_t1,2026-12-07,0,0,0,6,False,yeni (batch3): FAILURE; ayni ortam blogu 07 Aralik 11:27-11:36 (iki ayri Controller kaydi); ovs3_ovs4'te yalniz ilk 6 pencere (11:33:45-11:34:15),True,False
+v4_cmp_tcp_load_20261207T165602Z,v4_cmp_tcp_load_20261207T165602Z,v4_cmp_tcp_20261207T1656,2026-12-07,0,7,0,0,False,"karsilastirmali CIFT (LOAD+CONGESTION; ayni TCP uretec/ayni yol varsayimi, komut kayitli degil): egitim/test ayriminda IKISI AYNI TARAFA konmali",False,True
+v4_cmp_tcp_congestion_20261207T165943Z,v4_cmp_tcp_congestion_20261207T165943Z,v4_cmp_tcp_20261207T1656,2026-12-07,0,0,7,0,False,"karsilastirmali CIFT (LOAD+CONGESTION; ayni TCP uretec/ayni yol varsayimi, komut kayitli degil): egitim/test ayriminda IKISI AYNI TARAFA konmali",False,True
