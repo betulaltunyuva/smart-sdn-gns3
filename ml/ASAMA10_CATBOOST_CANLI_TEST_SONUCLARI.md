@@ -70,7 +70,7 @@ Zaman çizelgesi (UTC, 20:23–20:24; ping zamanı `ping_start+seq×1 sn`, ±~1 
 **7. Kural onaylı 6 pencerede 2 uyuşmazlık:** `rule_confirmed_failure` = o an Controller'da arızalı port/bağlantı var mı (`agents/anomaly_agent.py:134`), pencere ise 5 sn'lik ve geçmişli. (a) Pencere 45–50 (tahmin 23:50): kural **henüz onaylı değil** (`LINK_DOWN` 54,46'da), model FAILURE (0,951) → model kuraldan ≈4,5 sn önde; fiziksel olarak model haklı (ping 43'ten beri kayıp). (b) Pencere 20–25 (tahmin 24:25): kural `LINK_UP` 24:24,8 ile **çoktan temizlenmiş**, model FAILURE (0,977); pencerenin 4,8 sn'si kopukluk. İkisi de **zaman hizalama farkıdır, model hatası değil**; "agree=false" bir hata ölçüsü olarak kullanılmamalı.
 
 ## 5. Planlanmamış topoloji olayları ve eksik pencereler (UNKNOWN'un nedeni)
-- **UNKNOWN nedeni — `unavailable` (19 pencere: NORMAL 14, LOAD 5):** hepsi `gecmis_penceresi_yetersiz(ısınma)`. Biri ilk ısınma (20:06:40–20:07:05). Geri kalanlar, oturum günlüğünde **tam bir 5 sn'lik pencerenin hiç üretilmediği** üç yerden sonra 6 pencere süren geçmiş boşluğu: 20:07:45, 20:08:45 ve 20:15:05 pencereleri yok. Pencerenin neden üretilmediği **kanıtlanamadı** (`controller.log` satırları zaman damgasız; port metrik boşluğu varsayılan neden). Bu, NORMAL'in 11 etiketli penceresini kaybettirdi: eksik pencere sonrası 30 sn model devre dışı.
+- **UNKNOWN nedeni — `unavailable` (19 pencere: NORMAL 14, LOAD 5):** hepsi `gecmis_penceresi_yetersiz(ısınma)` olarak kaydedildi; biri gerçek oturum başı ısınması, **geri kalanı VM duraklaması kaynaklı veri boşluğudur** (20:07:45, 20:08:45, 20:15:05 kovaları hiç üretilmedi; sonraki 6 pencere geçmiş eksik). Kanıt zinciri ve düzeltme: `ml/ASAMA10_UNKNOWN_EKSIK_PENCERE_ANALIZI.md` (bu belgenin ilk sürümündeki "neden kanıtlanamadı" ifadesi o analizle **geçersizdir**).
 - **UNKNOWN nedeni — düşük güven (9 pencere):** ham etiket çoğunlukla doğru (NORMAL 0,557–0,892 geçiş), tek etiketli örnek NORMAL 0,792 (ham etiket doğru).
 - **Planlanmamış `LINK_DOWN`:** NORMAL deneyinde 20:08:54,236 (tek bağlantı, **28 ms**, ardından `ALTERNATIVE_PATH`); LOAD deneyinde yük bittikten sonra 20:15:14,27 (**4 ISL bağlantısı aynı anda**, 0,87 sn, `NO_ALTERNATIVE_PATH`×3). İkisi de bir önceki "eksik pencere"den ≈9 sn sonra — ilişki var gibi ama **kanıtlanmadı** (olası denetleyici/ana makine takılması). Ping kaybı oluşmadı (1 pps). Bu 28 ms'lik olay etiketli NORMAL aralığının (20:07:08–20:09:19) içine düşer; etiket "arıza yok" varsayar, yani NORMAL etiketi küçük bir kusur taşır (ping kaybı 0). 20:08:50 sonrası pencereler zaten unavailable olduğundan modelin bu sahte kopmalara tepkisi **ölçülemedi**.
 - Bu olay deseni, batch4'te bulunan ≈0,93 sn'lik açıklanamayan `LINK_DOWN` ile tutarlıdır: kural tabanlı FAILURE onayının da sahte tetiklenebileceğini gösterir.
@@ -104,9 +104,9 @@ Ancak: tek çift, tek oran, tek üretici; eğitim verisi de aynı üretici/aynı
 - "Gerçek zamanlı üretime hazır": hayır; SHADOW/gözlem aracıdır.
 
 ## 12. Gerçekten gerekli kalan işler
-1. **Eksik pencere / unavailable kök nedeni**: zaman damgalı Controller günlüğü + pencere üretim sayacı; mümkünse geçmiş boşluğunda kısmi tahmin yerine tanılama.
+1. ~~Eksik pencere / unavailable kök nedeni~~ → bulundu (VM duraklaması; bkz. `ASAMA10_UNKNOWN_EKSIK_PENCERE_ANALIZI.md`); kalan: ana makine/VM kaynak sorununun giderilmesi.
 2. **Canlı özellik günlüğü** (49 özellik/pencere) — paket boyutu bağımlılığını canlıda inceleyebilmek için.
 3. **Tekrarlar**: sınıf başına ≥3–5 bağımsız canlı deney, özellikle yük altında FAILURE, farklı bağlantılar, LOAD/CONG için ikinci üretici (UDP) ve farklı tc oranları (v5 planı).
 4. **Zaman damgalı ping/paket kaydı** ve alternatif yol port sayaçları (recovery faydası için karşı deneyli ölçüm).
-5. **Sahte `LINK_DOWN` nedeni** ve modelin bu olaylara tepkisinin ölçümü.
+5. Sahte `LINK_DOWN` nedeni büyük olasılıkla aynı VM duraklamaları (bkz. analiz); modelin gerçek sahte-kopma tepkisi hâlâ ölçülmedi.
 6. Toparlanma gecikmesi (UNKNOWN kuyruğu) için eşik/geçmiş stratejisinin **yeni veride** değerlendirilmesi (bu çalışmada değiştirilmedi).

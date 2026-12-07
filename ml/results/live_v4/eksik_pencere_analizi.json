@@ -1,0 +1,257 @@
+{
+ "live_session": {
+  "windows": 230,
+  "missing_buckets": [
+   "20:07:45",
+   "20:08:45",
+   "20:15:05"
+  ],
+  "late_windows": [
+   {
+    "window": "20:07:40",
+    "predicted_at": "20:07:54",
+    "lag_s": 14.0
+   },
+   {
+    "window": "20:08:40",
+    "predicted_at": "20:08:54",
+    "lag_s": 14.0
+   },
+   {
+    "window": "20:15:00",
+    "predicted_at": "20:15:14",
+    "lag_s": 14.0
+   }
+  ],
+  "unknown_labeled": [
+   {
+    "window": "20:07:50",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:07:45 eksik)",
+    "predicted_at": "20:07:55"
+   },
+   {
+    "window": "20:07:55",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:07:45 eksik)",
+    "predicted_at": "20:08:00"
+   },
+   {
+    "window": "20:08:00",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:07:45 eksik)",
+    "predicted_at": "20:08:05"
+   },
+   {
+    "window": "20:08:05",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:07:45 eksik)",
+    "predicted_at": "20:08:10"
+   },
+   {
+    "window": "20:08:10",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:07:45 eksik)",
+    "predicted_at": "20:08:16"
+   },
+   {
+    "window": "20:08:15",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:07:45 eksik)",
+    "predicted_at": "20:08:20"
+   },
+   {
+    "window": "20:08:25",
+    "status": "ok",
+    "recorded_reason": "",
+    "cause": "dusuk_guven(0.792<0.9; ham_etiket=NORMAL)",
+    "predicted_at": "20:08:30"
+   },
+   {
+    "window": "20:08:50",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:08:45 eksik)",
+    "predicted_at": "20:08:55"
+   },
+   {
+    "window": "20:08:55",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:08:45 eksik)",
+    "predicted_at": "20:09:00"
+   },
+   {
+    "window": "20:09:00",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:08:45 eksik)",
+    "predicted_at": "20:09:05"
+   },
+   {
+    "window": "20:09:05",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:08:45 eksik)",
+    "predicted_at": "20:09:10"
+   },
+   {
+    "window": "20:09:10",
+    "status": "unavailable",
+    "recorded_reason": "gecmis_penceresi_yetersiz(ısınma)",
+    "cause": "veri_bosluğu_sonrasi_gecmis_eksik(kova 20:08:45 eksik)",
+    "predicted_at": "20:09:15"
+   }
+  ],
+  "unknown_labeled_by_cause": {
+   "veri_bosluğu_sonrasi_gecmis_eksik": 11,
+   "dusuk_guven": 1
+  }
+ },
+ "replay_recorded_port_streams": {
+  "v4_cmp_tcp_congestion_20261207T165943Z": {
+   "rows": 22,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 16
+   },
+   "gap_buckets": []
+  },
+  "v4_cmp_tcp_load_20261207T165602Z": {
+   "rows": 22,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 16
+   },
+   "gap_buckets": []
+  },
+  "v4_congestion_20261206T171935Z": {
+   "rows": 22,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 16
+   },
+   "gap_buckets": []
+  },
+  "v4_div_fail_ovs2_ovs4_t1": {
+   "rows": 39,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 33
+   },
+   "gap_buckets": []
+  },
+  "v4_div_fail_ovs3_ovs4_t1": {
+   "rows": 38,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 32
+   },
+   "gap_buckets": []
+  },
+  "v4_fail_new_t1": {
+   "rows": 55,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 49
+   },
+   "gap_buckets": []
+  },
+  "v4_fail_new_t2": {
+   "rows": 42,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 33,
+    "gap": 1,
+    "veri_boslugu": 2
+   },
+   "gap_buckets": [
+    "17:33:15"
+   ]
+  },
+  "v4_fail_new_t3": {
+   "rows": 32,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 26
+   },
+   "gap_buckets": []
+  },
+  "v4_load_20261206T171713Z": {
+   "rows": 21,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 15
+   },
+   "gap_buckets": []
+  },
+  "v4_smoke_20261206T171130Z": {
+   "rows": 26,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 20
+   },
+   "gap_buckets": []
+  },
+  "v4b_20261206T195759Z_congestion_1": {
+   "rows": 21,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 15
+   },
+   "gap_buckets": []
+  },
+  "v4b_20261206T195759Z_congestion_2": {
+   "rows": 21,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 15
+   },
+   "gap_buckets": []
+  },
+  "v4b_20261206T195759Z_congestion_3": {
+   "rows": 19,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 13
+   },
+   "gap_buckets": []
+  },
+  "v4b_20261206T195759Z_load_1": {
+   "rows": 20,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 14
+   },
+   "gap_buckets": []
+  },
+  "v4b_20261206T195759Z_load_2": {
+   "rows": 23,
+   "by_kind": {
+    "isinma": 5,
+    "gap": 3,
+    "veri_boslugu": 10,
+    "ok": 5
+   },
+   "gap_buckets": [
+    "20:03:35",
+    "20:03:40",
+    "20:04:40"
+   ]
+  },
+  "v4b_20261206T195759Z_load_3": {
+   "rows": 21,
+   "by_kind": {
+    "isinma": 6,
+    "ok": 15
+   },
+   "gap_buckets": []
+  }
+ }
+}

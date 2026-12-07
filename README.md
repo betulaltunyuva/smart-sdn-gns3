@@ -827,6 +827,12 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - Sınırlar: tek deney/sınıf, yük altında FAILURE sınanmadı, paket boyutu bağımlılığı çözülmedi, LOAD işaretleri sonradan girildi.
 - Rapor: `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`; analiz `ml/live_v4_analysis.py`; grafikler `ml/results/v4_presentation/live_tests/`.
 
+### 19.18 Aşama 10: canlı UNKNOWN / eksik pencere analizi ve düzeltme (7 Aralık 2026, gece)
+- **Neden:** 3 eksik 5 sn'lik kova (20:07:45, 20:08:45, 20:15:05) = VM/ana makine ≈9 sn donması (journald `Long readout interval 9,28 sn` + rtkit `canary starving` aynı saniyelerde; AI günlüğünde 3 pencere 14 sn geç kapandı). Her donma = 1 kayıp kova + 6 pencere geçmiş eksik (eğitimdeki `HIST=6`, yapısal). 12 UNKNOWN'un 11'i bundan, 1'i düşük güvenden (0,792). Aynı donmalar spurious `LINK_DOWN`'ları da açıklıyor.
+- **Kod (SHADOW güvenli; eşik/model/özellik değeri değişmedi):** `ml/live_v4_features.py` (eksik kova `olcum_yok` satırı, `veri_boslugu` nedeni), `agents/anomaly_agent_v4.py` (`emission_delay_s`, `GECIKMELI_PENCERE` uyarısı), `ml/live_shadow_report.py` (PATH_ACTIVE/FAILBACK olayları). Test: ml 86, kök 228 geçti.
+- **Değişmeyen:** donmanın kendisi ve ardındaki ≈30 sn UNKNOWN düzeltilemez. Canlı doğrulama (yeni alanlar) henüz yapılmadı.
+- Ayrıntı: `ml/ASAMA10_UNKNOWN_EKSIK_PENCERE_ANALIZI.md`.
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
