@@ -1,0 +1,97 @@
+{
+ "rule": "coverage>=0.70, max accepted BA (LOGO OOF)",
+ "chosen": 0.9,
+ "rows": [
+  {
+   "threshold": 0.0,
+   "coverage": 1.0,
+   "accepted_ba": 0.958927823537624,
+   "accepted_macro_f1": 0.9652502975325109,
+   "failure_recall_unknown_as_miss": 0.9080459770114943,
+   "unknown_share_by_class": {
+    "NORMAL": 0.0,
+    "LOAD": 0.0,
+    "CONGESTION": 0.0,
+    "FAILURE": 0.0
+   }
+  },
+  {
+   "threshold": 0.4,
+   "coverage": 0.998272884283247,
+   "accepted_ba": 0.9609724742891712,
+   "accepted_macro_f1": 0.9667479785689467,
+   "failure_recall_unknown_as_miss": 0.9080459770114943,
+   "unknown_share_by_class": {
+    "NORMAL": 0.0,
+    "LOAD": 0.0,
+    "CONGESTION": 0.008547008547008548,
+    "FAILURE": 0.0
+   }
+  },
+  {
+   "threshold": 0.5,
+   "coverage": 0.9810017271157168,
+   "accepted_ba": 0.9806621486827436,
+   "accepted_macro_f1": 0.9860039344114292,
+   "failure_recall_unknown_as_miss": 0.8850574712643678,
+   "unknown_share_by_class": {
+    "NORMAL": 0.0,
+    "LOAD": 0.0,
+    "CONGESTION": 0.017094017094017096,
+    "FAILURE": 0.10344827586206896
+   }
+  },
+  {
+   "threshold": 0.6,
+   "coverage": 0.9758203799654577,
+   "accepted_ba": 0.982640531336386,
+   "accepted_macro_f1": 0.9874508807594459,
+   "failure_recall_unknown_as_miss": 0.8735632183908046,
+   "unknown_share_by_class": {
+    "NORMAL": 0.0,
+    "LOAD": 0.0,
+    "CONGESTION": 0.03418803418803419,
+    "FAILURE": 0.11494252873563218
+   }
+  },
+  {
+   "threshold": 0.7,
+   "coverage": 0.9602763385146805,
+   "accepted_ba": 0.9867184801833576,
+   "accepted_macro_f1": 0.9903557126267482,
+   "failure_recall_unknown_as_miss": 0.8620689655172413,
+   "unknown_share_by_class": {
+    "NORMAL": 0.0035714285714285713,
+    "LOAD": 0.010526315789473684,
+    "CONGESTION": 0.08547008547008547,
+    "FAILURE": 0.12643678160919541
+   }
+  },
+  {
+   "threshold": 0.8,
+   "coverage": 0.9516407599309153,
+   "accepted_ba": 0.9922067268252666,
+   "accepted_macro_f1": 0.9947262315552847,
+   "failure_recall_unknown_as_miss": 0.8620689655172413,
+   "unknown_share_by_class": {
+    "NORMAL": 0.007142857142857143,
+    "LOAD": 0.031578947368421054,
+    "CONGESTION": 0.09401709401709402,
+    "FAILURE": 0.13793103448275862
+   }
+  },
+  {
+   "threshold": 0.9,
+   "coverage": 0.8963730569948186,
+   "accepted_ba": 0.9943181818181819,
+   "accepted_macro_f1": 0.9961460446247464,
+   "failure_recall_unknown_as_miss": 0.8620689655172413,
+   "unknown_share_by_class": {
+    "NORMAL": 0.09285714285714286,
+    "LOAD": 0.07368421052631578,
+    "CONGESTION": 0.1282051282051282,
+    "FAILURE": 0.13793103448275862
+   }
+  }
+ ]
+}

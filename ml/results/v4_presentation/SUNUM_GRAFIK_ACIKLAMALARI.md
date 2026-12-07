@@ -47,6 +47,27 @@ Tüm grafikler `ml/results/v4_models/` içindeki gerçek çapraz doğrulama sonu
 ## 07 — Hata analizi (`07_model_hata_analizi`)
 1. **Ne gösteriyor:** Hata türleri (LOAD↔CONG, NORMAL↔FAILURE, FAILURE→LOAD) 8 temel / 45 / 49 özellikle ve en başarısız 14 grup.
 2. **Dayanak:** CatBoost LOGO tahminleri (`oof_catboost_*_P3.npy`, `per_group_logo_catboost.csv`).
-3. **Bulgu:** LOAD↔CONG karışması 73 → 35 (paket boyutsuz) → 0; NORMAL↔FAILURE 39 → 0. Kalan hatalar `v4_fail_new_t2` ve eski stage9 deneylerinde.
+3. **Bulgu:** LOAD↔CONG karışması 73 → 36 (paket boyutsuz) → 0; NORMAL↔FAILURE 39 → 0. Kalan hatalar `v4_fail_new_t2` ve eski stage9 deneylerinde.
 4. **Anlatım:** "Yeni özellikler LOAD–CONGESTION ve NORMAL–FAILURE karışmasını sıfıra indirdi; kalan hata yük altındaki arıza."
 5. **Sınırlılık:** LOAD–CONG iyileşmesi paket boyutuna bağlı (üretici/oturum farkı olabilir); aynı veri üzerinde seçilen özellik seti karşılaştırmasıdır.
+
+## 08 — Paket boyutu etkisi (`08_paket_boyutu_etkisi`)
+1. **Ne gösteriyor:** CatBoost (49 / paket boyutu yok 45 / yalnız paket boyutu 4) ve XGBoost (49 / 45) için BA, Macro F1 (5×5 grup CV) ve LOGO; sağda sınıf bazlı recall.
+2. **Dayanak:** `pktsize_failure_analysis.json` — her yapılandırma kendi iç içe HPO'suyla, aynı 37 grup.
+3. **Bulgu:** Paket boyutu çıkınca CatBoost BA 0,957→0,872, XGBoost 0,952→0,864; LOAD/CONG recall ≈0,80. Yalnız paket boyutuyla LOAD 0,98/CONG 0,95 ama FAILURE 0,60.
+4. **Anlatım:** "Model başarısının önemli kısmı paket boyutundan geliyor; bunu gizlemeden raporluyoruz. Paket boyutu çıkınca FAILURE tanıma ise tersine iyileşiyor (0,97)."
+5. **Sınırlılık:** Paket boyutunun fiziksel mi (tıkanıklık) yoksa tek üretici/oturum kaynaklı mı olduğu bu veriyle ayırt edilemez.
+
+## 09 — FAILURE hata analizi (`09_failure_hata_analizi`)
+1. **Ne gösteriyor:** Yük altındaki FAILURE'ın (7 pencere) bağlantı telemetrisi özellikleri LOAD ve boşta FAILURE ile karşılaştırması; ikili FAILURE dedektörünün grup bazlı yakalaması.
+2. **Dayanak:** veri seti özellik değerleri; `failure_analysis` (LOGO, eşik 0,5 sabit).
+3. **Bulgu:** Yük altındaki arıza telemetri özelliklerinde LOAD'dan belirgin ayrılıyor; 4 sınıflı model trafik özellikleri yüzünden LOAD sanıyor; ikili dedektör 7/7 yakalıyor.
+4. **Anlatım:** "Kaçırılan arıza aslında bağlantı telemetrisinde görünüyor; 4 sınıflı karar kuralı trafik özelliklerine fazla güveniyor."
+5. **Sınırlılık:** Yük altında FAILURE tek deney; ikili tasarım hata görüldükten sonra denendi (post-hoc); yeni deneylerle doğrulanmalı.
+
+## 10 — LOAD–CONGESTION özellik grupları (`10_load_cong_ozellik_gruplari`)
+1. **Ne gösteriyor:** Yalnız LOAD vs CONG ikili BA'sı özellik grubuna göre; 4 sınıflı modellerde karışma oranı.
+2. **Dayanak:** `analysis.json` (18 grup, 5×5 grup CV) ve `pktsize_failure_analysis.json`.
+3. **Bulgu:** Tüm özellikler 0,97 ≈ yalnız paket boyutu 0,97; paket boyutsuz 0,79; yalnız hız 0,67; yalnız iki-uç tutarsızlığı 0,84.
+4. **Anlatım:** "LOAD–CONG ayrımı şu an paket boyutuna yaslanıyor; iki-uç tutarsızlığı bağımsız ama daha zayıf bir sinyal veriyor."
+5. **Sınırlılık:** Tek trafik üreticisi; aynı komutlu çiftler ve UDP/farklı profil deneyleri gerekli.

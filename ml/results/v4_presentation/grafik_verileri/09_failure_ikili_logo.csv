@@ -1,0 +1,4 @@
+yapilandirma,tag,n_features,failure_recall,false_alarm_rate_non_failure,loaded_failure_group_recall,fp_NORMAL,fp_LOAD,fp_CONGESTION
+all49_binary_logo,tum_ozellikler,49,0.9885057471264368,0.0,1.0,0,0,0
+traffic_only_binary_logo,baglanti_sagligi_ozellikleri_cikarilmis,34,0.9885057471264368,0.02032520325203252,1.0,9,0,1
+link_health_binary_logo,yalniz_baglanti_sagligi_ozellikleri,15,0.9770114942528736,0.0040650406504065045,1.0,0,1,1

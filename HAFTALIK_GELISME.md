@@ -615,3 +615,8 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 3. **LOAD–CONG:** karışma 73→0 (8 temel→49 özellik), ama yalnız paket boyutu BA 0,969 veriyor → üretici/oturum karışması olasılığı; iddia edilmiyor.
 4. **TCN/GAT+TCN:** eğitilmedi; koşullar (ardışık pencere, bağımsız dizi, topoloji çeşitliliği) sağlanmadı; eksikler raporda.
 5. **Canlı kullanım:** hayır; agent 41 özelliği üretmiyor. Grafikler ve açıklamalar: `ml/results/v4_presentation/`.
+
+## 7 Aralık 2026 (gece) — Aşama 10→11 hazırlığı: paket boyutu, FAILURE, CatBoost SHADOW
+1. Paket boyutu çıkarılınca BA ≈0,96→0,87 (CatBoost) / 0,95→0,86 (XGBoost); LOAD–CONG karışması %0→%17–19. Gerçek tıkanıklık tanıma iddiası yok.
+2. FAILURE kaçıranlar yük altındaki tek deney; telemetri özellikleri ayırıyor, 4 sınıflı karar kuralı kaçırıyor; ikili dedektör post-hoc 7/7 (kanıt değil, hipotez).
+3. Canlı özellik üreticisi eğitimle birebir (579/579 pencere, 0 fark); `AnomalyDetectionAgentV4` isteğe bağlı SHADOW, varsayılan değişmedi; kök 228 + ML 80 test geçti. Gerçek GNS3 testi yapılmadı.
