@@ -27,6 +27,7 @@ DEFAULT_V4_MODEL = os.path.join(_ROOT, "ml", "models", "catboost_v4.cbm")
 DEFAULT_V4_LOG = os.path.join(_ROOT, "logs", "ai_predictions_v4.jsonl")
 DEFAULT_V4_THRESHOLD = 0.6      # ml/models/catboost_v4.shadow.json yoksa kullanılır (bkz. threshold çalışması)
 MODEL_KIND = "catboost_v4"
+LATE_WARN_SEC = 3.0             # bundan geç kapanan pencere için uyarı (yalnızca log)
 
 
 class AnomalyDetectionAgentV4(AnomalyDetectionAgent):
@@ -89,6 +90,18 @@ class AnomalyDetectionAgentV4(AnomalyDetectionAgent):
         base = {"window_start_utc": row["window_start_utc"], "rule_confirmed_failure": confirmed, "mode": self.mode,
                 "advisory_only": True, "model": MODEL_KIND, "history_complete": row["history_complete"],
                 "predicted_at_utc": datetime.fromtimestamp(self._clock(), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        # Tanılama (karar/özellik değişmez): pencere kapanışı (başlangıç+5 sn) ile tahmin anı arasındaki fark. Normalde <~1 sn;
+        # büyükse süreç/VM/ana makine duraklamış demektir (bkz. ml/ASAMA10_UNKNOWN_EKSIK_PENCERE_ANALIZI.md).
+        bucket = row.get("bucket")
+        if bucket is None:
+            try:
+                bucket = datetime.strptime(row["window_start_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+            except Exception:
+                bucket = None
+        base["emission_delay_s"] = None if bucket is None else round(self._clock() - (bucket + 5), 2)
+        if base["emission_delay_s"] is not None and base["emission_delay_s"] > LATE_WARN_SEC:
+            self.logger.warning("[AI-v4] GECIKMELI_PENCERE window=%s gecikme=%.1fs (veri akışı/süreç duraklamış olabilir)",
+                                row["window_start_utc"], base["emission_delay_s"])
         if row["status"] != "ok":
             self.unavailable += 1
             pred = dict(base, predicted_label=UNKNOWN, model_label=None, confidence=None, probabilities=None,

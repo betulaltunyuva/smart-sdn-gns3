@@ -25,7 +25,10 @@ BASE8 = ["active_port_count", "sum_rx_mbps", "sum_tx_mbps", "max_rx_mbps", "max_
 HISTORY_FEATURES = ["sum_pps_ratio_ref", "rx_mbps_ratio_ref", "rx_mbps_cv6", "link_shift_l1", "link_drop_max", "link_rise_max",
                     "n_links_dropped", "stalled_active_ports_15s", "isl_rx_silent_ports_15s", "link_unreceived_pkts_15s_sum",
                     "link_unreceived_pkts_15s_max", "isl_rx_pkts_15s_min"]
+_W = 5
 KEEP = 24     # eşleşmeyi bekleyen en çok pencere (bellek sınırı)
+HIST_BUCKETS = 6          # eğitimdeki en uzun geriye bakış (build_v4_features.HIST); eksik kova => geçmiş özellikleri NaN
+GAP_REASON = "olcum_yok(5sn_icinde_yeterli_PORT_METRICS_alinmadi)"
 
 
 def load_meta(path):
@@ -43,6 +46,10 @@ class LiveV4Features(object):
         self._v4 = StreamingV4Features(min_ports=min_ports)
         self._pend_base, self._pend_v4 = {}, {}
         self.unavailable = 0
+        # Görünürlük (özellik değerlerini ETKİLEMEZ): hangi kovalar için v4 verisi geldi, son çıkan kova, eksik kova sayısı.
+        self._v4_seen = set()
+        self._first_b = self._last_b = None
+        self.missing_buckets = 0
 
     def add(self, m, t_utc):
         for r in self._base.add(m, t_utc):
@@ -63,6 +70,20 @@ class LiveV4Features(object):
         # iki üretici de pencereyi kapatmış olmalı (kapatma kuralları aynı: b+5 <= now)
         for b in sorted(set(self._pend_base) | set(self._pend_v4)):
             rb, rv = self._pend_base.pop(b, None), self._pend_v4.pop(b, None)
+            # Kova boşlukları: iki pencere arasında hiç (yeterli) ölçüm gelmemiş 5 sn'lik kovalar sessizce kaybolmasın.
+            # Yalnızca "unavailable" satırı üretilir; özellik/tahmin UYDURULMAZ.
+            if self._last_b is not None and b - self._last_b > _W:
+                for mb in range(int(self._last_b) + _W, int(b), _W):
+                    self.unavailable += 1
+                    self.missing_buckets += 1
+                    out.append(self._row(mb, None, GAP_REASON, False))
+            if self._first_b is None:
+                self._first_b = b
+            self._last_b = b if self._last_b is None else max(self._last_b, b)
+            if rv is not None:
+                self._v4_seen.add(b)
+                for old in [k for k in self._v4_seen if k < b - _W * (HIST_BUCKETS + 6)]:
+                    self._v4_seen.discard(old)
             if rb is None or rv is None:
                 self.unavailable += 1
                 out.append(self._row(b, None, "base_veya_v4_penceresi_yok(port<50 ya da hız alanı eksik)", False))
@@ -80,10 +101,18 @@ class LiveV4Features(object):
                 out.append(self._row(b, None, "temel_ozellik_NaN_veya_sonsuz:%s" % ",".join(bad[:4]), hist_ok))
             elif not hist_ok:
                 self.unavailable += 1
-                out.append(self._row(b, None, "gecmis_penceresi_yetersiz(ısınma)", False, partial=feats))
+                out.append(self._row(b, None, self._history_reason(b), False, partial=feats))
             else:
                 out.append(self._row(b, feats, "", True))
         return out
+
+    def _history_reason(self, b):
+        """Geçmiş özellikleri NaN iken NEDEN: oturum başı ısınması mı, akış ortasında eksik kova mı (yalnızca etiket; değer üretmez)."""
+        gaps = [b - _W * k for k in range(1, HIST_BUCKETS + 1)
+                if b - _W * k >= (self._first_b or b) and (b - _W * k) not in self._v4_seen]
+        if not gaps:
+            return "gecmis_penceresi_yetersiz(ısınma)"
+        return "gecmis_penceresi_yetersiz(veri_boslugu:eksik=%s)" % ",".join(_iso(g)[11:19] for g in sorted(gaps))
 
     def _row(self, b, feats, reason, hist_ok, partial=None):
         return {"window_start_utc": _iso(b), "bucket": b, "features": feats, "status": "ok" if feats else "unavailable",

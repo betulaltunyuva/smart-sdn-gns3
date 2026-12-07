@@ -630,3 +630,12 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 3. **UNKNOWN:** 3 yerde pencere üretilmedi (neden bilinmiyor) → 30 sn geçmiş boşluğu; NORMAL/LOAD'da planlanmamış LINK_DOWN.
 4. **Eksikler:** tek deney/sınıf, yük altında FAILURE, canlı özellik günlüğü, paket boyutu bağımlılığı, alternatif yol sayaçları.
 5. Ayrıntı: `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`; grafikler: `ml/results/v4_presentation/live_tests/`.
+
+## 7 Aralık 2026 (gece, devam 2) — Aşama 10: canlı UNKNOWN / eksik pencere kök nedeni
+
+> Yalnızca çevrimdışı analiz ve küçük kod değişikliği: yeni deney, GNS3/Docker/Controller müdahalesi, model eğitimi, veri seti değişikliği, SMOTE ve Aşama 11 yok. Eşik 0,9 değişmedi.
+
+1. **Kök neden:** 3 eksik kova ve 14 sn geç kapanan 3 pencere = VM/ana makine ≈9 sn donması (journald `Long readout interval` 9,28 sn, rtkit `canary starving`; saniye saniye eşleşme). Kod/EventBus/köprü/tampon hatası bulunmadı. Spurious `LINK_DOWN`'lar (20:08:54, 20:15:14) ve batch4'teki açıklanamayan 17:00:13 olayı aynı sınıf.
+2. **UNKNOWN:** 12'nin 11'i veri boşluğu sonrası geçmiş eksik (6 pencere/boşluk, yapısal), 1'i düşük güven (0,792).
+3. **Düzeltme:** eksik kova `olcum_yok`, neden `veri_boslugu`, `emission_delay_s` + uyarı; tahmin/özellik uydurulmuyor. ml 86 + kök 228 test geçti.
+4. **Kalan:** canlı doğrulama (yeni alanlar); VM donmalarının ana makine tarafı; deneylerde donma pencerelerini dışlama.
