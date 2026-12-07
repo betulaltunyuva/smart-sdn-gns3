@@ -608,3 +608,10 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 4. **Doğrulama:** önceki 565 satır bayt bayt aynı; 41 özellik hesaplandı (eski satırlarda 0 uyuşmazlık, sızıntı testi 0, NaN yok); tekrar/örtüşme yok.
 5. **Bilinen sınırlılık:** iki deneyin aynı trafik komutunu kullandığı kanıtlanamıyor (komut/hedef hız kayıtlı değil). Gelecek deneyler için metadata önerisi raporda.
 6. **Eksikler:** yeni dönemde baseline işaretli NORMAL yok, FAILURE çeşitliliği düşük (batch3'teki kural farkı geçerli), LOAD/CONGESTION çakışması, Agent yalnız 4 özelliği üretiyor.
+
+## 7 Aralık 2026 (akşam) — Aşama 10: kayıt altyapısı şema 2 + ileri model karşılaştırması
+1. **Kayıt altyapısı:** trafik/tc/topoloji metadata, `record.json`, `compare`, kimlik karışması koruması (22 yeni test; kök 228, ML 62 test geçti). Commit 58a4fd2. OVS↔DPID eşleşmesi çözülmedi (not).
+2. **Modeller:** CatBoost, XGBoost, Random Forest (aynı grup-bazlı protokol; iç içe HPO; LOGO; gün-dışlamalı). BA 0,95–0,96, fark gürültü içinde. FAILURE recall 0,885–0,908 (precision 1,0); kaçırılanların 7/8'i yük altındaki tek FAILURE deneyi.
+3. **LOAD–CONG:** karışma 73→0 (8 temel→49 özellik), ama yalnız paket boyutu BA 0,969 veriyor → üretici/oturum karışması olasılığı; iddia edilmiyor.
+4. **TCN/GAT+TCN:** eğitilmedi; koşullar (ardışık pencere, bağımsız dizi, topoloji çeşitliliği) sağlanmadı; eksikler raporda.
+5. **Canlı kullanım:** hayır; agent 41 özelliği üretmiyor. Grafikler ve açıklamalar: `ml/results/v4_presentation/`.

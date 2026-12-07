@@ -1,0 +1,647 @@
+{
+ "ranking": [
+  {
+   "model": "catboost",
+   "p2_ba": 0.9567615989576062,
+   "p2_f1": 0.9623490619214241,
+   "logo_ba": 0.958927823537624,
+   "logo_f1": 0.9652502975325109,
+   "score": 0.9608221954872913
+  },
+  {
+   "model": "rf",
+   "p2_ba": 0.9550374610265717,
+   "p2_f1": 0.9615347279456996,
+   "logo_ba": 0.9553174492375944,
+   "logo_f1": 0.9615105266142553,
+   "score": 0.9583500412060303
+  },
+  {
+   "model": "xgboost",
+   "p2_ba": 0.9517211962266409,
+   "p2_f1": 0.9534358928759576,
+   "logo_ba": 0.9496562610106167,
+   "logo_f1": 0.953056506109061,
+   "score": 0.9519674640555691
+  }
+ ],
+ "best_model": "catboost",
+ "modal_cfg": {
+  "catboost": {
+   "iterations": 200,
+   "depth": 4,
+   "lr": 0.05,
+   "l2": 10,
+   "cw": "balanced"
+  },
+  "xgboost": {
+   "n_estimators": 150,
+   "max_depth": 5,
+   "lr": 0.1,
+   "mcw": 3,
+   "cw": "none"
+  },
+  "rf": {
+   "cw": "balanced"
+  }
+ },
+ "confusion_matrices": {
+  "catboost|P1": [
+   [
+    280,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    113,
+    0
+   ],
+   [
+    0,
+    7,
+    3,
+    77
+   ]
+  ],
+  "catboost|P2": [
+   [
+    280,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    3,
+    77
+   ]
+  ],
+  "catboost|P3": [
+   [
+    280,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    1,
+    79
+   ]
+  ],
+  "xgboost|P1": [
+   [
+    278,
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    0,
+    6,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    3,
+    77
+   ]
+  ],
+  "xgboost|P2": [
+   [
+    279,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    0,
+    6,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    3,
+    77
+   ]
+  ],
+  "xgboost|P3": [
+   [
+    279,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    92,
+    1,
+    0
+   ],
+   [
+    2,
+    4,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    3,
+    77
+   ]
+  ],
+  "rf|P1": [
+   [
+    280,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    2,
+    78
+   ]
+  ],
+  "rf|P2": [
+   [
+    280,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    111,
+    0
+   ],
+   [
+    0,
+    7,
+    2,
+    78
+   ]
+  ],
+  "rf|P3": [
+   [
+    280,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    93,
+    0,
+    0
+   ],
+   [
+    5,
+    0,
+    112,
+    0
+   ],
+   [
+    0,
+    7,
+    3,
+    77
+   ]
+  ]
+ },
+ "error_analysis_logo": {
+  "catboost": {
+   "LOAD->CONGESTION": 0,
+   "CONGESTION->LOAD": 0,
+   "load_cong_confusion_rate": 0.0,
+   "FAILURE->NORMAL": 0,
+   "NORMAL->FAILURE": 0,
+   "FAILURE_row": [
+    0,
+    7,
+    1,
+    79
+   ],
+   "LOAD_row": [
+    2,
+    93,
+    0,
+    0
+   ]
+  },
+  "xgboost": {
+   "LOAD->CONGESTION": 1,
+   "CONGESTION->LOAD": 4,
+   "load_cong_confusion_rate": 0.02358490566037736,
+   "FAILURE->NORMAL": 0,
+   "NORMAL->FAILURE": 0,
+   "FAILURE_row": [
+    0,
+    7,
+    3,
+    77
+   ],
+   "LOAD_row": [
+    2,
+    92,
+    1,
+    0
+   ]
+  },
+  "rf": {
+   "LOAD->CONGESTION": 0,
+   "CONGESTION->LOAD": 0,
+   "load_cong_confusion_rate": 0.0,
+   "FAILURE->NORMAL": 0,
+   "NORMAL->FAILURE": 0,
+   "FAILURE_row": [
+    0,
+    7,
+    3,
+    77
+   ],
+   "LOAD_row": [
+    2,
+    93,
+    0,
+    0
+   ]
+  }
+ },
+ "importance_by_category": {
+  "catboost": {
+   "Paket boyutu": 0.3891,
+   "İki-uç tutarsızlığı": 0.2054,
+   "Geçmiş pencere": 0.1491,
+   "Topoloji/bağlantı dağılımı": 0.1414,
+   "Trafik hızı": 0.0991,
+   "Port durumu": 0.0159
+  },
+  "xgboost": {
+   "Trafik hızı": 0.3434000015258789,
+   "İki-uç tutarsızlığı": 0.27570000290870667,
+   "Paket boyutu": 0.15320000052452087,
+   "Topoloji/bağlantı dağılımı": 0.12080000340938568,
+   "Geçmiş pencere": 0.10279999673366547,
+   "Port durumu": 0.004100000020116568
+  }
+ },
+ "top10": {
+  "catboost": [
+   {
+    "feature": "mean_rx_pkt_bytes",
+    "importance_mean": 0.1045
+   },
+   {
+    "feature": "mean_tx_pkt_bytes",
+    "importance_mean": 0.1008
+   },
+   {
+    "feature": "isl_mean_pkt_bytes",
+    "importance_mean": 0.0932
+   },
+   {
+    "feature": "nonisl_mean_pkt_bytes",
+    "importance_mean": 0.0906
+   },
+   {
+    "feature": "link_unreceived_pkts_15s_max",
+    "importance_mean": 0.0776
+   },
+   {
+    "feature": "link_mismatch_ratio_max",
+    "importance_mean": 0.0641
+   },
+   {
+    "feature": "link_unreceived_pkts_15s_sum",
+    "importance_mean": 0.0528
+   },
+   {
+    "feature": "isl_rx_pps_min",
+    "importance_mean": 0.0477
+   },
+   {
+    "feature": "link_mismatch_sum_pps",
+    "importance_mean": 0.0397
+   },
+   {
+    "feature": "link_mismatch_max_pps",
+    "importance_mean": 0.0333
+   }
+  ],
+  "xgboost": [
+   {
+    "feature": "sum_tx_mbps",
+    "importance_mean": 0.10329999774694443
+   },
+   {
+    "feature": "sum_rx_mbps",
+    "importance_mean": 0.09929999709129333
+   },
+   {
+    "feature": "link_mismatch_ratio_max",
+    "importance_mean": 0.09629999846220016
+   },
+   {
+    "feature": "rx_tx_bytes_asym",
+    "importance_mean": 0.0925000011920929
+   },
+   {
+    "feature": "sum_tx_pps",
+    "importance_mean": 0.07599999755620956
+   },
+   {
+    "feature": "isl_pps_sum",
+    "importance_mean": 0.06700000166893005
+   },
+   {
+    "feature": "mean_rx_pkt_bytes",
+    "importance_mean": 0.059300001710653305
+   },
+   {
+    "feature": "mean_tx_pkt_bytes",
+    "importance_mean": 0.0544000007212162
+   },
+   {
+    "feature": "link_unreceived_pkts_15s_sum",
+    "importance_mean": 0.04809999838471413
+   },
+   {
+    "feature": "link_unreceived_pkts_15s_max",
+    "importance_mean": 0.03680000081658363
+   }
+  ]
+ },
+ "top10_overlap_catboost_xgboost": [
+  "link_mismatch_ratio_max",
+  "link_unreceived_pkts_15s_max",
+  "link_unreceived_pkts_15s_sum",
+  "mean_rx_pkt_bytes",
+  "mean_tx_pkt_bytes"
+ ],
+ "nan_pattern": {
+  "nan_rate_by_class_any_history_feature": {
+   "CONGESTION": 0.085,
+   "FAILURE": 0.0,
+   "LOAD": 0.105,
+   "NORMAL": 0.239
+  },
+  "indicator_only_model": {
+   "yalniz_NaN_gostergeleri": {
+    "balanced_accuracy": 0.25,
+    "macro_f1": 0.1629802095459837
+   }
+  },
+  "note": "Şans düzeyi Balanced Accuracy = 0.25",
+  "nan_only_in_first_windows_of_experiment": false,
+  "nan_rows_with_cumcount_ge_4": 65
+ },
+ "load_vs_congestion_binary": {
+  "tum_ozellikler": {
+   "n_features": 49,
+   "balanced_accuracy": 0.9698155645524068,
+   "std": 0.009967439136487658,
+   "load_recall": 0.9789473684210528,
+   "cong_recall": 0.9606837606837606
+  },
+  "paket_boyutu_yok": {
+   "n_features": 45,
+   "balanced_accuracy": 0.7917858749437696,
+   "std": 0.04334832432468192,
+   "load_recall": 0.8126315789473683,
+   "cong_recall": 0.7709401709401709
+  },
+  "yalniz_paket_boyutu": {
+   "n_features": 4,
+   "balanced_accuracy": 0.968960863697706,
+   "std": 0.01025641025641022,
+   "load_recall": 0.9789473684210528,
+   "cong_recall": 0.9589743589743589
+  },
+  "yalniz_hiz": {
+   "n_features": 9,
+   "balanced_accuracy": 0.6701034637876744,
+   "std": 0.05272226597334256,
+   "load_recall": 0.6547368421052631,
+   "cong_recall": 0.6854700854700855
+  },
+  "paket_ve_hiz_yok": {
+   "n_features": 36,
+   "balanced_accuracy": 0.8036887089518668,
+   "std": 0.008615489089463255,
+   "load_recall": 0.8210526315789473,
+   "cong_recall": 0.7863247863247864
+  },
+  "yalniz_iki_uc_tutarsizligi": {
+   "n_features": 8,
+   "balanced_accuracy": 0.8441385515069724,
+   "std": 0.026758658938876047,
+   "load_recall": 0.8694736842105263,
+   "cong_recall": 0.8188034188034188
+  },
+  "yalniz_gecmis": {
+   "n_features": 12,
+   "balanced_accuracy": 0.6335942420152947,
+   "std": 0.016799108678516087,
+   "load_recall": 0.5936842105263158,
+   "cong_recall": 0.6735042735042736
+  }
+ },
+ "load_vs_congestion_groups": {
+  "LOAD_obs": 95,
+  "CONG_obs": 117,
+  "groups": 18
+ },
+ "ek_kontroller": {
+  "catboost|all49": {
+   "grupCV_3tohum_BA": 0.9591488668621156,
+   "grupCV_3tohum_F1": 0.9652472889228308,
+   "grupCV_recall": {
+    "NORMAL": 1.0,
+    "LOAD": 0.979,
+    "CONGESTION": 0.957,
+    "FAILURE": 0.9
+   },
+   "leave_one_day_out_BA": 0.9653380799478803,
+   "leave_one_day_out_F1": 0.9705164157652556,
+   "leave_one_day_out_recall": {
+    "NORMAL": 1.0,
+    "LOAD": 0.9789473684210527,
+    "CONGESTION": 0.9743589743589743,
+    "FAILURE": 0.9080459770114943
+   },
+   "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-06",
+    "2026-12-07"
+   ]
+  },
+  "catboost|no_freeze_rx_features": {
+   "grupCV_3tohum_BA": 0.9608189719804966,
+   "grupCV_3tohum_F1": 0.9666442370063612,
+   "grupCV_recall": {
+    "NORMAL": 1.0,
+    "LOAD": 0.979,
+    "CONGESTION": 0.96,
+    "FAILURE": 0.904
+   },
+   "leave_one_day_out_BA": 0.9653380799478803,
+   "leave_one_day_out_F1": 0.9705164157652556,
+   "leave_one_day_out_recall": {
+    "NORMAL": 1.0,
+    "LOAD": 0.9789473684210527,
+    "CONGESTION": 0.9743589743589743,
+    "FAILURE": 0.9080459770114943
+   },
+   "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-06",
+    "2026-12-07"
+   ]
+  },
+  "xgboost|all49": {
+   "grupCV_3tohum_BA": 0.952863794469965,
+   "grupCV_3tohum_F1": 0.954553163687948,
+   "grupCV_recall": {
+    "NORMAL": 0.995,
+    "LOAD": 0.972,
+    "CONGESTION": 0.952,
+    "FAILURE": 0.893
+   },
+   "leave_one_day_out_BA": 0.9604137028025412,
+   "leave_one_day_out_F1": 0.9624890734007021,
+   "leave_one_day_out_recall": {
+    "NORMAL": 0.9964285714285714,
+    "LOAD": 0.968421052631579,
+    "CONGESTION": 0.9572649572649573,
+    "FAILURE": 0.9195402298850575
+   },
+   "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-06",
+    "2026-12-07"
+   ]
+  },
+  "xgboost|no_freeze_rx_features": {
+   "grupCV_3tohum_BA": 0.952566175422346,
+   "grupCV_3tohum_F1": 0.9542560751555653,
+   "grupCV_recall": {
+    "NORMAL": 0.994,
+    "LOAD": 0.972,
+    "CONGESTION": 0.952,
+    "FAILURE": 0.893
+   },
+   "leave_one_day_out_BA": 0.9554033874473984,
+   "leave_one_day_out_F1": 0.9581916852816241,
+   "leave_one_day_out_recall": {
+    "NORMAL": 0.9964285714285714,
+    "LOAD": 0.968421052631579,
+    "CONGESTION": 0.9487179487179487,
+    "FAILURE": 0.9080459770114943
+   },
+   "days": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-06",
+    "2026-12-07"
+   ]
+  }
+ },
+ "saved_models": {
+  "catboost": {
+   "bytes": 154112,
+   "reload_ok": true,
+   "latency_ms": 2.599,
+   "fit_s": 0.494
+  },
+  "xgboost": {
+   "bytes": 343350,
+   "reload_ok": true,
+   "latency_ms": 2.896,
+   "fit_s": 0.168
+  }
+ }
+}
