@@ -1,0 +1,6 @@
+{
+ "unknown_threshold": 0.9,
+ "source": "ml/threshold_v4_catboost.py (LOGO OOF, kural: kapsama>=0.70 maks. kabul edilen BA)",
+ "dataset_sha256": "23dd715f0fd8665c59546ef1f495675cfa297865760febfd65f325394bbae5b6",
+ "note": "Gerçek ağda doğrulanmadı; yalnızca SHADOW."
+}

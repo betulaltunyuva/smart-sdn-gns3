@@ -64,7 +64,7 @@ Recall 0,885–0,908 (LOGO), precision 1,0 (hiç yanlış FAILURE alarmı: NORMA
 | Özellik seti (CatBoost, LOGO) | LOAD→CONG | CONG→LOAD | karışma oranı |
 |---|---|---|---|
 | 8 temel | 38 | 35 | %34,4 |
-| 45 (paket boyutu yok) | 15 | 20 | %16,5 |
+| 45 (paket boyutu yok; iç içe HPO'lu yeniden değerlendirme) | 15 | 21 | %17,0 |
 | 49 (tümü) | **0** | **0** | **%0** |
 Karışma 73 → 0 gözlem. **Ancak** ikili LOAD-vs-CONG analizinde (18 grup, 5×5 grup CV): tüm özellikler BA 0,970; **yalnız 4 paket-boyutu özelliği BA 0,969**; paket boyutsuz 0,792; yalnız hız 0,670; yalnız iki-uç tutarsızlığı 0,844. Yani ayrımın neredeyse tamamı **ortalama paket boyutundan** geliyor. Bu fiziksel olarak savunulabilir olabilir (tc sınırı altında TCP yeniden iletim/ACK oranı değişir) ama kanıtlanamıyor: LOAD ve CONG deneylerinin **aynı trafik komutunu** kullandığı Batch4'te kayıtlı değil, çeşitli trafik üreticisi/profili yok. Bu yüzden paket boyutu, "kuyruklanma" yerine "farklı üretici/oturum" göstergesi olabilir. **Sonuç: LOAD–CONG ayrımının gerçek bir congestion tanıma yeteneği olduğu iddia edilmemeli**; v5 planındaki (farklı profiller, aynı komutlu çiftler, UDP) deneylerle sınanmalı. En savunulabilir cümle: "Mevcut tek-üreticili veri üzerinde ayrım var; genellenebilirliği test edilmedi."
 
@@ -96,3 +96,30 @@ CatBoost kategori toplamı: paket boyutu **%38,9**, iki-uç tutarsızlığı %20
 
 ## Sunum grafikleri
 `ml/results/v4_presentation/` (7 PNG ≥300 DPI + PDF + `grafik_verileri/*.csv`; açıklamalar `SUNUM_GRAFIK_ACIKLAMALARI.md`).
+
+
+## 13. Aşama 11 hazırlığı: paket boyutu bağımlılığı, FAILURE analizi, canlı SHADOW hazırlığı (7 Aralık 2026, akşam)
+Kod: `ml/analyze_v4_pktsize_failure.py` (sonuç: `ml/results/v4_models/pktsize_failure_analysis.json`). Her yapılandırma **kendi iç içe HPO'suyla**, aynı gruplarla (çift-duyarlı 37 grup), P2 = 5×5 tekrarlı grup CV, P3 = Leave-One-Group-Out.
+
+### 13.1 Paket boyutu karşılaştırması
+| Yapılandırma | P2 BA (±tohum) | P2 F1 | LOGO BA | LOGO recall N / L / C / F | LOAD↔CONG (LOGO) |
+|---|---|---|---|---|---|
+| CatBoost tüm özellikler (49) | 0,957 (±0,008) | 0,962 | 0,959 | 1,00 / 0,98 / 0,95 / 0,91 | 0 + 0 |
+| CatBoost paket boyutu yok (45) | 0,872 (±0,014) | 0,877 | 0,894 | 1,00 / 0,82 / 0,80 / **0,97** | 15 + 21 (%17,0) |
+| CatBoost yalnız paket boyutu (4) | 0,882 (±0,008) | 0,887 | 0,872 | 0,96 / 0,98 / 0,95 / **0,60** | 0 + 0 |
+| XGBoost tüm özellikler (49) | 0,952 (±0,005) | 0,953 | 0,950 | 1,00 / 0,97 / 0,95 / 0,89 | 1 + 4 |
+| XGBoost paket boyutu yok (45) | 0,864 (±0,023) | 0,868 | 0,890 | 1,00 / 0,80 / 0,79 / 0,98 | 17 + 24 (%19,3) |
+**Paket boyutu çıkarılınca BA 0,957 → 0,872 (CatBoost) ve 0,952 → 0,864 (XGBoost) düştü; kat std'si 0,07 → 0,09–0,10.** LOAD/CONG recall ≈0,80'e düştü, karışma 0 → %17–19. Yalnız 4 paket boyutu özelliğiyle LOAD (0,98) ve CONG (0,95) tamamen korunuyor ama FAILURE recall 0,60'a iniyor. Yani LOAD–CONG ayrımının neredeyse tamamı paket boyutundan geliyor; **bu veriyle CatBoost'un gerçek ağ tıkanıklığını (kuyruk/tc/RTT) ayırt ettiği söylenemez**: LOAD ve CONG deneyleri tek üreticiyle (nc/TCP) yapıldı, aynı komut kayıtlı değil. İki-uç tutarsızlığı özellikleri tek başına LOAD/CONG'ta BA 0,84 veriyor (paket boyutu olmadan alınabilen gerçek, ama daha zayıf sinyal). XGBoost sonuçları CatBoost ile aynı yönde: sonuç tek modele özgü değil.
+
+### 13.2 FAILURE: neden kaçırıldı, ne yapılabilir
+- Tüm 87 FAILURE penceresinin yalnız **7'si trafik altında** (>1 Mbps) ve hepsi tek deneyde: `v4_fail_new_t2` (diğer 13 deney boşta/çok düşük trafik, paket boyutu ≈85 B).
+- Bu 7 pencerede **bağlantı telemetrisi özellikleri açıktır**: `isl_rx_silent_ports_15s` = 2 (LOAD'da hep 0; 7/7 pencere LOAD aralığı dışında), `link_mismatch_ratio_max` 0,33–0,75 (LOAD en çok 0,12; 7/7 dışında), `isl_rx_pps_min` 0 (LOAD ≥0 ile aynı aralık: ayırt etmez), `link_unreceived_pkts_15s_max` 9–25 (LOAD ≤14; 2/7 dışında), `n_links_dropped` 2/7. Ancak 4 sınıflı CatBoost bu pencerelere LOAD 0,42 / FAILURE 0,23 verdi: **trafik/paket boyutu özellikleri (≈1300 B, 10 Mbps) "FAILURE = trafiksiz hat" kısayolunu baskın kıldı** (eğitimde yük altında FAILURE tek bir deneyin dışında yok, dolayısıyla bu "kısayol" eğitim verisinde doğru).
+- Yeni deney olmadan denenebilen bir modelleme düzeltmesi (post-hoc, aday): FAILURE-vs-diğer **ikili** dedektör (eşik 0,5 sabit, ayarlanmadı; LOGO). Tüm 49 özellikle FAILURE recall **0,989**, yanlış alarm 0; `v4_fail_new_t2` 7/7 (p≈0,95). Yalnız 15 bağlantı-sağlığı özelliğiyle recall 0,977, `v4_fail_new_t2` 7/7, yanlış alarm 2 (LOAD 1, CONG 1). Bağlantı-sağlığı özellikleri çıkarılırsa recall 0,989 ama NORMAL'de 9 yanlış alarm. Kaçıran tek grup `stage9_failure_t1` (eski, 23–24 Kas; recall 0,6–0,8).
+- **Dürüst yorum:** bu sonuç, 4 sınıflı argmax kuralının FAILURE'ı LOAD ile yarıştırdığını ve ikili/hiyerarşik kararın bunu telafi edebildiğini gösteriyor; ancak kanıt **tek bir yük altında FAILURE deneyine** dayanıyor ve ikili model tasarımı hatayı gördükten sonra denendi (post-hoc). Genelleme iddiası yok; v5 planındaki yük altında FAILURE deneyleri (A/B/D bağlantıları, aktif yol) olmadan doğrulanamaz. Bu, 4 sınıflı modele entegre edilmedi.
+- Gerçekten gereken ek deneyler: A, B, D bağlantılarında yük altında FAILURE (F2–F4), aktif yolu kesen arıza (F8), farklı yük profillerinde (UDP/0,5–2 Mbps) FAILURE; `datasets/stage10_v5_deney_plani.md`.
+
+### 13.3 Canlı AI Agent (SHADOW) hazırlığı
+- `ml/live_v4_features.py`: 49 özelliği PORT_METRICS'ten üretir (8 temel = `WindowAggregator`, 41 yeni = `StreamingV4Features` → eğitimle aynı `window_features`). **Eğitim = canlı kanıtı:** 42 deneyin ham port kayıtları canlı üreticiden geçirildi; veri setindeki **579/579 pencerenin 49 özelliği 0 uyuşmazlıkla yeniden üretildi** (tolerans 1e-6). Nedensellik testi: gelecek pencereleri değiştirmek geçmiş çıktıları değiştirmiyor.
+- `agents/anomaly_agent_v4.py` (CatBoost v4 SHADOW ajanı, RF ajanının kardeşi): model dosyası + `.meta.json` doğrulanır (özellik sırası/sayısı, sınıf sırası); **uyuşmazlıkta ajan devre dışı kalır ve tahmin üretmez** (3 mutasyon testi). Eksik geçmiş/özellik → `predicted_label=UNKNOWN, status=unavailable, reason=...` (ısınma ≈ ilk 6 pencere/30 sn; tahmin uydurulmaz). Model hatasında tahmin yazılmaz, hata sayılır. Yalnız log + `logs/ai_predictions_v4.jsonl` + `ANOMALY_PREDICTION`; Routing/Recovery/Controller'a hiçbir şey gönderilmez (testli). Çalıştırma (ayrı SHADOW süreç): `ml/.venv/bin/python ai_service/run_ai_agent.py --model-kind catboost_v4 --model ml/models/catboost_v4.cbm`. **Varsayılan davranış değişmedi**: `--model-kind` varsayılanı `rf`; Controller/agents kaynakları v4 modüllerini içermiyor (testli); RF modeli ve dosyaları dokunulmadı.
+- UNKNOWN eşiği: `ml/threshold_v4_catboost.py`, LOGO OOF, kural kapsama ≥0,70 → eşik **0,9** (kapsama 0,896; kabul edilen BA 0,994; FAILURE recall 0,862, UNKNOWN=kaçırma). `ml/models/catboost_v4.shadow.json` (model dosyaları değişmedi). Not: eşik yüksek; bazı gerçek arızalar UNKNOWN'a düşer.
+- **Hazır olmayanlar:** (1) Gerçek ağda SHADOW çalıştırması yapılmadı (GNS3 yasak); canlı gecikme/yük ölçülmedi (çevrimdışı tek satır ≈2,6 ms). (2) Canlı port sayısı 59'dan azsa/≥50 kuralı: pencere unavailable. (3) Agent, Controller köprüsüne (`utils/ai_bridge`) mevcut olay setiyle çalışır; bu yol yeni bir katkı olmadığı için v4 ile gerçek köprü üzerinden uçtan uca test **yapılmadı**. (4) Model kararlılığı: LOAD–CONG sonucu paket boyutuna bağımlı; FAILURE yük altında kanıtsız. **Karar: CatBoost SHADOW çalıştırmaya teknik olarak hazır (gözlem amaçlı), gerçek ağda güvenilir tanı aracı olarak değil.**
