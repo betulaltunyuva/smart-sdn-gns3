@@ -1,0 +1,50 @@
+Deney v4live_20261207T200520Z_failure_1 (FAILURE)  pencere=31  etiketli=4
+
+GERÇEK FAILURE    doğru 4/4 (100.0%)  tahmin dağılımı: {'FAILURE': 4}
+Aralık dışı (geçiş/ön/son) tahminler: {'NORMAL': 18, 'UNKNOWN': 5, 'FAILURE': 4}
+UNKNOWN/unavailable nedenleri: {}
+Gecikme ms: {'n': 31, 'median': 0.73, 'p95': 2.68, 'max': 3.71}
+Kural-onaylı FAILURE pencere: 6; model/kural uyuşmazlığı: 2
+
+Controller olayları (Recovery/Failback doğrulaması için):
+  2026-12-07T20:23:54.462Z LINK_DOWN
+  2026-12-07T20:23:54.462Z LINK_FAILURE
+  2026-12-07T20:23:54.462Z ALTERNATIVE_PATH
+  2026-12-07T20:23:54.468Z PORT_FAILED
+  2026-12-07T20:23:54.468Z PORT_FAILED
+  2026-12-07T20:24:24.817Z LINK_UP
+  2026-12-07T20:24:24.817Z PORT_RECOVERED
+  2026-12-07T20:24:24.817Z PORT_RECOVERED
+
+pencere (UTC)         gerçek      tahmin      model_etiketi  güven  durum
+2026-12-07T20:23:05Z -           NORMAL      NORMAL        0.961  ok
+2026-12-07T20:23:10Z -           NORMAL      NORMAL        0.948  ok
+2026-12-07T20:23:15Z -           UNKNOWN     NORMAL        0.89   ok
+2026-12-07T20:23:20Z -           NORMAL      NORMAL        0.964  ok
+2026-12-07T20:23:25Z -           NORMAL      NORMAL        0.945  ok
+2026-12-07T20:23:30Z -           NORMAL      NORMAL        0.968  ok
+2026-12-07T20:23:35Z -           NORMAL      NORMAL        0.97   ok
+2026-12-07T20:23:40Z -           UNKNOWN     NORMAL        0.638  ok
+2026-12-07T20:23:45Z -           FAILURE     FAILURE       0.951  ok
+2026-12-07T20:23:50Z -           FAILURE     FAILURE       0.957  ok
+2026-12-07T20:23:55Z FAILURE     FAILURE     FAILURE       0.978  ok
+2026-12-07T20:24:00Z FAILURE     FAILURE     FAILURE       0.976  ok
+2026-12-07T20:24:05Z FAILURE     FAILURE     FAILURE       0.974  ok
+2026-12-07T20:24:10Z FAILURE     FAILURE     FAILURE       0.977  ok
+2026-12-07T20:24:15Z -           FAILURE     FAILURE       0.982  ok
+2026-12-07T20:24:20Z -           FAILURE     FAILURE       0.977  ok
+2026-12-07T20:24:25Z -           UNKNOWN     NORMAL        0.557  ok
+2026-12-07T20:24:30Z -           UNKNOWN     NORMAL        0.877  ok
+2026-12-07T20:24:35Z -           UNKNOWN     NORMAL        0.892  ok
+2026-12-07T20:24:40Z -           NORMAL      NORMAL        0.951  ok
+2026-12-07T20:24:45Z -           NORMAL      NORMAL        0.965  ok
+2026-12-07T20:24:50Z -           NORMAL      NORMAL        0.956  ok
+2026-12-07T20:24:55Z -           NORMAL      NORMAL        0.962  ok
+2026-12-07T20:25:00Z -           NORMAL      NORMAL        0.966  ok
+2026-12-07T20:25:05Z -           NORMAL      NORMAL        0.965  ok
+2026-12-07T20:25:10Z -           NORMAL      NORMAL        0.966  ok
+2026-12-07T20:25:15Z -           NORMAL      NORMAL        0.967  ok
+2026-12-07T20:25:20Z -           NORMAL      NORMAL        0.96   ok
+2026-12-07T20:25:25Z -           NORMAL      NORMAL        0.969  ok
+2026-12-07T20:25:30Z -           NORMAL      NORMAL        0.961  ok
+2026-12-07T20:25:35Z -           NORMAL      NORMAL        0.968  ok

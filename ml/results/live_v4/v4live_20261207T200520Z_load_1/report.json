@@ -1,0 +1,159 @@
+{
+ "experiment_id": "v4live_20261207T200520Z_load_1",
+ "type": "LOAD",
+ "ground_truth_source": "marks.jsonl -> annotations.csv",
+ "annotated_intervals": [
+  {
+   "start": "2026-12-07T20:14:02.000Z",
+   "end": "2026-12-07T20:14:56.000Z",
+   "label": "LOAD"
+  }
+ ],
+ "n_prediction_windows": 21,
+ "labeled_windows": 10,
+ "per_true_class": {
+  "LOAD": {
+   "windows": 10,
+   "correct": 10,
+   "accuracy": 1.0,
+   "predicted": {
+    "LOAD": 10
+   }
+  }
+ },
+ "outside_labeled_interval_predictions": {
+  "NORMAL": 2,
+  "UNKNOWN": 6,
+  "CONGESTION": 1,
+  "LOAD": 2
+ },
+ "unavailable_windows": {
+  "gecmis_penceresi_yetersiz(ısınma)": 5
+ },
+ "inference_ms": {
+  "n": 21,
+  "median": 0.5,
+  "p95": 0.83,
+  "max": 1.08
+ },
+ "rule_confirmed_failure_windows": 0,
+ "model_agrees_with_rule_false": 0,
+ "controller_events": [
+  [
+   "2026-12-07T20:15:14.271Z",
+   "LINK_DOWN"
+  ],
+  [
+   "2026-12-07T20:15:14.271Z",
+   "LINK_FAILURE"
+  ],
+  [
+   "2026-12-07T20:15:14.271Z",
+   "ALTERNATIVE_PATH"
+  ],
+  [
+   "2026-12-07T20:15:14.275Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.275Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.276Z",
+   "LINK_DOWN"
+  ],
+  [
+   "2026-12-07T20:15:14.276Z",
+   "LINK_FAILURE"
+  ],
+  [
+   "2026-12-07T20:15:14.276Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.277Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.279Z",
+   "LINK_DOWN"
+  ],
+  [
+   "2026-12-07T20:15:14.280Z",
+   "LINK_FAILURE"
+  ],
+  [
+   "2026-12-07T20:15:14.280Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.280Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.281Z",
+   "LINK_DOWN"
+  ],
+  [
+   "2026-12-07T20:15:14.281Z",
+   "LINK_FAILURE"
+  ],
+  [
+   "2026-12-07T20:15:14.281Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.281Z",
+   "PORT_FAILED"
+  ],
+  [
+   "2026-12-07T20:15:14.884Z",
+   "LINK_UP"
+  ],
+  [
+   "2026-12-07T20:15:14.884Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:14.884Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:15.037Z",
+   "LINK_UP"
+  ],
+  [
+   "2026-12-07T20:15:15.037Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:15.037Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:15.088Z",
+   "LINK_UP"
+  ],
+  [
+   "2026-12-07T20:15:15.088Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:15.089Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:15.141Z",
+   "LINK_UP"
+  ],
+  [
+   "2026-12-07T20:15:15.141Z",
+   "PORT_RECOVERED"
+  ],
+  [
+   "2026-12-07T20:15:15.142Z",
+   "PORT_RECOVERED"
+  ]
+ ]
+}

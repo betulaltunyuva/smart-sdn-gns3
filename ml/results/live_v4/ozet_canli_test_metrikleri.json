@@ -1,0 +1,352 @@
+{
+ "session": "v4live_20261207T200520Z",
+ "threshold_unknown": 0.9,
+ "experiments": {
+  "normal": {
+   "type": "NORMAL",
+   "windows_total": 26,
+   "windows_labeled": 23,
+   "windows_unlabeled": 3,
+   "labeled_outcome": {
+    "dogru": 11,
+    "UNKNOWN_unavailable": 11,
+    "UNKNOWN_dusuk_guven": 1
+   },
+   "labeled_predicted": {
+    "NORMAL": 11,
+    "UNKNOWN": 12
+   },
+   "unlabeled_predicted": {
+    "UNKNOWN": 3
+   },
+   "unlabeled_status": {
+    "unavailable": 3
+   },
+   "correct": 11,
+   "wrong": 0,
+   "unknown_unavailable_labeled": 11,
+   "unknown_lowconf_labeled": 1,
+   "lowconf_raw_argmax_correct": 1,
+   "strict_accuracy": 0.4783,
+   "wilson95_strict": [
+    0.292,
+    0.67
+   ],
+   "coverage": 0.4783,
+   "precision_when_answered": 1.0,
+   "confidence_correct": {
+    "mean": 0.955,
+    "min": 0.908,
+    "max": 0.971
+   },
+   "inference_ms": {
+    "n": 26,
+    "median": 0.03,
+    "p95": 3.08,
+    "max": 4.84
+   },
+   "ping": {
+    "sent": 120,
+    "received": 120,
+    "loss_pct": 0.0,
+    "rtt_avg_ms": 6.902,
+    "rtt_max_ms": 50.786,
+    "rtt_median_ms": 5.31,
+    "rtt_p95_ms": 12.87
+   }
+  },
+  "load": {
+   "type": "LOAD",
+   "windows_total": 21,
+   "windows_labeled": 10,
+   "windows_unlabeled": 11,
+   "labeled_outcome": {
+    "dogru": 10
+   },
+   "labeled_predicted": {
+    "LOAD": 10
+   },
+   "unlabeled_predicted": {
+    "NORMAL": 2,
+    "UNKNOWN": 6,
+    "CONGESTION": 1,
+    "LOAD": 2
+   },
+   "unlabeled_status": {
+    "karar": 5,
+    "dusuk_guven": 1,
+    "unavailable": 5
+   },
+   "correct": 10,
+   "wrong": 0,
+   "unknown_unavailable_labeled": 0,
+   "unknown_lowconf_labeled": 0,
+   "lowconf_raw_argmax_correct": 0,
+   "strict_accuracy": 1.0,
+   "wilson95_strict": [
+    0.722,
+    1
+   ],
+   "coverage": 1.0,
+   "precision_when_answered": 1.0,
+   "confidence_correct": {
+    "mean": 0.977,
+    "min": 0.975,
+    "max": 0.979
+   },
+   "inference_ms": {
+    "n": 21,
+    "median": 0.5,
+    "p95": 0.86,
+    "max": 1.08
+   },
+   "ping": {
+    "sent": 95,
+    "received": 95,
+    "loss_pct": 0.0,
+    "rtt_avg_ms": 7.279,
+    "rtt_max_ms": 30.654,
+    "rtt_median_ms": 6.11,
+    "rtt_p95_ms": 15.06
+   }
+  },
+  "congestion": {
+   "type": "CONGESTION",
+   "windows_total": 19,
+   "windows_labeled": 10,
+   "windows_unlabeled": 9,
+   "labeled_outcome": {
+    "dogru": 10
+   },
+   "labeled_predicted": {
+    "CONGESTION": 10
+   },
+   "unlabeled_predicted": {
+    "NORMAL": 4,
+    "UNKNOWN": 2,
+    "CONGESTION": 3
+   },
+   "unlabeled_status": {
+    "karar": 7,
+    "dusuk_guven": 2
+   },
+   "correct": 10,
+   "wrong": 0,
+   "unknown_unavailable_labeled": 0,
+   "unknown_lowconf_labeled": 0,
+   "lowconf_raw_argmax_correct": 0,
+   "strict_accuracy": 1.0,
+   "wilson95_strict": [
+    0.722,
+    1
+   ],
+   "coverage": 1.0,
+   "precision_when_answered": 1.0,
+   "confidence_correct": {
+    "mean": 0.975,
+    "min": 0.972,
+    "max": 0.978
+   },
+   "inference_ms": {
+    "n": 19,
+    "median": 0.76,
+    "p95": 1.58,
+    "max": 1.73
+   },
+   "ping": {
+    "sent": 95,
+    "received": 95,
+    "loss_pct": 0.0,
+    "rtt_avg_ms": 92.762,
+    "rtt_max_ms": 179.147,
+    "rtt_median_ms": 122.36,
+    "rtt_p95_ms": 167.71
+   }
+  },
+  "failure": {
+   "type": "FAILURE",
+   "windows_total": 31,
+   "windows_labeled": 4,
+   "windows_unlabeled": 27,
+   "labeled_outcome": {
+    "dogru": 4
+   },
+   "labeled_predicted": {
+    "FAILURE": 4
+   },
+   "unlabeled_predicted": {
+    "NORMAL": 18,
+    "UNKNOWN": 5,
+    "FAILURE": 4
+   },
+   "unlabeled_status": {
+    "karar": 22,
+    "dusuk_guven": 5
+   },
+   "correct": 4,
+   "wrong": 0,
+   "unknown_unavailable_labeled": 0,
+   "unknown_lowconf_labeled": 0,
+   "lowconf_raw_argmax_correct": 0,
+   "strict_accuracy": 1.0,
+   "wilson95_strict": [
+    0.51,
+    1
+   ],
+   "coverage": 1.0,
+   "precision_when_answered": 1.0,
+   "confidence_correct": {
+    "mean": 0.976,
+    "min": 0.974,
+    "max": 0.978
+   },
+   "inference_ms": {
+    "n": 31,
+    "median": 0.73,
+    "p95": 2.75,
+    "max": 3.71
+   },
+   "ping": {
+    "sent": 150,
+    "received": 138,
+    "loss_pct": 8.0,
+    "rtt_avg_ms": 7.396,
+    "rtt_max_ms": 33.79,
+    "rtt_median_ms": 5.63,
+    "rtt_p95_ms": 17.64
+   }
+  }
+ },
+ "totals_labeled": {
+  "windows": 47,
+  "correct": 35,
+  "wrong": 0,
+  "unknown_unavailable": 11,
+  "unknown_lowconf": 1,
+  "strict_accuracy": 0.7447,
+  "wilson95_strict": [
+   0.605,
+   0.847
+  ],
+  "coverage": 0.7447,
+  "precision_when_answered": 1.0
+ },
+ "inference_ms_all": {
+  "n": 97,
+  "median": 0.64,
+  "p95": 2.03,
+  "max": 4.84
+ },
+ "failure_detail": {
+  "ping_first_lost_utc": "2026-12-07T20:23:43.002Z",
+  "ping_last_lost_utc": "2026-12-07T20:23:54.002Z",
+  "ping_lost_count": 12,
+  "ping_lost_consecutive": true,
+  "ping_loss_duration_s_approx": 12.0,
+  "ping_lost_after_path_active": 0,
+  "ping_time_basis": "ping_start+seq*1s (busybox ping zaman damgası yok; ±~1 sn belirsizlik)",
+  "marks": {
+   "suspend_before": "2026-12-07T20:23:38.802Z",
+   "suspend_after": "2026-12-07T20:23:48.876Z",
+   "resume_before": "2026-12-07T20:24:19.056Z",
+   "resume_after": "2026-12-07T20:24:27.486Z"
+  },
+  "controller": {
+   "LINK_DOWN": "2026-12-07T20:23:54.462Z",
+   "ALTERNATIVE_PATH": "2026-12-07T20:23:54.462Z",
+   "PATH_ACTIVE": "2026-12-07T20:23:54.467Z",
+   "LINK_UP": "2026-12-07T20:24:24.817Z",
+   "FAILBACK_PENDING": "2026-12-07T20:24:24.817Z",
+   "FAILBACK_START": "2026-12-07T20:24:39.466Z",
+   "FAILBACK_COMPLETE": "2026-12-07T20:24:39.469Z"
+  },
+  "controller_delay_after_first_lost_ping_s": 11.5,
+  "path_active_after_link_down_ms": 5,
+  "failback_wait_s": 14.65,
+  "model_first_failure_window": "2026-12-07T20:23:45Z",
+  "model_first_failure_predicted_at": "2026-12-07T20:23:50Z",
+  "model_detect_after_first_lost_ping_s": 7.0,
+  "model_detect_vs_controller_link_down_s": -4.5,
+  "model_failure_before_physical_break": 0,
+  "window_40_failure_prob": 0.29480183504741775,
+  "model_last_failure_window": "2026-12-07T20:24:20Z",
+  "model_first_normal_rawlabel_window": "2026-12-07T20:24:25Z",
+  "model_first_normal_raw_conf": 0.557,
+  "model_first_normal_raw_after_link_up_s": 5.2,
+  "model_first_accepted_normal_window": "2026-12-07T20:24:40Z",
+  "model_first_accepted_normal_after_link_up_s": 20.2,
+  "model_first_accepted_normal_after_failback_complete_s": 5.5,
+  "rule_confirmed_windows": 6,
+  "disagreement_windows": [
+   {
+    "window": "2026-12-07T20:23:45Z",
+    "predicted_at": "2026-12-07T20:23:50Z",
+    "model_label": "FAILURE",
+    "confidence": 0.951,
+    "rule_confirmed": false
+   },
+   {
+    "window": "2026-12-07T20:24:20Z",
+    "predicted_at": "2026-12-07T20:24:25Z",
+    "model_label": "FAILURE",
+    "confidence": 0.977,
+    "rule_confirmed": false
+   }
+  ],
+  "rtt_ms_median": {
+   "before": 4.87,
+   "alt_path_while_link_down": 8.22,
+   "after_failback": 4.82
+  },
+  "alt_path_pings_received": 30,
+  "labeled_failure_windows": 4
+ },
+ "spontaneous_link_events": [
+  {
+   "experiment": "normal",
+   "link_down_events": 1,
+   "first": "2026-12-07T20:08:54.236Z",
+   "last_link_up": "2026-12-07T20:08:54.264Z",
+   "outage_s": 0.03
+  },
+  {
+   "experiment": "load",
+   "link_down_events": 4,
+   "first": "2026-12-07T20:15:14.271Z",
+   "last_link_up": "2026-12-07T20:15:15.141Z",
+   "outage_s": 0.87
+  }
+ ],
+ "missing_prediction_windows": [
+  {
+   "after_window": "2026-12-07T20:07:40Z",
+   "next_window": "2026-12-07T20:07:50Z",
+   "missing_windows": 1
+  },
+  {
+   "after_window": "2026-12-07T20:08:40Z",
+   "next_window": "2026-12-07T20:08:50Z",
+   "missing_windows": 1
+  },
+  {
+   "after_window": "2026-12-07T20:15:00Z",
+   "next_window": "2026-12-07T20:15:10Z",
+   "missing_windows": 1
+  }
+ ],
+ "congestion_evidence": {
+  "tc_rate_kbit": 1000,
+  "tc_dropped_pkts": 111,
+  "bytes_received": 7400000,
+  "goodput_mbps_60s": 0.987,
+  "load_bytes_received": 14375000,
+  "load_goodput_mbps_60s": 1.917,
+  "same_traffic_command": true,
+  "load_rtt_ms_during_median": 6.42,
+  "load_rtt_ms_outside_median": 5.59,
+  "load_rtt_ms_during_mean": 6.65,
+  "congestion_rtt_ms_during_median": 145.44,
+  "congestion_rtt_ms_outside_median": 5.49,
+  "congestion_rtt_ms_during_mean": 138.91
+ }
+}

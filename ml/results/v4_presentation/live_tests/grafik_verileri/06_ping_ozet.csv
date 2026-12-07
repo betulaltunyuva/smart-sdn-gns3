@@ -1,0 +1,5 @@
+deney,gonderilen,alinan,kayip_yuzde,rtt_ort_ms,rtt_medyan_ms,rtt_p95_ms,rtt_maks_ms
+normal,120,120,0.0,6.902,5.31,12.87,50.786
+load,95,95,0.0,7.279,6.11,15.06,30.654
+congestion,95,95,0.0,92.762,122.36,167.71,179.147
+failure,150,138,8.0,7.396,5.63,17.64,33.79

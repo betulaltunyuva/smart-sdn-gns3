@@ -1,0 +1,5 @@
+deney,NORMAL,LOAD,CONGESTION,FAILURE,UNKNOWN
+normal,0,0,0,0,3
+load,2,2,1,0,6
+congestion,4,0,3,0,2
+failure,18,0,0,4,5

@@ -819,6 +819,14 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - **Canlı hazırlık:** `ml/live_v4_features.py` (579/579 pencere, 49 özellik, 0 uyuşmazlık), `agents/anomaly_agent_v4.py` (isteğe bağlı SHADOW, `ai_service/run_ai_agent.py --model-kind catboost_v4`; varsayılan `rf` değişmedi). Şema uyuşmazlığı → devre dışı; eksik geçmiş → UNKNOWN/unavailable. UNKNOWN eşiği 0,9 (`catboost_v4.shadow.json`). Gerçek ağda ve gerçek köprüde doğrulanmadı.
 - Rapor: `ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md` §13; grafikler 08–10: `ml/results/v4_presentation/`.
 
+### 19.17 Aşama 10: CatBoost v4 SHADOW gerçek GNS3 canlı testi (7 Aralık 2026, gece)
+- Oturum `v4live_20261207T200520Z`, sınıf başına 1 deney (NORMAL/LOAD/CONGESTION/FAILURE); yalnız çevrimdışı analiz, yeni deney/eğitim/veri değişikliği yok.
+- **Etiketli 47 pencerede 35 doğru, 0 yanlış sınıf, 12 UNKNOWN** (11 unavailable + 1 düşük güven): katı doğruluk %74,5, cevap verildiğinde 35/35. LOAD 10/10, CONGESTION 10/10, FAILURE 4/4, NORMAL 11/23.
+- FAILURE: ilk kayıp pingten ≈7 sn sonra FAILURE (Controller `LINK_DOWN`'dan ≈4,5 sn önce), arıza öncesi FAILURE yok; `PATH_ACTIVE` ve `FAILBACK_COMPLETE` gerçekleşti; 150 pingin 12'si (ardışık) kayıp, PATH_ACTIVE sonrası kayıp 0; kararlı NORMAL ≈20 sn sonra. Recovery'nin kaybı azalttığı karşı deneyle **ölçülmedi**.
+- UNKNOWN nedeni: oturumda 3 yerde 5 sn'lik pencere hiç üretilmedi (neden kanıtlanamadı) → 30 sn geçmiş boşluğu. NORMAL/LOAD deneylerinde planlanmamış `LINK_DOWN` (28 ms; 4 bağlantı 0,87 sn).
+- Sınırlar: tek deney/sınıf, yük altında FAILURE sınanmadı, paket boyutu bağımlılığı çözülmedi, LOAD işaretleri sonradan girildi.
+- Rapor: `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`; analiz `ml/live_v4_analysis.py`; grafikler `ml/results/v4_presentation/live_tests/`.
+
 ## 20. Bilinen sorunlar ve sınırlamalar
 
 - **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
