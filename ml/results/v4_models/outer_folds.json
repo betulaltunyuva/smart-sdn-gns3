@@ -1,0 +1,99 @@
+[
+ {
+  "fold": 0,
+  "test_groups": [
+   "failure_t3_retry1",
+   "s98_load_t4",
+   "stage9_congestion_t1",
+   "v4_fail_new_t1",
+   "v4_fail_new_t2",
+   "v4_fail_t1",
+   "v4_pair_20261206T17"
+  ],
+  "n_test": 57,
+  "test_class_counts": {
+   "NORMAL": 0,
+   "LOAD": 11,
+   "CONGESTION": 29,
+   "FAILURE": 17
+  }
+ },
+ {
+  "fold": 1,
+  "test_groups": [
+   "normal_t3",
+   "s98_load_t3_retry2",
+   "s98_load_t5",
+   "stage9_normal_t1",
+   "v3_load_t1",
+   "v4_div_fail_ovs3_ovs4_t1",
+   "v4_fail_t3",
+   "v4_pair01"
+  ],
+  "n_test": 205,
+  "test_class_counts": {
+   "NORMAL": 141,
+   "LOAD": 38,
+   "CONGESTION": 8,
+   "FAILURE": 18
+  }
+ },
+ {
+  "fold": 2,
+  "test_groups": [
+   "congestion_t3",
+   "normal_t2",
+   "v3_cong_manual_20261201_t1",
+   "v3_cong_manual_20261201_t2",
+   "v3_cong_manual_20261201_t3",
+   "v3_fail_manual_20261201_t4",
+   "v3_normal_t1",
+   "v4_fail_t2_retry1",
+   "v4b_20261206T195759Z_pair2"
+  ],
+  "n_test": 153,
+  "test_class_counts": {
+   "NORMAL": 81,
+   "LOAD": 4,
+   "CONGESTION": 49,
+   "FAILURE": 19
+  }
+ },
+ {
+  "fold": 3,
+  "test_groups": [
+   "v3_fail_manual_20261201_t1",
+   "v3_fail_manual_20261201_t2",
+   "v3_fail_manual_20261201_t3",
+   "v3_load_t3",
+   "v3_normal_t2",
+   "v4_div_fail_ovs2_ovs4_t1"
+  ],
+  "n_test": 92,
+  "test_class_counts": {
+   "NORMAL": 58,
+   "LOAD": 10,
+   "CONGESTION": 0,
+   "FAILURE": 24
+  }
+ },
+ {
+  "fold": 4,
+  "test_groups": [
+   "stage9_failure_t1",
+   "stage9_load_t2",
+   "v3_cong_manual_20261201_t4",
+   "v4_cmp_tcp_20261207T1656",
+   "v4_fail_new_t3",
+   "v4b_20261206T195759Z_pair1",
+   "v4b_20261206T195759Z_pair3"
+  ],
+  "n_test": 72,
+  "test_class_counts": {
+   "NORMAL": 0,
+   "LOAD": 32,
+   "CONGESTION": 31,
+   "FAILURE": 9
+  }
+ }
+]

@@ -1,0 +1,13 @@
+model,ozellik_seti,hata_tipi,gozlem
+CatBoost,Yalnız 8 temel özellik,LOAD↔CONGESTION,73
+CatBoost,Yalnız 8 temel özellik,NORMAL↔FAILURE,39
+CatBoost,Yalnız 8 temel özellik,FAILURE→LOAD,6
+CatBoost,Yalnız 8 temel özellik,Diğer hatalar,14
+CatBoost,Paket boyutu çıkarılmış (45),LOAD↔CONGESTION,35
+CatBoost,Paket boyutu çıkarılmış (45),NORMAL↔FAILURE,0
+CatBoost,Paket boyutu çıkarılmış (45),FAILURE→LOAD,4
+CatBoost,Paket boyutu çıkarılmış (45),Diğer hatalar,6
+CatBoost,Tüm özellikler (49),LOAD↔CONGESTION,0
+CatBoost,Tüm özellikler (49),NORMAL↔FAILURE,0
+CatBoost,Tüm özellikler (49),FAILURE→LOAD,7
+CatBoost,Tüm özellikler (49),Diğer hatalar,9

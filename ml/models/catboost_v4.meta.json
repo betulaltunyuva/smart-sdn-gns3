@@ -1,0 +1,170 @@
+{
+ "model_file": "ml/models/catboost_v4.cbm",
+ "model_sha256": "8e402c11edc1007f6e2f6ecc329ebb69d35fe4646b51d26dfcba90b2f53eefb4",
+ "bytes": 154112,
+ "classes_order": [
+  "NORMAL",
+  "LOAD",
+  "CONGESTION",
+  "FAILURE"
+ ],
+ "features": [
+  "active_port_count",
+  "sum_rx_mbps",
+  "sum_tx_mbps",
+  "max_rx_mbps",
+  "max_tx_mbps",
+  "max_port_throughput_mbps",
+  "link_down_port_count",
+  "admin_down_port_count",
+  "sum_rx_pps",
+  "sum_tx_pps",
+  "sum_pps",
+  "max_pps",
+  "rx_tx_pps_asym",
+  "rx_tx_bytes_asym",
+  "mean_rx_pkt_bytes",
+  "mean_tx_pkt_bytes",
+  "isl_mean_pkt_bytes",
+  "nonisl_mean_pkt_bytes",
+  "isl_pps_sum",
+  "nonisl_pps_sum",
+  "isl_to_nonisl_pps_ratio",
+  "link_pps_max",
+  "link_pps_min",
+  "link_pps_std",
+  "link_top_share",
+  "n_links_pps_gt1",
+  "link_mismatch_sum_pps",
+  "link_mismatch_max_pps",
+  "link_mismatch_ratio_max",
+  "isl_tx_only_ports",
+  "isl_rx_pps_min",
+  "isl_tx_pps_min",
+  "switch_pps_max",
+  "switch_pps_min",
+  "switch_pps_std",
+  "switch_traffic_entropy",
+  "switch_top_share",
+  "sum_pps_ratio_ref",
+  "rx_mbps_ratio_ref",
+  "rx_mbps_cv6",
+  "link_shift_l1",
+  "link_drop_max",
+  "link_rise_max",
+  "n_links_dropped",
+  "stalled_active_ports_15s",
+  "isl_rx_silent_ports_15s",
+  "link_unreceived_pkts_15s_sum",
+  "link_unreceived_pkts_15s_max",
+  "isl_rx_pkts_15s_min"
+ ],
+ "n_features": 49,
+ "nan_handling": "yerel (NaN doğrudan modele verilir; geçmiş özellikler ilk pencerelerde NaN)",
+ "train_params": {
+  "iterations": 200,
+  "depth": 4,
+  "lr": 0.05,
+  "l2": 10,
+  "cw": "balanced"
+ },
+ "seed": 42,
+ "class_weight_mode": "balanced",
+ "dataset": "datasets/stage10_ag_duzeyi_v4_batch4_ozellikli_aday.csv",
+ "dataset_sha256": "23dd715f0fd8665c59546ef1f495675cfa297865760febfd65f325394bbae5b6",
+ "group_map_sha256": "5487642f077f76ab5042c48fa6bb4e3c3deb6e08dc0271add9d8ab4570c55979",
+ "n_train_rows": 579,
+ "n_experiment_ids": 42,
+ "n_groups": 37,
+ "evaluation": {
+  "P2_rep5x5_all49": {
+   "ba_mean": 0.9567615989576062,
+   "ba_std_seeds": 0.0077366707351305,
+   "f1_mean": 0.9623490619214241,
+   "f1_std_seeds": 0.007597804412327891,
+   "recall_mean": {
+    "NORMAL": 1.0,
+    "LOAD": 0.9789473684210528,
+    "CONGESTION": 0.9538461538461538,
+    "FAILURE": 0.8942528735632184
+   }
+  },
+  "P3_logo_all49": {
+   "balanced_accuracy": 0.958927823537624,
+   "macro_f1": 0.9652502975325109,
+   "accuracy": 0.9723661485319517,
+   "per_class": {
+    "NORMAL": {
+     "precision": 0.9722222222222222,
+     "recall": 1.0,
+     "f1": 0.9859154929577465,
+     "support": 280
+    },
+    "LOAD": {
+     "precision": 0.93,
+     "recall": 0.9789473684210527,
+     "f1": 0.9538461538461539,
+     "support": 95
+    },
+    "CONGESTION": {
+     "precision": 0.9910714285714286,
+     "recall": 0.9487179487179487,
+     "f1": 0.9694323144104804,
+     "support": 117
+    },
+    "FAILURE": {
+     "precision": 1.0,
+     "recall": 0.9080459770114943,
+     "f1": 0.9518072289156626,
+     "support": 87
+    }
+   }
+  },
+  "P1_nested5_all49": {
+   "balanced_accuracy": 0.9574542013743466,
+   "macro_f1": 0.963056729730335,
+   "accuracy": 0.9723661485319517,
+   "per_class": {
+    "NORMAL": {
+     "precision": 0.9790209790209791,
+     "recall": 1.0,
+     "f1": 0.9893992932862191,
+     "support": 280
+    },
+    "LOAD": {
+     "precision": 0.93,
+     "recall": 0.9789473684210527,
+     "f1": 0.9538461538461539,
+     "support": 95
+    },
+    "CONGESTION": {
+     "precision": 0.9741379310344828,
+     "recall": 0.9658119658119658,
+     "f1": 0.9699570815450643,
+     "support": 117
+    },
+    "FAILURE": {
+     "precision": 1.0,
+     "recall": 0.8850574712643678,
+     "f1": 0.9390243902439024,
+     "support": 87
+    }
+   }
+  }
+ },
+ "evaluation_note": "Başarı değerleri grup-bazlı çapraz doğrulama (OOF) sonuçlarıdır; bu dosyadaki nihai model tüm 579 gözlemle eğitildi, kendi eğitim başarısı raporlanmaz.",
+ "timing": {
+  "fit_all_rows_s": 0.494,
+  "predict_latency_ms_single_row": 2.599
+ },
+ "reload_check_max_abs_diff_ok": true,
+ "packages": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "catboost": "1.2.10",
+  "xgboost": "3.2.0"
+ },
+ "retrain_command": "ml/.venv/bin/python ml/train_v4_models.py && ml/.venv/bin/python ml/analyze_v4_models.py",
+ "status": "ARAŞTIRMA ADAYI - canlı Controller/Agent'a BAĞLI DEĞİL; veri seti FINAL değil"
+}

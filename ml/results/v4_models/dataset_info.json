@@ -1,0 +1,36 @@
+{
+ "dataset": "datasets/stage10_ag_duzeyi_v4_batch4_ozellikli_aday.csv",
+ "dataset_sha256": "23dd715f0fd8665c59546ef1f495675cfa297865760febfd65f325394bbae5b6",
+ "group_map_sha256": "5487642f077f76ab5042c48fa6bb4e3c3deb6e08dc0271add9d8ab4570c55979",
+ "n_obs": 579,
+ "n_experiment_ids": 42,
+ "n_groups_pair_aware": 37,
+ "class_counts": {
+  "NORMAL": 280,
+  "CONGESTION": 117,
+  "LOAD": 95,
+  "FAILURE": 87
+ },
+ "groups_per_class": {
+  "NORMAL": 5,
+  "LOAD": 12,
+  "CONGESTION": 12,
+  "FAILURE": 14
+ },
+ "feature_sets": {
+  "all49": 49,
+  "base8": 8,
+  "no_history": 37,
+  "no_pktsize": 45,
+  "no_portstate": 47,
+  "no_pkt_no_rate": 36
+ },
+ "versions": {
+  "python": "3.10.12",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "catboost": "1.2.10",
+  "xgboost": "3.2.0"
+ }
+}
