@@ -104,7 +104,9 @@ class EventJournal(object):
         self._subs = ((LINK_UP, self._on_link_up), (LINK_DOWN, self._on_link_down), (LINK_FAILURE, self._on_link_failure),
                       (PORT_HEALTH_CHANGED, self._on_port_health), (TOPO_LINK_ADDED, self._on_topo_added),
                       (TOPO_LINK_REMOVED, self._on_topo_removed), (TOPO_SWITCH_REMOVED, self._on_switch_removed),
-                      (PORT_STATUS_UPDATE, self._on_port_status), (TIMER_TICK, self._on_tick))
+                      (PORT_STATUS_UPDATE, self._on_port_status), (TIMER_TICK, self._on_tick),
+                      ("CONTROLLER_STALL", self._on_stall), ("LINK_DELETE_DEFERRED", self._on_deferred),
+                      ("LINK_STALL_SUPPRESSED", self._on_suppressed))
         self._open()
         if self._file is not None:
             for ev, cb in self._subs:
@@ -240,6 +242,16 @@ class EventJournal(object):
                     self._emit("PORT_STATE_CHANGE", "bus", {"dpid": hex_dpid(dpid), "port": _int_or_none(p.get("port_no"))},
                                {"name": p.get("name"), "link_up": [old[0], new[0]], "admin_up": [old[1], new[1]]})
         self._safe(run)
+
+    def _on_stall(self, payload):
+        self._safe(self._emit, "CONTROLLER_STALL", "bus", None, {"lag_s": (payload or {}).get("lag_s")})
+
+    def _on_deferred(self, link):
+        self._safe(self._emit, "LINK_DELETE_DEFERRED", "bus", self._link_ids(link), {"stall_s": (link or {}).get("stall_s")})
+
+    def _on_suppressed(self, link):
+        d = {"stall_s": (link or {}).get("stall_s"), "deferred_s": (link or {}).get("deferred_s")}
+        self._safe(self._emit, "LINK_STALL_SUPPRESSED", "bus", self._link_ids(link), d)
 
     def _on_tick(self, _payload):
         def run():

@@ -26,10 +26,15 @@ Ortam değişkenleri:
   SDN_DATASET_LOAD_MBPS  operatörün uyguladığı yük (Mbps, bildirimsel);
                          boşsa alan boş kalır
   SDN_DATASET_MAX_MB     dosya bu boyuta ulaşınca döndürülür (varsayılan 50)
+  SDN_DATASET_MAX_SECONDS (Aşama 10) toplama bu süre sonra KENDİLİĞİNDEN durur; boşsa sınırsız (eski davranış)
+  SDN_DATASET_STOP_FILE   (Aşama 10) bu dosya VAR olunca toplama durur (controller çalışmaya devam eder);
+                          deney bitince `touch <dosya>` yeterlidir. Boşsa kapalı (eski davranış).
+  SDN_DATASET_SESSION=1 (veya yukarıdakilerden biri) ile <path>.session.json yazılır (başlangıç/bitiş UTC, deney kimliği, satır sayısı, durma nedeni).
 """
 
 import csv
 import datetime
+import json
 import logging
 import math
 import os
@@ -116,7 +121,8 @@ class DatasetCollector(object):
     def __init__(self, event_bus, path=DEFAULT_PATH, experiment_id=None,
                  label=UNKNOWN, declared_load_mbps=None,
                  max_bytes=DEFAULT_MAX_BYTES, logger=None,
-                 clock=_utc_now, monotonic=None):
+                 clock=_utc_now, monotonic=None, max_seconds=None,
+                 stop_file=None, session_sidecar=False):
         import time
         self.bus = event_bus
         self.logger = logger or logging.getLogger(__name__)
@@ -147,7 +153,16 @@ class DatasetCollector(object):
         self._file = None
         self._writer = None
 
+        # Aşama 10: isteğe bağlı durdurma denetimi (varsayılan kapalı = eski davranış)
+        self.max_seconds = max_seconds if (max_seconds or 0) > 0 else None
+        self.stop_file = stop_file or None
+        self.stop_reason = None
+        self.session_sidecar = bool(session_sidecar or self.max_seconds or self.stop_file)
+        self._started_mono = self._mono()
+        self._started_utc = self._clock()
+        self._next_stop_check = 0.0
         self._open()
+        self._write_session("running")
         self.bus.subscribe(PORT_METRICS, self.on_port_metrics)
         self.bus.subscribe(LINK_UP, self.on_link_up)
         self.bus.subscribe(LINK_DOWN, self.on_link_down)
@@ -171,12 +186,66 @@ class DatasetCollector(object):
             load = float(load) if load not in (None, "") else None
         except ValueError:
             load = None
-        return cls(event_bus,
+        try:
+            max_s = float(env.get("SDN_DATASET_MAX_SECONDS") or 0) or None
+        except ValueError:
+            max_s = None
+        return cls(event_bus, max_seconds=max_s,
+                   session_sidecar=_truthy(env.get("SDN_DATASET_SESSION")),
+                   stop_file=(env.get("SDN_DATASET_STOP_FILE") or "").strip() or None,
                    path=env.get("SDN_DATASET_PATH") or DEFAULT_PATH,
                    experiment_id=env.get("SDN_DATASET_EXPERIMENT") or None,
                    label=env.get("SDN_DATASET_LABEL") or UNKNOWN,
                    declared_load_mbps=load,
                    max_bytes=int(max_mb * 1024 * 1024), logger=logger)
+
+    # ------------------------------------------------------------------
+    # Aşama 10: oturum sidecar'ı ve durdurma
+    # ------------------------------------------------------------------
+    def _write_session(self, state):
+        """<path>.session.json (atomik; yalnızca isteğe bağlı). Hata toplamayı etkilemez."""
+        if not self.session_sidecar:
+            return
+        try:
+            doc = {"experiment_id": self.experiment_id, "label": self.label, "path": self.path, "pid": os.getpid(),
+                   "state": state, "stop_reason": self.stop_reason, "started_utc": _iso(self._started_utc),
+                   "updated_utc": _iso(self._clock()), "rows_written": self.rows_written,
+                   "max_seconds": self.max_seconds, "stop_file": self.stop_file}
+            tmp = self.path + ".session.json.tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(doc, f, indent=1)
+            os.replace(tmp, self.path + ".session.json")
+        except OSError:
+            pass
+
+    def _check_stop(self):
+        """Saniyede en çok bir kez: süre sınırı veya durdurma dosyası. True ise durduruldu."""
+        mono = self._mono()
+        if mono < self._next_stop_check:
+            return False
+        self._next_stop_check = mono + 1.0
+        reason = None
+        if self.max_seconds is not None and mono - self._started_mono >= self.max_seconds:
+            reason = "max_seconds"
+        elif self.stop_file and os.path.exists(self.stop_file):
+            reason = "stop_file"
+        if reason is None:
+            return False
+        self.stop(reason)
+        return True
+
+    def stop(self, reason="manual"):
+        """Toplamayı durdurur (controller etkilenmez); dosya kapatılır, sidecar güncellenir."""
+        if self.stop_reason is not None:
+            return
+        self.stop_reason = reason
+        self.disabled = True
+        self.bus.unsubscribe(PORT_METRICS, self.on_port_metrics)
+        self.bus.unsubscribe(LINK_UP, self.on_link_up)
+        self.bus.unsubscribe(LINK_DOWN, self.on_link_down)
+        self._close_file()
+        self._write_session("stopped")
+        self.logger.info("[DATASET] toplama DURDURULDU reason=%s rows=%d path=%s", reason, self.rows_written, self.path)
 
     def close(self):
         self.bus.unsubscribe(PORT_METRICS, self.on_port_metrics)
@@ -302,6 +371,8 @@ class DatasetCollector(object):
         if self.disabled or self._writer is None:
             return
         try:
+            if (self.max_seconds is not None or self.stop_file) and self._check_stop():
+                return
             self._record(m)
         except Exception:
             self._note_error()

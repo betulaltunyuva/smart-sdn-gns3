@@ -53,7 +53,7 @@ _CONTROLLER_EVENTS = (("SWITCH_ADDED", "SWITCH_ADDED"),
                       ("Flood tree güncellendi", "FLOOD_TREE_UPDATED"),
                       ("SDN Controller başlatıldı", "CONTROLLER_STARTED"))
 # Port başına 5 sn'de bir üretilen satırlar olay günlüğünü boğmasın
-_NOISY_PREFIXES = ("[MONITORING] METRIC ",)
+_NOISY_PREFIXES = ("[MONITORING] METRIC ", "[MONITORING] POLL_SUMMARY ")
 
 _LINK_RE = re.compile(r"src_dpid=([0-9a-f]+) src_port=(\S+) "
                       r"dst_dpid=([0-9a-f]+) dst_port=(\S+)")

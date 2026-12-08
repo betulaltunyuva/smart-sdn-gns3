@@ -20,12 +20,49 @@ Bu aşamada latency (ping) ve packet loss ölçümü YOKTUR.
 """
 
 import logging
+import os
 import time
 
 from utils.event_bus import (TOPO_LINK_ADDED, TOPO_LINK_REMOVED,
                              LINK_UP, LINK_DOWN,
                              PORT_STATUS_UPDATE, PORT_STATS_UPDATE,
                              TOPO_SWITCH_REMOVED, PORT_METRICS)
+
+# Aşama 10: port başına INFO satırı (5 sn'de 59 satır, ≈12 satır/sn) günlük hacmini belirler. PORT_METRICS olayının
+# yayınlanması günlükleme ayarından BAĞIMSIZDIR (EventBus'a her zaman yayınlanır); yalnızca log satırı seyrelir.
+#   SDN_METRIC_LOG = full (varsayılan; eski davranış) | sampled | summary | off
+#     full    : her port için METRIC satırı (eski davranış, değişmedi)
+#     sampled : poll başına dpid için tek POLL_SUMMARY satırı + her N. poll'da ayrıntılı METRIC satırları (SDN_METRIC_LOG_EVERY, vars. 12)
+#     summary : yalnızca POLL_SUMMARY
+#     off     : periyodik METRIC/POLL_SUMMARY satırı yok
+#   sampled/summary/off'ta bile UP olmayan (DOWN/UNKNOWN) portlar için METRIC satırı yazılmaya devam eder (sampled/summary);
+#   LINK_UP/LINK_DOWN/METRIC_BASELINE ve diğer agent günlükleri her modda aynen yazılır.
+METRIC_LOG_ENV = "SDN_METRIC_LOG"
+METRIC_LOG_EVERY_ENV = "SDN_METRIC_LOG_EVERY"
+METRIC_LOG_MODES = ("full", "sampled", "summary", "off")
+DEFAULT_SAMPLE_EVERY = 12
+
+
+def resolve_metric_log(mode=None, every=None, environ=None):
+    """(mod, N, uyarı|None). Geçersiz değer güvenli varsayılana (full / 12) döner; hata fırlatmaz."""
+    env = os.environ if environ is None else environ
+    warn = []
+    m = str(mode if mode is not None else env.get(METRIC_LOG_ENV, "") or "full").strip().lower()
+    if m not in METRIC_LOG_MODES:
+        warn.append("%s=%r tanınmıyor -> full" % (METRIC_LOG_ENV, m))
+        m = "full"
+    raw = every if every is not None else env.get(METRIC_LOG_EVERY_ENV, "")
+    n = DEFAULT_SAMPLE_EVERY
+    if raw not in (None, ""):
+        try:
+            n = int(raw)
+            if n < 1:
+                raise ValueError
+        except (TypeError, ValueError):
+            warn.append("%s=%r geçersiz -> %d" % (METRIC_LOG_EVERY_ENV, raw, DEFAULT_SAMPLE_EVERY))
+            n = DEFAULT_SAMPLE_EVERY
+    return m, n, ("; ".join(warn) or None)
+
 
 # OpenFlow'da desteklenmeyen sayaçlar tüm bitleri 1 olarak raporlanır
 _UNSUPPORTED_COUNTER = 0xffffffffffffffff
@@ -39,9 +76,17 @@ _ALL_COUNTERS = ("rx_bytes", "tx_bytes", "rx_packets", "tx_packets",
 
 class MonitoringAgent(object):
 
-    def __init__(self, event_bus, logger=None):
+    def __init__(self, event_bus, logger=None, metric_log=None, metric_log_every=None):
         self.bus = event_bus
         self.logger = logger or logging.getLogger(__name__)
+        self.metric_log, self.metric_log_every, warn = resolve_metric_log(metric_log, metric_log_every)
+        self._poll_no = {}                 # dpid -> poll sayısı (yalnızca log seyreltme için)
+        self.metric_lines_logged = self.metric_lines_suppressed = 0
+        if warn:
+            self.logger.warning("[MONITORING] METRIC_LOG ayarı: %s", warn)
+        if self.metric_log != "full":
+            self.logger.info("[MONITORING] METRIC_LOG mode=%s every=%d (PORT_METRICS olayları her zaman yayınlanır)",
+                             self.metric_log, self.metric_log_every)
         # Aşama 6.2 durum bilgisi (minimum):
         #   _prev_samples: {(dpid, port_no): {"t": float, "rx_bytes": int,
         #                   "tx_bytes": int, "rx_packets": int,
@@ -103,13 +148,26 @@ class MonitoringAgent(object):
         dpid = payload["dpid"]
         now = payload.get("timestamp", time.monotonic())
         baseline_ports = 0
+        poll_no = self._poll_no.get(dpid, 0)
+        self._poll_no[dpid] = poll_no + 1
+        detail = (self.metric_log == "full" or
+                  (self.metric_log == "sampled" and poll_no % self.metric_log_every == 0))
+        done = []
         for stat in sorted(payload["ports"], key=lambda s: s["port_no"]):
             metrics = self._process_port(dpid, now, stat)
             if metrics is None:
                 baseline_ports += 1
                 continue
-            self._log_metric(metrics)
+            done.append(metrics)
+            # Günlük satırı yalnızca bilgi içindir; PORT_METRICS yayını bundan etkilenmez (aşağıda koşulsuz).
+            if detail or (self.metric_log in ("sampled", "summary") and self._not_up(metrics)):
+                self._log_metric(metrics)
+                self.metric_lines_logged += 1
+            else:
+                self.metric_lines_suppressed += 1
             self.bus.publish(PORT_METRICS, metrics)
+        if done and self.metric_log in ("sampled", "summary"):
+            self._log_summary(dpid, done)
         if baseline_ports:
             self.logger.info("[MONITORING] METRIC_BASELINE dpid=%016x "
                              "ports=%d (rates available from next poll)",
@@ -190,6 +248,20 @@ class MonitoringAgent(object):
                    "packet_rate": packet_rate}
         metrics.update(counters)
         return metrics
+
+    @staticmethod
+    def _not_up(m):
+        return not (m["link_up"] and m["admin_up"] is not False)
+
+    def _log_summary(self, dpid, ms):
+        def tot(k):
+            return sum(x[k] for x in ms if x[k] is not None)
+        down = sum(1 for x in ms if x["link_up"] is not None and self._not_up(x))
+        unk = sum(1 for x in ms if x["link_up"] is None)
+        mx = max([x["throughput_mbps"] for x in ms if x["throughput_mbps"] is not None] or [0.0])
+        self.logger.info("[MONITORING] POLL_SUMMARY dpid=%016x ports=%d up=%d down=%d unknown=%d rx_mbps=%.3f tx_mbps=%.3f "
+                         "max_throughput_mbps=%.3f pkt_rate=%.1f", dpid, len(ms), len(ms) - down - unk, down, unk,
+                         tot("rx_mbps"), tot("tx_mbps"), mx, tot("packet_rate"))
 
     @staticmethod
     def _counter(value):
