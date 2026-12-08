@@ -68,6 +68,7 @@ from utils.event_bus import (EventBus, TOPO_LINK_ADDED, TOPO_LINK_REMOVED,
 from agents import (MonitoringAgent, FailureDetectionAgent, RoutingAgent,
                     RecoveryAgent)
 from agents.recovery_agent import RECOVERY_FLOW_COOKIE
+from utils.link_stall_guard import LinkStallGuard
 
 # Aşama 7: dashboard için salt okunur durum çıktısı (runtime/state.json).
 # Yüklenemezse controller ve agentlar etkilenmeden çalışmaya devam eder.
@@ -82,6 +83,13 @@ try:
     from utils.dataset_collector import DatasetCollector
 except ImportError:
     DatasetCollector = None
+
+# Aşama 10: isteğe bağlı gözlemciler (olay günlüğü JSONL + bağlantı telemetrisi). Varsayılan KAPALI
+# (SDN_EVENT_LOG / SDN_LINK_TELEMETRY); kapalıyken hiçbir abone/handler eklenmez.
+try:
+    from utils import observability
+except Exception:
+    observability = None
 
 # Aşama 10.6: AI Agent AYRI süreçte çalışır (ml/.venv). Controller yalnızca gözlem
 # olaylarını tek yönlü bir UNIX soketine iletir (SDN_AI_AGENT=shadow; varsayılan
@@ -214,6 +222,17 @@ class SDNController(app_manager.OSKenApp):
         # üzerinden haberleşir; RoutingAgent yukarıdaki aynı TopologyManager
         # örneğini (canlı graph) kullanır.
         self.event_bus = EventBus(logger=self.logger)
+        # Aşama 10: gözlemciler agentlardan ÖNCE abone olur (iç içe olayların sırası doğru kaydedilsin);
+        # yalnızca okur, hiçbir olayı/kararı değiştirmez. Env ayarlı değilse (None, None).
+        self.event_journal = self.link_telemetry = None
+        if observability is not None:
+            try:
+                self.event_journal, self.link_telemetry = observability.install(self)
+            except Exception:
+                self.logger.exception("Gözlemciler başlatılamadı (kapalı)")
+        self.stall_guard = LinkStallGuard(self._apply_link_delete, publish=self.event_bus.publish, logger=self.logger,
+                                          sleep=hub.sleep, spawn=hub.spawn)
+        self.stall_thread = hub.spawn(self.stall_guard.run)
         self.monitoring_agent = MonitoringAgent(self.event_bus, self.logger)
         self.failure_agent = FailureDetectionAgent(self.event_bus,
                                                    self.logger)
@@ -360,6 +379,8 @@ class SDNController(app_manager.OSKenApp):
     @set_ev_cls(topo_event.EventLinkAdd)
     def link_add_handler(self, ev):
         direction = self._link_tuple(ev.link)
+        if self.stall_guard.on_add(self._link_key(*direction), direction):
+            return      # duraksama sonrası ertelenmiş silmenin LLDP ile yeniden görülmesi (durum değişmez)
         if direction in self.link_directions:
             return
         self.link_directions.add(direction)
@@ -383,6 +404,17 @@ class SDNController(app_manager.OSKenApp):
     @set_ev_cls(topo_event.EventLinkDelete)
     def link_delete_handler(self, ev):
         direction = self._link_tuple(ev.link)
+        if direction not in self.link_directions:
+            return
+        # Controller duraksadıysa (VM/CPU) LLDP zaman aşımı sahte olabilir: silme kısa süre LLDP ile doğrulanır
+        # (utils/link_stall_guard.py). Duraksama yoksa buradan hemen devam edilir (gerçek arıza gecikmesiz).
+        key0 = self._link_key(*direction)
+        info0 = self.links.get(key0)
+        if info0 is not None and self.stall_guard.on_delete(key0, direction, info0):
+            return
+        self._apply_link_delete(direction)
+
+    def _apply_link_delete(self, direction):
         if direction not in self.link_directions:
             return
         self.link_directions.discard(direction)
