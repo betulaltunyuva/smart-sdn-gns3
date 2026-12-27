@@ -165,6 +165,7 @@ class MonitoringAgent(object):
                 self.metric_lines_logged += 1
             else:
                 self.metric_lines_suppressed += 1
+        # Monitoring Agent, Controller tarafından yayınlanan bu port istatistiklerini almaktadır.
             self.bus.publish(PORT_METRICS, metrics)
         if done and self.metric_log in ("sampled", "summary"):
             self._log_summary(dpid, done)

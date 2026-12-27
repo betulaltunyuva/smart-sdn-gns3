@@ -85,7 +85,7 @@ def class_weights(ytr, mode):
     w = len(ytr) / (4 * np.maximum(cnt, 1))
     return {"none": np.ones(4), "balanced": w, "sqrt": np.sqrt(w)}[mode]
 
-
+#Oluşturulan veri seti üzerinde Random Forest, XGBoost ve CatBoost olmak üzere üç farklı makine öğrenmesi algoritmasını karşılaştırıldı.
 def make(kind, cfg, ytr):
     cw = class_weights(ytr, cfg["cw"])
     if kind == "catboost":

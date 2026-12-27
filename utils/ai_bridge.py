@@ -46,7 +46,8 @@ def decode(data):
         return None
     return ev, p
 
-
+""" Bu sınıf Controller tarafındaki EventBus olaylarına abone olmakta 
+    ve aldığı olayları Unix Socket üzerinden yapay zekâ ajanına göndermektedir."""
 class AIEventForwarder(object):
     """Controller tarafı: EventBus olaylarını AI sürecine iletir. Başka hiçbir şey yapmaz."""
 
@@ -90,7 +91,8 @@ class AIEventForwarder(object):
                 self._warned = True
                 self.logger.info("[AI] AI süreci dinlemiyor veya meşgul; olaylar atılıyor (Controller etkilenmez)")
 
-
+""" Bu sınıf AI Agent tarafında çalışmakta, gönderilen verileri almakta ve 
+    yapay zekâ ajanının kendi EventBus sisteminde yayınlamaktadır."""
 class AIEventReceiver(object):
     """AI süreci tarafı: soketi dinler, geçerli olayları yerel EventBus'a yayınlar."""
 

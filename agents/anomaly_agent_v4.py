@@ -38,6 +38,7 @@ class AnomalyDetectionAgentV4(AnomalyDetectionAgent):
                                                       clock=clock, threshold=threshold, model_bundle=None, log_path=log_path)
 
     # ------------------------------------------------------------------
+    # AI Agent başlatıldığında daha önce eğitilip kaydedilen CatBoost modeli yüklenmektedir.
     def _load(self, bundle, path, threshold):
         ml_dir = os.path.join(_ROOT, "ml")
         if ml_dir not in sys.path:
@@ -70,6 +71,7 @@ class AnomalyDetectionAgentV4(AnomalyDetectionAgent):
         self.unavailable = 0
 
     # ------------------------------------------------------------------
+    #Controller'dan gelen port ölçümleri AI Bridge üzerinden yapay zekâ ajanına ulaşmaktadır.
     def on_port_metrics(self, m):
         try:
             for row in self.live.add(m, self._clock()):
@@ -84,6 +86,7 @@ class AnomalyDetectionAgentV4(AnomalyDetectionAgent):
         except Exception:
             self._fail("on_timer_tick")
 
+    # Oluşturulan özellikler CatBoost modeline aktarılmakta ve model dört farklı ağ durumu için olasılık değerleri üretmektedir.
     def _predict(self, row):
         t0 = time.perf_counter()
         confirmed = self.rule_confirmed_failure()

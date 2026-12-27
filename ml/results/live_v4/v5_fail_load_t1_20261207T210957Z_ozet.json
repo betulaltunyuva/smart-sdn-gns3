@@ -1,0 +1,89 @@
+{
+ "experiment_id": "v5_fail_load_t1_20261207T210957Z",
+ "durum": "KARANTINA (aday veri setine EKLENMEDİ)",
+ "eksik_isaretler": [
+  "suspend_before",
+  "suspend_after",
+  "resume_before",
+  "resume_after"
+ ],
+ "kayitli_isaretler": {
+  "exp_start": "21:10:43.277",
+  "load_start": "21:10:45.376",
+  "ping_start": "21:10:45.505",
+  "ping_end": "21:13:19.727",
+  "load_end": "21:13:19.801",
+  "exp_end": "21:13:19.868"
+ },
+ "ping": {
+  "gonderilen": 150,
+  "kayip": 12,
+  "kayip_ilk": "21:11:14.505",
+  "kayip_son": "21:11:25.505",
+  "not": "ping zamanı = ping_start + seq*1 sn (varsayım, ölçülmedi)"
+ },
+ "ilk_ariza": {
+  "LINK_DOWN": "21:11:26.227",
+  "LINK_FAILURE": "21:11:26.228",
+  "PATH_ACTIVE": "21:11:26.239",
+  "LINK_UP": "21:11:29.767",
+  "FAILBACK_START": "21:11:41.233",
+  "FAILBACK_COMPLETE": "21:11:41.239",
+  "kopan_baglanti": "OVS-1(8f46):17 <-> OVS-2(3841):4",
+  "LINK_DOWN->PATH_ACTIVE_ms": 12,
+  "ISL_trafik_cokusu_ilk_ornek(OVS-1 eth1 <%50)": "21:11:21.232",
+  "LINK_DOWN_ile_trafik_cokusu_arasi_sn": 5.0,
+  "kontrollü_dogrulanan_down_suresi_sn": 3.54,
+  "CIKARIM_fiziksel_kesinti_araligi(KAYIT DEĞİL)": [
+   "21:11:11.475",
+   "21:11:14.505"
+  ],
+  "cikarim_dayanagi": "LLDP yaşı 21:11:26.2'de 12.6/14.8 sn (en son LLDP ≈21:11:11.5-13.6) ve ilk kayıp ping 21:11:14.5 (zaman tabanı varsayım)"
+ },
+ "port_telemetri": {
+  "link_up_0_veya_admin_0_satir_sayisi": 0,
+  "toplam_satir": 5782,
+  "yorum": "GNS3 Suspend OVS port taşıyıcısını (link_up) düşürmedi; fiziksel kesinti yalnızca trafik çöküşü ve LLDP yaşı ile görünür"
+ },
+ "topoloji_sifir": {
+  "ilk_LINK_DOWN": "21:13:02.726",
+  "link_count_0": "21:13:02.736",
+  "ISL_paket_akisi_<1pps(8_port_toplami)": [
+   "21:13:25.000",
+   "21:16:45.000"
+  ],
+  "PORT_DEGRADED_ilk": "21:16:52.879",
+  "gercek_kesinti_isareti": false
+ },
+ "catboost": {
+  "ilk_ariza_penceresi_21:11:10-21:11:45": {
+   "windows": 7,
+   "ok": 7,
+   "argmax_FAILURE": 4,
+   "label_FAILURE": 1,
+   "argmax": {
+    "LOAD": 3,
+    "FAILURE": 4
+   }
+  },
+  "topoloji_0_penceresi_21:13:00-21:16:25": {
+   "windows": 41,
+   "ok": 5,
+   "argmax_FAILURE": 0,
+   "label_FAILURE": 0,
+   "argmax": {
+    "NORMAL": 5,
+    "null": 36
+   }
+  },
+  "ilk_argmax_FAILURE_pencere": "21:11:20.000",
+  "ilk_argmax_FAILURE_yayin_zamani": "21:11:25.270",
+  "ilk_FAILURE_etiketi_pencere": "21:11:25.000",
+  "ilk_FAILURE_etiketi_yayin_zamani": "21:11:30.780",
+  "pencere_sayisi_deney": 98,
+  "tahmin_olan": 98,
+  "tahmin_eksik": []
+ },
+ "guvenilir_FAILURE_gozlemi": 0,
+ "adaya_eklenen": 0
+}
