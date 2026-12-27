@@ -437,7 +437,7 @@ ml/.venv/bin/python -m pytest -q ml/tests        # model, özellik üretimi, AI 
 
 | Test grubu | Sonuç (geliştirme makinesi) | Sonuç (temiz klon) |
 |:--|:--|:--|
-| `tests` + `deneyler/tests` | 323 geçti | 323 geçti |
+| `tests` + `deneyler/tests` | 327 geçti | 327 geçti |
 | `ml/tests` | 89 geçti | 64 geçti, 25 atlandı |
 
 Temiz klonda atlanan testler, depoda tutulmayan dosyalara (RF `.joblib` modeli, ham port kayıtları, eski aday CSV) ihtiyaç duyar; atlama nedeni `-rs` ile görülür.
