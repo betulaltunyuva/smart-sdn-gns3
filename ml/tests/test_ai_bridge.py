@@ -13,6 +13,10 @@ from utils.event_bus import EventBus, PORT_METRICS, LINK_FAILURE, LINK_UP, PORT_
 
 VOLATILE = ("inference_ms", "predicted_at_utc")
 PY = ROOT / "ml" / ".venv" / "bin" / "python"
+if not PY.exists():
+    PY = Path(sys.executable)          # temiz klon: testi çalıştıran yorumlayıcı
+# RF modeli .gitignore kapsamındadır; temiz klonda yoktur (yeniden üretim: ml/.venv/bin/python ml/train_final.py)
+needs_model = pytest.mark.skipif(not Path(DEFAULT_MODEL).exists(), reason="RF modeli yok: ml/train_final.py çalıştırın")
 
 
 def scenario(emit, clk):
@@ -32,6 +36,7 @@ def strip(preds):
     return [{k: v for k, v in p.items() if k not in VOLATILE} for p in preds]
 
 
+@needs_model
 def test_bridged_predictions_identical_to_in_process():
     # 1) doğrudan (10.6 ilk sürüm)
     bus, clk = EventBus(LOG), Clock()
@@ -59,6 +64,7 @@ def test_bridged_predictions_identical_to_in_process():
     assert any(p["assessment"] == "FAILURE_CONFIRMED" for p in bridged)   # Failure Agent onayı köprüden geçti
 
 
+@needs_model
 def test_ai_process_sends_nothing_back_and_only_publishes_prediction():
     cbus, abus, clk = EventBus(LOG), EventBus(LOG), Clock()
     AnomalyDetectionAgent(abus, LOG, clock=clk)
@@ -81,6 +87,7 @@ def run_proc(args, env_extra=None):
                             stderr=subprocess.STDOUT, text=True, env=env, cwd=str(ROOT))
 
 
+@needs_model
 def test_service_process_end_to_end_and_survives_controller_side_outage():
     d = tempfile.mkdtemp(); sock, log = os.path.join(d, "s.sock"), os.path.join(d, "p.jsonl")
     p = run_proc(["--socket", sock, "--log", log])
@@ -109,6 +116,7 @@ def test_service_process_end_to_end_and_survives_controller_side_outage():
     assert fwd.dropped == 10
 
 
+@needs_model
 def test_service_crash_does_not_affect_forwarder_side():
     d = tempfile.mkdtemp(); sock = os.path.join(d, "s.sock")
     p = run_proc(["--socket", sock, "--log", "off"])
@@ -137,6 +145,7 @@ def test_service_exits_cleanly_with_bad_model():
     assert p.returncode == 2 and not os.path.exists(os.path.join(d, "s.sock"))
 
 
+@needs_model
 def test_service_idle_cpu_is_negligible():
     d = tempfile.mkdtemp(); sock = os.path.join(d, "s.sock")
     p = run_proc(["--socket", sock, "--log", "off"])
