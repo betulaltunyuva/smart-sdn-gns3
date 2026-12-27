@@ -105,7 +105,14 @@ def _stat(x, fn):
     x = x[~np.isnan(x)]
     return fn(x) if len(x) else np.nan
 
+""" Bunlar aktif port sayısı, toplam alış ve gönderiş hızları,
+    maksimum alış ve gönderiş hızları, maksimum port trafik hızı, 
+    bağlantısı kapalı port sayısı ve yönetimsel olarak kapalı port sayısıdır."""
 
+""" Bu gelişmiş özellikler arasında paket boyutları, saniyelik paket sayıları,
+ bağlantıların iki ucundaki trafik farklılıkları, switchler arasındaki trafik dağılımları 
+ ve geçmiş zaman pencerelerine göre meydana gelen değişimler bulunmaktadır. """
+ 
 def window_features(panel, b, order):
     """Tek pencere için özellik sözlüğü. Eksik girdi -> NaN (uydurma yok)."""
     cur = panel[b]

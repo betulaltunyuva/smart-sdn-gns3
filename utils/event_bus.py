@@ -56,6 +56,11 @@ class EventBus(object):
         # {event_name: [callback, ...]}
         self._subscribers = {}
 
+    """EventBus içerisinde ajanlar ilgilendikleri olaylara subscribe fonksiyonu ile abone olmaktadır.
+       Bir ajan yeni bir olay oluşturduğunda publish fonksiyonu ile bu olayı yayınlamaktadır. 
+       EventBus ise ilgili olaya abone olan ajanların fonksiyonlarını çalıştırmaktadır.
+    """
+
     def subscribe(self, event_name, callback):
         """callback(payload) fonksiyonunu event_name için kaydeder."""
         callbacks = self._subscribers.setdefault(event_name, [])

@@ -590,6 +590,7 @@ class SDNController(app_manager.OSKenApp):
                 "admin_up": not (p.config & ofproto.OFPPC_PORT_DOWN)})
         self.event_bus.publish(PORT_STATUS_UPDATE,
                                {"dpid": datapath.id, "ports": ports})
+        # Controller, OpenFlow protokolü üzerinden switchlerden belirli aralıklarla port istatistikleri istemektedir.
 
     @set_ev_cls(ofp_event.EventOFPPortStatsReply, MAIN_DISPATCHER)
     def port_stats_reply_handler(self, ev):
