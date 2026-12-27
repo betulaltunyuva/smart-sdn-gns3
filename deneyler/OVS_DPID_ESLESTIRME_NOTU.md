@@ -1,4 +1,19 @@
-# OVS ↔ DPID eşleştirmesi — ÇÖZÜLMEMİŞ konu (8 Aralık 2026)
+# OVS ↔ DPID eşleştirmesi — ÇÖZÜLDÜ (27 Aralık 2026)
+
+**Sonuç:** Eşleme gerçek ağdan salt okunur olarak doğrulandı: her OVS'nin `datapath_id` ve port numaraları okundu, GNS3 bağlantı listesi Controller'ın LLDP topolojisiyle karşılaştırıldı. Dört bağlantının dördü de port numarasına kadar aynıdır. Aşağıdaki "olası" eşleme doğru çıktı ve kesin olarak kullanılabilir.
+
+| OVS | DPID |
+|---|---|
+| OpenvSwitch-1 | `0000a6e4b3448f46` |
+| OpenvSwitch-2 | `0000ee18eefc3841` |
+| OpenvSwitch-3 | `00002ee93494ae4b` |
+| OpenvSwitch-4 | `0000c2e223c3c544` |
+
+Kanıt: `deneyler/son_canli_dogrulama_20261227/kanit/ovs_dpid.json`. Aşağısı 8 Aralık tarihli özgün nottur.
+
+---
+
+## 8 Aralık 2026 notu (tarihsel)
 
 **Durum: gerçek ağda doğrulanmadı.** Kayıt altyapısı (`utils/experiment_record.py topology`) düğümleri yalnızca DPID (son 4 hane) ile tanır; `OpenvSwitch-N` adı **operatör `--ovs-map` verirse** yazılır, aksi hâlde `ovs_name: "MISSING"` kalır. Hiçbir ad otomatik uydurulmaz.
 
