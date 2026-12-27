@@ -22,7 +22,7 @@ Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 | 3 | EventBus | Tamam | Senkron, sıralı; abone hatası diğerlerini durdurmaz |
 | 4 | NetworkX topolojisi | Tamam | Sınır: iki anahtar arasında tek bağlantı temsil edilir |
 | 5 | LLDP ve sahte kopma koruması | Tamam, kapsamı sınırlı | Duraksama kaynaklı silmeleri kapsar; LLDP akışının kesilmesini kapsamaz (§6) |
-| 6 | Failover / failback | Tamam | Son kayıt 24 Aralık: iki tam döngü, Controller içi 7,4 ve 27,5 ms |
+| 6 | Failover / failback | Tamam | 27 Aralık canlı oturumu: 4/4 tam döngü (3 planlı + 1 ek), `LINK_DOWN → PATH_ACTIVE` 4,8–6,7 ms |
 | 7 | Kampüs ağı – SDN entegrasyonu | **Tamamlanmadı** | `.gns3` dosyasında iki ayrı parça: 10 düğümlü SDN, 20 düğümlü kampüs (ayrıca bağlantısız `TEST-PC`) |
 | 8 | Streamlit dashboard | Tamam | İki görünüm de başsız çalıştırıldı, istisna yok; Controller kapalıyken "OFFLINE / son bilinen durum" gösteriyor |
 | 9 | Veri toplama ve etiketleme | Tamam | Operatör işareti olmayan arıza pencereleri reddediliyor |
@@ -53,8 +53,8 @@ Yazılım hatası yok. Depo GitHub üzerinden teslim edilecekse aşağıdaki ilk
 
 ### P2 – Akademik değerlendirmeyi güçlendirir
 - Recovery açık/kapalı karşılaştırması. Controller'da Recovery'yi kapatan bir ayar olmadığından kod değişikliği gerektirir.
-- Yük altında, operatör işaretleri tam FAILURE tekrarları.
-- OVS adı ↔ DPID eşlemesinin ağdan okunarak doğrulanması (`deneyler/OVS_DPID_ESLESTIRME_NOTU.md`).
+- Yük altında, operatör işaretleri tam FAILURE tekrarları (gelecek çalışmaya bırakıldı).
+- ~~OVS adı ↔ DPID eşlemesi~~: 27 Aralık'ta ağdan okunarak doğrulandı (`deneyler/OVS_DPID_ESLESTIRME_NOTU.md`).
 - `catboost_v4.shadow.json` okunamazsa eşik uyarı vermeden 0,9 yerine 0,6 oluyor. Dosya depoda olduğu için şu an etkisi yok.
 - `start_ai_agent.sh` varsayılanı depoda bulunmayan RF modelidir; CatBoost için `--model-kind catboost_v4` gerekir (README §12'ye yazıldı, davranış değiştirilmedi).
 
@@ -75,7 +75,7 @@ Kampüs–SDN entegrasyonu, Aşama 11 güvenlik senaryoları, yeni model/ajan (T
 
 - 24 Aralık kaydında bayrak 10:52:15 UTC'den kayıt sonuna kadar `True`. O günün 507 model/kural uyuşmazlığı bununla uyumludur ve **model hatası olarak raporlanmamalıdır**.
 - Model girdileri, tahminler, olasılıklar ve ağ kontrolü etkilenmedi. Raporlanan 7 Aralık sonuçları model tahminlerine dayanır.
-- Düzeltme canlı ağda henüz denenmedi.
+- **Düzeltme canlı ağda doğrulanmadı.** 27 Aralık'ta denendi, ancak Controller süreci gerçekte yeniden başlamadı (aynı PID, tek başlangıç kaydı). Dayanak yalnızca offline testlerdir.
 
 Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş ve aynı dala aktarılmıştır.
 
@@ -83,9 +83,9 @@ Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş v
 
 | Kontrol | Sonuç |
 |---|---|
-| `tests` + `deneyler/tests` | 323 geçti |
+| `tests` + `deneyler/tests` | 327 geçti |
 | `ml/tests` | 89 geçti (düzeltme öncesi 87) |
-| Yalnızca depodaki dosyalarla (temiz ağaç) | 323 geçti; ML 64 geçti, 25 atlandı, 0 başarısız (önce 20 başarısız) |
+| Yalnızca depodaki dosyalarla (temiz ağaç) | 327 geçti; ML 64 geçti, 25 atlandı, 0 başarısız (önce 20 başarısız) |
 | Veri sızıntısı | Hiçbir grup aynı anda eğitim ve testte değil; tekrar eden özellik satırı yok |
 | Özellik ve sınıf sırası | Veri seti, model ve meta dosyasında aynı |
 | CatBoost yeniden eğitim | LOGO tahminleri ve dağıtılan modelle fark 0,0 |
@@ -133,21 +133,22 @@ Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş v
 3. **Kesinti süresi:** Milisaniyelik değerler Controller iç süresidir. Kullanıcının gördüğü kesinti, LLDP zaman aşımı nedeniyle yaklaşık 10–15 sn'dir (≈12 ping).
 4. **Örneklem:** Etkin örnek 579 değil 37 gruptur. NORMAL yalnız 5 gruptan gelir ve 6–7 Aralık'ta hiç NORMAL yoktur.
 5. **LOAD–CONGESTION ayrımı** paket boyutuna dayanıyor: tüm özelliklerle dört sınıf BA 0,957, paket boyutu çıkarılınca 0,872. Başka trafik üreticileriyle sınanmadı.
-6. **Yük altında FAILURE:** Veri setinde tek deney var; 7 pencere LOAD sanıldı. Sonraki v5 deneyleri karantinadadır ve sonuç olarak kullanılamaz.
+6. **Yük altında FAILURE:** Veri setinde tek deney var; 7 pencere LOAD sanıldı. Sonraki v5 deneyleri karantinadadır ve sonuç olarak kullanılamaz. Yeni deney yapılmadı; gelecek çalışmadır.
 7. **Canlı AI testi:** Sınıf başına 1 deney; 47 pencerede 35 doğru, 0 yanlış, 12 UNKNOWN. "%100 doğruluk" yazılmamalı; kapsama (%74,5) birlikte verilmelidir.
 8. **Genellenebilirlik:** Tek topoloji, sanal laboratuvar, elle uygulanan arızalar.
 
-## 8. Kalan canlı deneyler (elle yapılacak)
+## 8. Son canlı oturum (27 Aralık 2026)
 
-| Öncelik | Deney | Amaç |
-|---|---|---|
-| Önerilir | Dört bağlantı kararlıyken 3 failover/failback; ayrıca arıza sürerken Controller'ı yeniden başlatıp bağlantıyı geri getirme | Arıza bayrağı düzeltmesinin canlı doğrulaması |
-| Önerilir | Aynı oturumda her OVS'nin `datapath_id` değerini okuma | Şekil ve tablolardaki OVS adları |
-| Güçlendirir | Yük altında FAILURE, 2–3 tekrar, Suspend/Resume işaretleriyle | En zayıf veri hücresi |
+Ayrıntı, tablolar, grafikler ve ham kanıt: [`deneyler/son_canli_dogrulama_20261227/`](deneyler/son_canli_dogrulama_20261227/README.md).
 
-Adım adım komutlar: [`deneyler/SON_CANLI_DOGRULAMA_PLANI.md`](deneyler/SON_CANLI_DOGRULAMA_PLANI.md). Recovery açık/kapalı karşılaştırması kod değişikliği gerektirdiği için plana alınmadı.
+| Deney | Sonuç |
+|---|---|
+| OVS adı ↔ DPID | Doğrulandı; dört bağlantı port numarasına kadar eşleşti |
+| Failover / failback, 3 planlı tekrar | 3/3 başarılı; algılama ort. 12,2 sn, `PATH_ACTIVE` 5,5 ms, 12/150 ping kaybı |
+| Arıza sürerken Controller'ı yeniden başlatma | **Gerçekleşmedi**; Controller yeniden başlamadı. Kayıt ek failover tekrarı olarak kullanılır |
+| Yük altında FAILURE | Yapılmadı; gelecek çalışma |
 
-Son deney yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınırlılıklar olduğu gibi belirtilir. `stage10_v5_deney_plani.md` içindeki 8 FAILURE + 6 çiftlik tam plan teslim için gerekli değildir.
+Canlı deneyler kapatıldı.
 
 ## 9. Teslim edilebilirlik
 
@@ -155,7 +156,7 @@ Son deney yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınır
 |---|---|
 | Yazılım | Teslim edilebilir |
 | Offline doğrulama ve ML sonuçları | Teslim edilebilir, yeniden üretilebilir |
-| Canlı kanıt | Sınırlı ama raporlanabilir |
+| Canlı kanıt | Raporlanabilir; tek bağlantı, 4 döngü, düşük trafik |
 | GitHub deposu | `final-project-review` dalı incelemeye hazır; `main` ile **birleştirilmedi** |
 | Akademik rapor | Yazıma başlanabilir |
 
@@ -164,7 +165,6 @@ Son deney yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınır
 1. **İnceleme:** GitHub'daki `final-project-review` dalını gözden geçirin. Çalışma klasöründe `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
 2. **`main`:** GitHub'da dalı pull request ile birleştirin. Yerel `main`'i force-push etmeyin.
 3. **Rapor dili:** Kampüs–SDN ayrımı, SHADOW modu, 37 grup, güven aralığı ve Aşama 8 başarısızlıkları açıkça yazılmalı.
-4. **Kısa canlı oturum:** §8'deki ilk iki satır.
-5. **İsteğe bağlı:** Yük altında FAILURE deneyi.
+4. **Gelecek çalışmalar bölümü:** Yük altında FAILURE, Controller yeniden başlatmanın canlı testi, Recovery açık/kapalı karşılaştırması.
 
 Bunların dışında yeni özellik, model veya ajan geliştirilmemelidir.

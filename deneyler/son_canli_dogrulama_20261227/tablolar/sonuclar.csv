@@ -1,0 +1,5 @@
+tekrar,kayit,kesinti_sn,algilama_sn,path_active_ms,failback_sn,gonderilen,alinan,kayip,kayip_yuzde,kayip_ardisik,rtt_ort_ms,rtt_medyan_ms,rtt_maks_ms,ana_once_pps,ana_ariza_pps,alt_once_pps,alt_ariza_pps,ai_pencere,ai_FAILURE,ai_dusuk_guven,ai_veri_yok,ai_yanlis,duraksama_sayisi,duraksama_sn
+1,failover_t1,53,12.3,4.8,10.26,150,138,12,8.0,True,9.9,6.89,83.307,2.6,0.4,0.6,2.78,9,9,0,0,0,1,8.1
+2,failover_t2,58,13.3,6.7,13.69,150,138,12,8.0,True,19.43,7.5,1031.892,2.8,0.4,0.6,2.6,11,3,1,7,0,2,8.6 / 5.5
+3,failover_t3,52,11.1,5.1,12.91,150,138,12,8.0,True,12.25,7.09,176.285,2.8,0.4,0.6,2.9,9,5,0,4,0,3,5.7 / 4.4 / 5.9
+Ek,restart_t1,125,11.1,5.7,14.62,360,349,11,3.06,True,10.81,8.96,153.98,,0.4,,2.8,24,23,1,0,0,0,

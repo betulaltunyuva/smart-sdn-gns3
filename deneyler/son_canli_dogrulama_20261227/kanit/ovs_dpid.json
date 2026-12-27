@@ -1,0 +1,149 @@
+{
+ "session": "son_20261227T170511Z",
+ "t_utc": "2026-12-27T17:09:58Z",
+ "yontem": "ovs-vsctl datapath_id + OVS ofport + GNS3 baglanti API + Controller LLDP topolojisi (salt okunur)",
+ "ovs": {
+  "OpenvSwitch-1": {
+   "dpid": "0000a6e4b3448f46",
+   "ofport": {
+    "eth4": 5,
+    "eth2": 18,
+    "br3": 65534,
+    "br2": 65534,
+    "eth0": 6,
+    "br0": 65534,
+    "eth13": 14,
+    "eth10": 11,
+    "br1": 65534,
+    "eth12": 13,
+    "eth8": 9,
+    "eth1": 17,
+    "eth7": 8,
+    "eth5": 4,
+    "eth15": 16,
+    "eth6": 7,
+    "eth14": 15,
+    "eth11": 12,
+    "eth9": 10
+   }
+  },
+  "OpenvSwitch-2": {
+   "dpid": "0000ee18eefc3841",
+   "ofport": {
+    "eth10": 11,
+    "eth14": 15,
+    "eth5": 6,
+    "eth2": 18,
+    "eth15": 16,
+    "eth12": 13,
+    "eth8": 9,
+    "eth1": 17,
+    "br1": 65534,
+    "eth11": 12,
+    "br0": 65534,
+    "eth7": 8,
+    "eth6": 7,
+    "br2": 65534,
+    "eth9": 10,
+    "eth13": 14,
+    "br3": 65534,
+    "eth0": 4,
+    "eth4": 5
+   }
+  },
+  "OpenvSwitch-3": {
+   "dpid": "00002ee93494ae4b",
+   "ofport": {
+    "eth3": 4,
+    "br3": 65534,
+    "eth12": 13,
+    "eth6": 7,
+    "br2": 65534,
+    "eth9": 10,
+    "eth14": 15,
+    "eth2": 3,
+    "eth8": 9,
+    "eth10": 11,
+    "br0": 65534,
+    "eth7": 8,
+    "eth0": 2,
+    "eth4": 5,
+    "eth11": 12,
+    "eth5": 6,
+    "br1": 65534,
+    "eth13": 14
+   }
+  },
+  "OpenvSwitch-4": {
+   "dpid": "0000c2e223c3c544",
+   "ofport": {
+    "eth4": 5,
+    "eth10": 11,
+    "eth6": 7,
+    "eth9": 10,
+    "eth14": 15,
+    "eth12": 13,
+    "eth15": 16,
+    "eth3": 4,
+    "eth8": 9,
+    "br1": 65534,
+    "br3": 65534,
+    "eth7": 8,
+    "eth5": 6,
+    "br2": 65534,
+    "eth13": 14,
+    "br0": 65534,
+    "eth11": 12,
+    "eth2": 3,
+    "eth0": 2
+   }
+  }
+ },
+ "baglantilar": [
+  {
+   "gns3": [
+    "OpenvSwitch-1 eth1",
+    "OpenvSwitch-2 eth0"
+   ],
+   "dpid_port": [
+    "0000a6e4b3448f46:17",
+    "0000ee18eefc3841:4"
+   ],
+   "lldp_ile_ayni": true
+  },
+  {
+   "gns3": [
+    "OpenvSwitch-1 eth5",
+    "OpenvSwitch-3 eth5"
+   ],
+   "dpid_port": [
+    "0000a6e4b3448f46:4",
+    "00002ee93494ae4b:6"
+   ],
+   "lldp_ile_ayni": true
+  },
+  {
+   "gns3": [
+    "OpenvSwitch-3 eth6",
+    "OpenvSwitch-4 eth5"
+   ],
+   "dpid_port": [
+    "00002ee93494ae4b:7",
+    "0000c2e223c3c544:6"
+   ],
+   "lldp_ile_ayni": true
+  },
+  {
+   "gns3": [
+    "OpenvSwitch-2 eth5",
+    "OpenvSwitch-4 eth6"
+   ],
+   "dpid_port": [
+    "0000ee18eefc3841:6",
+    "0000c2e223c3c544:7"
+   ],
+   "lldp_ile_ayni": true
+  }
+ ],
+ "dogrulandi": true
+}

@@ -1,6 +1,6 @@
 # Son canlı doğrulama planı
 
-**Durum: yalnızca plan; hiçbir deney çalıştırılmadı.** Bütün adımları siz elle yaparsınız.
+**Durum: uygulandı ve kapatıldı (27 Aralık 2026).** A ve B tamamlandı. C'de Controller gerçekte yeniden başlamadığı için hedef doğrulanmadı. D yapılmadı (gelecek çalışma). Sonuçlar: [`son_canli_dogrulama_20261227/`](son_canli_dogrulama_20261227/README.md). Aşağıdaki metin planın özgün hâlidir.
 Bu kayıtlar rapor kanıtıdır; 579 gözlemli veri setine eklenmez, model yeniden eğitilmez.
 
 | Sıra | Deney | Tekrar | Gereklilik | Yanıtladığı soru |

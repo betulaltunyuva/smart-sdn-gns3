@@ -1,0 +1,11 @@
+{"seq": 1, "event": "exp_start", "t_utc": "2026-12-27T17:33:25.278Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:33:25.278Z"}
+{"seq": 2, "event": "ping_start", "t_utc": "2026-12-27T17:33:25.325Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:33:25.325Z"}
+{"seq": 3, "event": "suspend_before", "t_utc": "2026-12-27T17:33:49.331Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:33:49.331Z"}
+{"seq": 4, "event": "suspend_after", "t_utc": "2026-12-27T17:33:56.015Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:33:56.015Z"}
+{"seq": 5, "event": "note", "t_utc": "2026-12-27T17:34:26.226Z", "backfilled": false, "note": "controller_kill_before", "recorded_utc": "2026-12-27T17:34:26.226Z"}
+{"seq": 6, "event": "note", "t_utc": "2026-12-27T17:34:40.561Z", "backfilled": false, "note": "controller_kill_after", "recorded_utc": "2026-12-27T17:34:40.561Z"}
+{"seq": 7, "event": "note", "t_utc": "2026-12-27T17:34:51.113Z", "backfilled": false, "note": "controller_start_after", "recorded_utc": "2026-12-27T17:34:51.114Z"}
+{"seq": 8, "event": "resume_before", "t_utc": "2026-12-27T17:35:54.543Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:35:54.543Z"}
+{"seq": 9, "event": "resume_after", "t_utc": "2026-12-27T17:36:02.249Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:36:02.249Z"}
+{"seq": 10, "event": "ping_end", "t_utc": "2026-12-27T17:39:27.423Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:39:27.423Z"}
+{"seq": 11, "event": "exp_end", "t_utc": "2026-12-27T17:39:27.511Z", "backfilled": false, "note": null, "recorded_utc": "2026-12-27T17:39:27.511Z"}

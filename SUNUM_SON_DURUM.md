@@ -43,7 +43,9 @@ CatBoost sınıf bazlı recall (LOGO): NORMAL 1,00 · LOAD 0,98 · CONGESTION 0,
 **Önemli:** üç model arasındaki fark kat std'sinin (≈0,07) çok altında; modeller istatistiksel olarak ayırt edilemez, "CatBoost üstündür" denmemeli.
 
 ## 6. Gerçek FAILURE → Recovery → Failback zaman çizelgesi
-Son canlı test (8 Aralık 2026, UTC; OVS-1 ↔ OVS-2 bağlantısına GNS3'te elle Suspend/Resume; ham günlük yerelde `datasets/lldp_stall_dogrulama/events.jsonl`, depoya yüklenmedi):
+**En güncel canlı sonuç (27 Aralık 2026):** 3 planlı ve 1 ek döngünün dördü de tamamlandı. Planlı tekrarlarda ortalama algılama 12,2 sn, `LINK_DOWN → PATH_ACTIVE` 5,5 ms, kayıp 12/150 ping. Tablolar ve grafikler: `deneyler/son_canli_dogrulama_20261227/`.
+
+Ayrıntılı örnek (8 Aralık 2026, UTC; OVS-1 ↔ OVS-2 bağlantısına GNS3'te elle Suspend/Resume; ham günlük yerelde `datasets/lldp_stall_dogrulama/events.jsonl`, depoya yüklenmedi):
 
 | Saat | Olay |
 |---|---|
@@ -78,4 +80,5 @@ Bkz. `SUNUM_DOSYALARI.md`.
 6. Arıza algılama gecikmesi ≈10–15 sn (OS-Ken LLDP zaman aşımı); ≈12 ping kaybı. Koruma yalnızca duraksama sonrası ≤4 sn ek gecikme getirir.
 7. Duraksamanın nedeni (VM donması mı, CPU açlığı mı) kanıtlanmadı; koruma 1 yapay (SIGSTOP) ve 1 doğal duraksamada doğrulandı. Koruma sonrası uzun FAILURE deneyi tekrarlanmadı.
 8. AI Agent yalnızca SHADOW; otomatik müdahale yok.
-9. Depoya yüklenmeyenler (yerelde): ham deney günlükleri, karantina verileri, önceki aday CSV'ler ve `ml/` altındaki bazı analiz betikleri.
+9. AI Agent'taki arıza bayrağı düzeltmesi yalnızca offline testlerle doğrulandı; canlı denemede Controller yeniden başlamadı.
+10. Depoya yüklenmeyenler (yerelde): ham deney günlükleri, karantina verileri, önceki aday CSV'ler ve `ml/` altındaki bazı analiz betikleri.
