@@ -143,6 +143,8 @@ def apply_annotations(raw_path, annotation_path, out_path):
             writer.writeheader()
             for row in reader:
                 stats["rows"] += 1
+                """Verileri etiketlerken ölçülen trafik değerlerine bakarak doğrudan bir sınıf belirlemedim. 
+                Bunun yerine gerçekleştirilen deneylerin kimliklerini ve doğrulanmış başlangıç-bitiş zamanlarını kullandım."""
                 try:
                     ts = parse_utc(row["timestamp_utc"])
                 except (ValueError, TypeError):
@@ -150,6 +152,7 @@ def apply_annotations(raw_path, annotation_path, out_path):
                     row["label"], row["label_source"] = UNKNOWN, "none"
                     writer.writerow(row)
                     continue
+
                 label, source = label_for(row["experiment_id"], ts,
                                           annotations)
                 row["label"], row["label_source"] = label, source

@@ -163,7 +163,9 @@ def _real(exp, until_utc):
 @pytest.mark.parametrize("exp,until", [("v4_fail_t3", "2026-12-06T16:28:50Z"), ("v3_normal_t1", "2026-12-01T09:53:30Z"),
                                         ("v4_pair01", "2026-12-06T16:09:00Z")])
 def test_streaming_reproduces_stored_features_on_real_experiments(exp, until):
-    f = pd.read_csv(ROOT / "datasets" / "stage10_ag_duzeyi_v4_ozellikli_aday.csv")
+    csv = ROOT / "datasets" / "stage10_ag_duzeyi_v4_ozellikli_aday.csv"
+    if not csv.exists(): pytest.skip("yerel aday CSV yok (depoda izlenmiyor)")
+    f = pd.read_csv(csv)
     rows = f[f.experiment_id == exp]
     live = run_stream(_real(exp, until))
     feats = list(f.columns[13:])

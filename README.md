@@ -39,9 +39,10 @@ Smart SDN, bir omurga bağlantısı arızalandığında bunu Controller'ın otom
 16. [Aşama 8 performans deneyleri](#16-aşama-8-performans-deneyleri)
 17. [Gerçek performans sonuçlarının özeti](#17-gerçek-performans-sonuçlarının-özet-tablosu)
 18. [Performans grafikleri](#18-performans-grafiklerine-bağlantılar)
-19. [Bilinen sorunlar ve sınırlamalar](#19-bilinen-sorunlar-ve-sınırlamalar)
-20. [Gelecek geliştirmeler](#21-gelecek-geliştirmeler)
-21. [Lisans ve proje bilgileri](#21-lisans-ve-proje-bilgileri)
+19. [Aşama 8 özeti ve Aşama 9–10 çalışmaları](#19-bu-hafta-aşama-8-özeti-ve-aşama-9-veri-toplama)
+20. [Bilinen sorunlar ve sınırlamalar](#20-bilinen-sorunlar-ve-sınırlamalar)
+21. [Gelecek geliştirmeler](#21-gelecek-geliştirmeler)
+22. [Lisans ve proje bilgileri](#22-lisans-ve-proje-bilgileri)
 
 ---
 
@@ -51,9 +52,11 @@ Geleneksel ağlarda bir bağlantı kopması, protokol yakınsama süresine bağl
 
 `arıza tespiti` → `arızanın doğrulanması` → `alternatif yol hesabı` → `OpenFlow ile yolun etkinleştirilmesi` → `bağlantı dönünce failback`
 
-Proje, basit bir SDN laboratuvarından VLAN'larla bölünmüş bir kampüs ağı modeline genişletilmiştir. Kurumsal tarafta access/distribution katmanları, router, NAT, güvenlik kuralları ve sunucular; SDN omurgasında ise dört Open vSwitch bulunur.
+Proje, basit bir SDN laboratuvarından VLAN'larla bölünmüş bir kampüs ağı modeline genişletilmiştir. Kurumsal tarafta access/distribution katmanları, router, NAT, güvenlik kuralları ve sunucular; SDN omurgasında ise dört Open vSwitch bulunur. İki taraf 27 Aralık 2026'da birleştirilmiştir: kampüsün iki dağıtım anahtarı artık SDN omurgası üzerinden haberleşir.
 
-> **Önemli ayrım.** Bu sürümde ajanlar **kural ve algoritma tabanlıdır.** Makine öğrenmesi veya yapay zekâ ile anomali tespiti henüz uygulanmamıştır (bkz. [Gelecek geliştirmeler](#21-gelecek-geliştirmeler)). Aşama 9'da yalnızca bu bileşen için veri toplama altyapısı kurulmuştur.
+> **Önemli ayrım.** Ağı yöneten dört ajan **kural ve algoritma tabanlıdır.** CatBoost tabanlı AI Agent ayrı bir süreçtir ve yalnızca **SHADOW** (gözlemci) modunda çalışır: ağ durumunu sınıflandırır, ağa müdahale etmez.
+>
+> Rapor için doğrulanmış sonuçlar ve sınırlılıklar: [`AKADEMIK_RAPOR_SONUCLARI.md`](AKADEMIK_RAPOR_SONUCLARI.md).
 
 ## 2. Temel özellikler
 
@@ -68,7 +71,7 @@ Proje, basit bir SDN laboratuvarından VLAN'larla bölünmüş bir kampüs ağı
 | Canlı dashboard | Streamlit tabanlı Detaylı Panel ve Sunum Modu; Controller'a müdahale etmeyen salt okunur arayüz |
 | Kampüs ağı modeli | 5 VLAN, router-on-a-stick, nftables ile NAT/güvenlik duvarı, WEB/DNS/DB sunucuları |
 | Başlangıç otomasyonu | `start_sdn.sh` ile GNS3 OVS düğümlerinin bulunması ve Controller'a bağlanması |
-| Offline testler | 41 ajan/runtime testi + 27 analiz aracı testi, GNS3 gerektirmez |
+| Offline testler | 327 sistem + 89 ML testi, GNS3 gerektirmez (bkz. [§14](#14-test-ve-doğrulama)) |
 | Performans ölçüm altyapısı | Ping kaydı analizi, CSV üretimi ve SVG grafikler (`deneyler/`) |
 
 ## 3. Sistem mimarisi
@@ -82,8 +85,9 @@ flowchart TB
         ACCESS["Access + Distribution Switch'ler"]
         ROUTER["ROUTER-1 · VLAN Routing · NAT · Firewall"]
         SERVICES["SERVER VLAN · WEB · DNS · DB"]
-        USERS --> ACCESS --> ROUTER
-        ROUTER --> SERVICES
+        USERS --> ACCESS
+        SERVICES --> ACCESS
+        ROUTER --> ACCESS
     end
 
     subgraph BACKBONE["SDN Omurgası (GNS3)"]
@@ -100,7 +104,7 @@ flowchart TB
         BUS <--> AGENTS
     end
 
-    ACCESS --- OVS
+    ACCESS <--> |"802.1Q trunk (DIST-SW1, DIST-SW2)"| OVS
     OVS <--> |"OpenFlow 1.3"| CTRL
     CTRL --> STATE["runtime/state.json"]
     STATE --> UI["Streamlit · Detaylı Panel + Sunum Modu"]
@@ -146,7 +150,7 @@ Bu ayrımın amacı, izleme, karar, rota seçimi ve uygulama bileşenlerinin ba�
 
 ### SDN omurgası
 
-Dört Open vSwitch halka biçiminde bağlanır. GNS3 proje dosyası: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAgent_v2_Work.gns3) (31 düğüm, 32 bağlantı).
+Dört Open vSwitch halka biçiminde bağlanır. GNS3 proje dosyası: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAgent_v2_Work.gns3) (31 düğüm, 33 bağlantı).
 
 ```mermaid
 flowchart LR
@@ -180,9 +184,25 @@ Sağlıklı durumda Controller günlüğünde `TOPOLOGY_GRAPH node_count=4 edge_
 | DNS-SERVER | `10.10.50.53` | dnsmasq ([`configs/dns/`](configs/dns/)) |
 | DB-SERVER | `10.10.50.20` | MariaDB ([`configs/db/`](configs/db/)) |
 
-`PC1` (`10.0.0.1`) ve `PC2` (`10.0.0.2`), SDN omurgasındaki failover denemeleri ve Aşama 8 ölçümleri için kullanılan ayrı test uçlarıdır; kurumsal VLAN kullanıcılarından bağımsızdır.
+`PC1` (`10.0.0.1`) ve `PC2` (`10.0.0.2`), SDN omurgasındaki failover denemeleri ve Aşama 8 ölçümleri için kullanılan ayrı test uçlarıdır; kurumsal VLAN kullanıcılarından bağımsızdır. Aralık deneylerinde AlpineLinux-1 (`10.0.0.101`) ve AlpineLinux-2 (`10.0.0.102`) kullanılmıştır.
 
-> **Önemli.** Kampüs ağı ile dört OVS'li SDN deney omurgası mevcut GNS3 projesinde ayrı bölümlerdir. Kampüs kullanıcı trafiğinin tamamının SDN omurgasından geçtiği uçtan uca entegrasyon henüz tamamlanmamıştır.
+### Kampüs – SDN bağlantısı
+
+```mermaid
+flowchart LR
+    A["ADMIN · STUDENT · SERVER"] --- D1["DIST-SW1"]
+    D1 ---|"e7 – eth7"| S1(("OVS-1"))
+    S1 ---|"ana yol"| S2(("OVS-2"))
+    S1 --- S3(("OVS-3")) --- S4(("OVS-4")) --- S2
+    S2 ---|"eth7 – e7"| D2["DIST-SW2"]
+    D2 --- B["STAFF · GUEST · ROUTER-1"]
+```
+
+- İki dağıtım anahtarı arasında doğrudan kablo yoktur. ADMIN ve STUDENT'ın router'a, STAFF ve GUEST'in sunuculara giden trafiği omurgadan geçer.
+- **STAFF ve GUEST'in internet trafiği omurgadan geçmez**; ROUTER-1 aynı taraftadır.
+- Kampüsü omurgaya bağlayan iki kablonun yedeği yoktur.
+- **Açılış sırası:** önce OVS'ler ve Controller; dört omurga bağlantısı keşfedildikten sonra kampüs cihazları.
+- Canlı doğrulama: [`deneyler/kampus_entegrasyon/README.md`](deneyler/kampus_entegrasyon/README.md).
 
 **Ağ içi iletişim.** Aynı VLAN'daki cihazlar switch'ler üzerinden, farklı VLAN'lardaki cihazlar ROUTER-1 üzerinden haberleşir. SDN bölümünde Controller ile Open vSwitch cihazları OpenFlow 1.3 ile, Controller içindeki dört ajan ise EventBus üzerinden olay paylaşarak haberleşir.
 
@@ -232,7 +252,7 @@ MariaDB erişim bilgileri (parola vb.) GitHub'da paylaşılmamalıdır.
 
 ### Neden Open vSwitch?
 
-Kampüs ağında normal Ethernet switch'ler kullanılmıştır. SDN deney omurgasında ise Open vSwitch seçilmiştir, çünkü OVS **OpenFlow'u destekler**: Controller, Routing Agent'ın hesapladığı alternatif yolu OpenFlow akış kurallarıyla switch'lere uygulayabilir. STP/RSTP gibi protokoller alternatif bağlantı kullanabilir, ancak GNS3'teki basit Ethernet switch modeli OpenFlow Controller tarafından özel akış kurallarıyla yönetilemez. OVS açık kaynaktır ve bu projede fiziksel cihaz satın alınmadan GNS3'te Docker container'ı olarak çalıştırılmıştır; gerçek bir kurulumda donanım ve bakım maliyetleri ayrıca değerlendirilmelidir. OVS zorunlu tek seçenek değildir, OpenFlow destekleyen başka switch'lerle de benzer bir sistem kurulabilir.
+Kampüs erişim ve dağıtım katmanında normal Ethernet switch'ler kullanılmıştır. SDN omurgasında ise Open vSwitch seçilmiştir, çünkü OVS **OpenFlow'u destekler**: Controller, Routing Agent'ın hesapladığı alternatif yolu OpenFlow akış kurallarıyla switch'lere uygulayabilir. STP/RSTP gibi protokoller alternatif bağlantı kullanabilir, ancak GNS3'teki basit Ethernet switch modeli OpenFlow Controller tarafından özel akış kurallarıyla yönetilemez. OVS açık kaynaktır ve bu projede fiziksel cihaz satın alınmadan GNS3'te Docker container'ı olarak çalıştırılmıştır; gerçek bir kurulumda donanım ve bakım maliyetleri ayrıca değerlendirilmelidir. OVS zorunlu tek seçenek değildir, OpenFlow destekleyen başka switch'lerle de benzer bir sistem kurulabilir.
 
 ## 7. Projenin çalışma mantığı
 
@@ -298,6 +318,7 @@ Streamlit panelinin iki modu vardır; her ikisi de `runtime/state.json` dosyası
 
 - Detaylı Panel: `http://127.0.0.1:8501/`
 - Sunum Modu: `http://127.0.0.1:8501/?mode=sunum`
+- `start_dashboard.sh`, en son yazılan CatBoost tahmin kaydını (`logs/ai_predictions_v4*.jsonl`) kendisi seçer. AI Agent, dashboard'dan **önce** başlatılmalıdır.
 
 Arayüzdeki süreler Controller olay zamanlarını temsil eder. OVS'de kurtarma akışının varlığı ve PC1–PC2 ping testi ayrıca doğrulanmalıdır.
 
@@ -307,6 +328,9 @@ Arayüzdeki süreler Controller olay zamanlarını temsil eder. OVS'de kurtarma 
 - GNS3 2.2.x; Docker, Open vSwitch destekli GNS3 image'ları, VPCS.
 - Python 3, OS-Ken, NetworkX.
 - Dashboard için Streamlit, Plotly, pandas ([`dashboard/requirements.txt`](dashboard/requirements.txt)).
+- AI Agent (isteğe bağlı, ayrı sanal ortam): [`ml/requirements.txt`](ml/requirements.txt).
+
+Geliştirme makinesinde kullanılan sürümler: Python 3.10.12; Controller için Ubuntu paketleri `python3-os-ken` 2.3.1, `python3-eventlet` 0.30.2, `python3-networkx` 2.4; dashboard için Streamlit 1.65.0, Plotly 7.1.0, pandas 2.3.3.
 
 GNS3 image/container kurulumları, sistem servisleri ve kalıcı runtime verileri repo içeriğinden bağımsızdır. Başka bir bilgisayarda çalıştırmak için aynı ortamın hazırlanması gerekir; bu belgede tüm bu bağımlılıkların kesin sürümleri doğrulanmamıştır.
 
@@ -350,7 +374,17 @@ python3 -m venv .venv
 ./start_dashboard.sh
 ```
 
-### 5. Test trafiği oluştur
+### 5. (İsteğe bağlı) CatBoost AI Agent'ı SHADOW modunda başlat
+
+```bash
+python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements.txt
+SDN_AI_AGENT=shadow ./start_sdn.sh                 # Controller köprüsü açık
+./start_ai_agent.sh --model-kind catboost_v4       # ayrı terminal
+```
+
+`--model-kind` verilmezse eski RF modeli (`rf`) seçilir; bu model depoda yoktur. Dashboard'daki AI paneli en son yazılan CatBoost kaydını okur.
+
+### 6. Test trafiği oluştur
 
 PC1 VPCS konsolundan:
 
@@ -372,7 +406,10 @@ smart-sdn-gns3/
 │   ├── monitoring_agent.py        # Ağ/port izleme
 │   ├── failure_agent.py           # Arıza ve sağlık kararı
 │   ├── routing_agent.py           # Alternatif yol hesabı
-│   └── recovery_agent.py          # OpenFlow recovery ve failback
+│   ├── recovery_agent.py          # OpenFlow recovery ve failback
+│   └── anomaly_agent*.py          # AI Agent (SHADOW)
+├── ai_service/                    # AI Agent'ın ayrı süreci
+├── ml/                            # Modeller, eğitim, değerlendirme, testler
 ├── controller/
 │   └── sdn_controller.py          # OS-Ken, OpenFlow olayları
 ├── topology/
@@ -390,9 +427,11 @@ smart-sdn-gns3/
 ├── configs/                       # router (VLAN/NAT/firewall), dns, web, db
 ├── gns3/
 │   └── Smart_SDN_MultiAgent_v2_Work.gns3
-├── tests/                         # 63 offline test (ajanlar, runtime, veri toplayıcı)
+├── tests/                         # Offline testler (Controller, ajanlar, kampüs entegrasyonu)
 ├── datasets/                      # Aşama 9: birleşik etiketli veri seti, anotasyonlar, kalite raporu
-├── deneyler/                      # Aşama 8: araçlar, ham veri, sonuçlar, rapor
+├── deneyler/                      # Araçlar, ham veri, sonuçlar, raporlar
+│   ├── son_canli_dogrulama_20261227/ # 27 Aralık failover/failback sonuçları
+│   ├── kampus_entegrasyon/        # Kampüs–SDN entegrasyonu ve canlı doğrulama
 │   ├── ping_analyzer.py           # Ping/pcap analizi
 │   ├── experiment_runner.py       # Plan, şablon, state kopyası, CSV/SVG
 │   ├── tests/                     # 27 analiz aracı testi
@@ -407,6 +446,9 @@ smart-sdn-gns3/
 ├── LICENSE                        # MIT lisansı
 ├── start_sdn.sh                   # SDN başlangıç otomasyonu
 ├── start_dashboard.sh             # Dashboard başlatıcı
+├── start_ai_agent.sh              # AI Agent başlatıcı (SHADOW)
+├── AKADEMIK_RAPOR_SONUCLARI.md    # Rapor için doğrulanmış sonuçlar ve sınırlılıklar
+├── FINAL_PROJECT_AUDIT.md         # Teslim öncesi denetim
 ├── HAFTALIK_GELISME.md            # Haftalık gelişme kayıtları
 └── README.md
 ```
@@ -415,30 +457,21 @@ smart-sdn-gns3/
 
 ## 14. Test ve doğrulama
 
-Offline testler GNS3'e dokunmaz. Aşağıdaki sonuçlar 24 Kasım 2026'da çalıştırılmıştır.
+Offline testler GNS3'e dokunmaz. Aşağıdaki sonuçlar 27 Aralık 2026'da çalıştırılmıştır.
 
 ```bash
-PYTHONPATH=. python3 tests/test_failure_agent_offline.py
-PYTHONPATH=. python3 tests/test_routing_agent_offline.py
-PYTHONPATH=. python3 tests/test_recovery_agent_offline.py
-PYTHONPATH=. python3 tests/test_runtime_state_offline.py
-python3 -m unittest discover -s deneyler/tests
-PYTHONPATH=. python3 -m unittest tests.test_dataset_collector_offline
-# veya hepsi birlikte:
-python3 -m pytest -q tests/ deneyler/tests/
+python3 -m pytest -q tests deneyler/tests        # Controller, ajanlar, kayıt altyapısı, dashboard okuyucu
+ml/.venv/bin/python -m pytest -q ml/tests        # model, özellik üretimi, AI Agent (SHADOW)
 ```
 
-| Test dosyası | Test sayısı | Sonuç |
-|:--|--:|:--|
-| `tests/test_failure_agent_offline.py` | 7 | OK |
-| `tests/test_routing_agent_offline.py` | 11 | OK |
-| `tests/test_recovery_agent_offline.py` | 17 | OK |
-| `tests/test_runtime_state_offline.py` | 6 | OK |
-| `tests/test_dataset_collector_offline.py` | 22 | OK |
-| `deneyler/tests/test_ping_analyzer.py` | 27 | OK |
-| **Toplam** | **90** | **OK** (`pytest`: 90 passed, 2 bağımlılık uyarısı) |
+| Test grubu | Sonuç (geliştirme makinesi) | Sonuç (temiz klon) |
+|:--|:--|:--|
+| `tests` + `deneyler/tests` | 327 geçti | 327 geçti |
+| `ml/tests` | 89 geçti | 64 geçti, 25 atlandı |
 
-Offline test başarısı, gerçek ağdaki performansı veya tüm GNS3 senaryolarını doğrulamaz; canlı sonuçlar için [Aşama 8](#16-aşama-8-performans-deneyleri) bölümüne bakınız.
+Temiz klonda atlanan testler, depoda tutulmayan dosyalara (RF `.joblib` modeli, ham port kayıtları, eski aday CSV) ihtiyaç duyar; atlama nedeni `-rs` ile görülür.
+
+Offline test başarısı, gerçek ağdaki performansı veya tüm GNS3 senaryolarını doğrulamaz; canlı sonuçlar için [Aşama 8](#16-aşama-8-performans-deneyleri), [27 Aralık deneyleri](deneyler/son_canli_dogrulama_20261227/README.md) ve [kampüs entegrasyonu](deneyler/kampus_entegrasyon/README.md) bölümlerine bakınız.
 
 ## 15. Geliştirme aşamaları
 
@@ -452,8 +485,9 @@ Offline test başarısı, gerçek ağdaki performansı veya tüm GNS3 senaryolar
 | 8 | Ölçümlü self-healing deneyleri (8.1-8.4 ön denemeler, 8.5 tekrarlı 12 deney, 8.6 raporlama) | **Deneyler tamamlandı, sonuçlar karışık** |
 | 9 | İzleme metriklerinden etiketli veri seti (toplayıcı, etiketleme, 4 senaryo, 6373 kayıt, kalite kontrolü) | **Veri toplama ve etiketleme tamamlandı; latency/e2e kayıp alanları boş, bağımsız tekrar yok** |
 | 10 | AI / anomali tespit ajanı (10.1–10.3 ML, 10.4 özellikler, 10.5 ajan, 10.6 SHADOW köprüsü, 10.7 canlı GNS3 testi, 10.8 rapor) | **Tamamlandı (SHADOW/gözlemci); canlı kanıt sınırlı** ([rapor](deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md)) |
-| 11 | Gelişmiş güvenlik ve politika senaryoları | **Başlanmadı** |
-| 12 | Deneysel karşılaştırma ve akademik değerlendirme | **Başlanmadı** |
+| – | Kampüs–SDN entegrasyonu ve son canlı doğrulama (27 Aralık 2026) | **Tamamlandı**; kampüs failover'ı tek deney ([sonuçlar](deneyler/kampus_entegrasyon/README.md)) |
+| 11 | Gelişmiş güvenlik ve politika senaryoları | Yapılmadı; kapsam dışı, gelecek çalışma |
+| 12 | Deneysel karşılaştırma ve akademik değerlendirme | Sonuçlar [`AKADEMIK_RAPOR_SONUCLARI.md`](AKADEMIK_RAPOR_SONUCLARI.md) dosyasında; Recovery'siz karşılaştırma yapılmadı |
 
 ## 16. Aşama 8 performans deneyleri
 
@@ -823,7 +857,7 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - Oturum `v4live_20261207T200520Z`, sınıf başına 1 deney (NORMAL/LOAD/CONGESTION/FAILURE); yalnız çevrimdışı analiz, yeni deney/eğitim/veri değişikliği yok.
 - **Etiketli 47 pencerede 35 doğru, 0 yanlış sınıf, 12 UNKNOWN** (11 unavailable + 1 düşük güven): katı doğruluk %74,5, cevap verildiğinde 35/35. LOAD 10/10, CONGESTION 10/10, FAILURE 4/4, NORMAL 11/23.
 - FAILURE: ilk kayıp pingten ≈7 sn sonra FAILURE (Controller `LINK_DOWN`'dan ≈4,5 sn önce), arıza öncesi FAILURE yok; `PATH_ACTIVE` ve `FAILBACK_COMPLETE` gerçekleşti; 150 pingin 12'si (ardışık) kayıp, PATH_ACTIVE sonrası kayıp 0; kararlı NORMAL ≈20 sn sonra. Recovery'nin kaybı azalttığı karşı deneyle **ölçülmedi**.
-- UNKNOWN nedeni: oturumda 3 yerde 5 sn'lik pencere hiç üretilmedi (neden kanıtlanamadı) → 30 sn geçmiş boşluğu. NORMAL/LOAD deneylerinde planlanmamış `LINK_DOWN` (28 ms; 4 bağlantı 0,87 sn).
+- UNKNOWN nedeni: oturumda 3 yerde 5 sn'lik pencere hiç üretilmedi (neden §19.18'de bulundu: VM/ana makine duraksaması) → 30 sn geçmiş boşluğu. NORMAL/LOAD deneylerinde planlanmamış `LINK_DOWN` (28 ms; 4 bağlantı 0,87 sn).
 - Sınırlar: tek deney/sınıf, yük altında FAILURE sınanmadı, paket boyutu bağımlılığı çözülmedi, LOAD işaretleri sonradan girildi.
 - Rapor: `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`; analiz `ml/live_v4_analysis.py`; grafikler `ml/results/v4_presentation/live_tests/`.
 
@@ -835,7 +869,7 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 
 ## 20. Bilinen sorunlar ve sınırlamalar
 
-- **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
+- **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir. İncelenen sonraki olayların bir bölümünde neden, süreç/VM duraksaması ile OS-Ken'in 10 sn LLDP zaman aşımıdır; buna karşı `utils/link_stall_guard.py` eklendi. LLDP akışının Controller çalışırken tümüyle kesildiği olayların (ör. `v5_fail_load_t1`) tetikleyicisi bilinmiyor ve koruma bunları kapsamaz.
 - **Normal ağda paket kaybı.** Arıza olmadan %2, %2 ve %64 kayıp ölçülmüştür; nedeni state kopyası olmadığından doğrulanamamıştır.
 - **GNS3 `Operation timeout` hatası** geliştirici tarafından zaman zaman gözlemlenmiştir; depodaki kayıtlarda bulunmadığından doğrulanamamıştır.
 - **Yüksek gecikme sıçramaları.** Ping RTT'lerinde 100 ms üzeri değerler (12 deneyin 10'unda) görülür; kaynağı belirlenmemiştir.
@@ -845,23 +879,25 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - **Koşullu kurtarma.** Alternatif yol veya bilinen host trafiği yoksa recovery uygulanmaz.
 - **Deney sınırları.** n = 3, tek arıza noktası, tek ICMP akışı, elle uygulanan Suspend/Resume, zaman damgasız ping kaydı, pcap yok.
 - **Laboratuvar ortamı.** GNS3/Docker/VirtualBox sonuçları üretim ortamı için garanti değildir.
-- **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Model başarısı bu veriyle henüz ölçülmemiştir.
-- **Yapay zekâ bileşeni yalnızca SHADOW (gözlemci) modundadır** ve kontrol kararı vermez; canlı doğrulama dört senaryoda tek denemedir (§19.12). Bu sayılar model doğruluğu değildir; çevrimdışı skorlar için §19.8–19.9'daki sızıntı/genelleme uyarıları geçerlidir.
+- **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Sonraki v4 aday veri setinin (579 gözlem, 37 grup) grup bazlı sonuçları `ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md` dosyasındadır.
+- **Yapay zekâ bileşeni yalnızca SHADOW (gözlemci) modundadır** ve kontrol kararı vermez; canlı doğrulama dört senaryoda tek denemedir (RF §19.12, CatBoost §19.17). Bu sayılar model doğruluğu değildir; çevrimdışı skorlar için §19.8–19.9'daki sızıntı/genelleme uyarıları geçerlidir.
 - **Canlı testte kök nedeni bilinmeyen 4-bağlantılı sahte LINK_FAILURE** (CONGESTION kurulumu sırasında, tahmini) ve AI tahmin akışında ~15 sn boşluk gözlendi (§19.12).
+
+- **Kampüs entegrasyonunun sınırları.** Failover tek deneyle doğrulandı. Kampüsü omurgaya bağlayan iki kablonun yedeği yoktur. AI modeli kampüs trafiğiyle eğitilmedi; arıza yokken kampüs ping'inde 7 pencerenin 7'sinde `UNKNOWN` verdi.
 
 ## 21. Gelecek geliştirmeler
 
 - Pcap ile zaman damgalı ölçüm ve uçtan uca kesinti süresinin doğrudan ölçülmesi.
 - Deney sırasında OVS akış tablosu ve state kaydı alınması; Suspend/Resume anının kaydedilmesi.
-- LLDP kararsızlığının kök neden analizi ve fiziksel kopukluktan ayrıştırılması.
+- LLDP akışının duraksama olmadan kesildiği olayların kök neden analizi.
 - Daha fazla tekrar (en az 10), kontrollü başlangıç durumu ve istatistiksel karşılaştırma; Recovery Agent'sız taban çizgisiyle kıyas.
 - Anahtar arızası, farklı bağlantılar ve TCP/UDP yükü senaryoları.
 - Aşama 9'u tamamlama: `latency_ms` / `e2e_loss_percent` alanlarının zaman damgalı ping/iperf kaydından doldurulması, sınıf başına bağımsız tekrar deneyleri, daha yüksek yük içeren LOAD deneyi.
 
-### Henüz başlanmayan çalışmalar
+- Yük altında arıza ve Controller yeniden başlatmanın canlı testi; kampüs trafiğiyle model eğitimi; yedekli kampüs bağlantıları.
+- Gelişmiş güvenlik ve politika senaryoları (Aşama 11).
 
-- **Aşama 11:** Gelişmiş güvenlik ve politika senaryoları.
-- **Aşama 12:** Deneysel karşılaştırma ve akademik değerlendirme.
+Teknik geliştirme 27 Aralık 2026'da kapatılmıştır; bu maddeler proje kapsamı dışındadır.
 
 ## 22. Lisans ve proje bilgileri
 
@@ -869,4 +905,4 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - **Depo:** <https://github.com/betulaltunyuva/smart-sdn-gns3>
 - **Proje türü:** Bitirme projesi, GNS3 laboratuvar uygulaması.
 - **Haftalık gelişme kayıtları:** [`HAFTALIK_GELISME.md`](HAFTALIK_GELISME.md)
-- **Güncel doküman tarihi:** 1 Aralık 2026 (Aşama 9 v3 veri seti, bölüm 19.7)
+- **Güncel doküman tarihi:** 27 Aralık 2026 (teslim öncesi denetim: [`FINAL_PROJECT_AUDIT.md`](FINAL_PROJECT_AUDIT.md))

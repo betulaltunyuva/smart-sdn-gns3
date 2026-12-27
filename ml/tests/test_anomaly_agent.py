@@ -13,7 +13,8 @@ from agents.anomaly_agent import AnomalyDetectionAgent, ANOMALY_PREDICTION, DEFA
 from agents.monitoring_agent import MonitoringAgent
 from agents.failure_agent import FailureDetectionAgent
 from utils.event_bus import (EventBus, PORT_METRICS, PORT_STATS_UPDATE, PORT_STATUS_UPDATE, LINK_DOWN, LINK_UP,
-                             LINK_FAILURE, PORT_HEALTH_CHANGED, TIMER_TICK, RECOVERY_REQUEST)
+                             LINK_FAILURE, PORT_HEALTH_CHANGED, TIMER_TICK, RECOVERY_REQUEST, TOPO_LINK_ADDED, TOPO_LINK_REMOVED)
+from utils.ai_bridge import FORWARDED_EVENTS
 
 LOG = logging.getLogger("t")
 
@@ -99,6 +100,28 @@ def test_rule_confirmed_failure_tracked_separately_and_cleared():
     bus.publish(PORT_HEALTH_CHANGED, {"dpid": 1, "port_no": 3, "new_state": "FAILED"}); assert agent.rule_confirmed_failure()
     bus.publish(PORT_HEALTH_CHANGED, {"dpid": 1, "port_no": 3, "new_state": "HEALTHY"}); assert not agent.rule_confirmed_failure()
 
+def test_failure_flag_clears_when_controller_restarts_during_failure():
+    """Controller arıza sürerken yeniden başlarsa yeni FailureDetectionAgent HEALTHY yayınlamaz; LINK_UP yeterli olmalı."""
+    ai_bus, clk, agent, got = make_agent([0.9, 0.03, 0.03, 0.04])
+    link = {"src_dpid": 1, "src_port": 1, "dst_dpid": 2, "dst_port": 1}
+    def new_controller():                                        # köprünün ilettiği olaylarla ayrı Controller süreci
+        b = EventBus(LOG); MonitoringAgent(b, LOG); FailureDetectionAgent(b, LOG)
+        for ev in FORWARDED_EVENTS: b.subscribe(ev, lambda p, ev=ev: ai_bus.publish(ev, p))
+        for d in (1, 2): b.publish(PORT_METRICS, metric(d, 1))
+        return b
+    old = new_controller(); old.publish(TOPO_LINK_ADDED, link); old.publish(TOPO_LINK_REMOVED, link)
+    assert agent.rule_confirmed_failure()
+    new = new_controller()
+    assert agent.rule_confirmed_failure()                        # link gelmeden temizlenmez
+    new.publish(TOPO_LINK_ADDED, link)
+    assert not agent.rule_confirmed_failure()
+
+def test_link_up_does_not_clear_other_failed_ports():
+    bus, clk, agent, got = make_agent([0.9, 0.03, 0.03, 0.04])
+    for port in (1, 9): bus.publish(PORT_HEALTH_CHANGED, {"dpid": 1, "port_no": port, "new_state": "FAILED"})
+    bus.publish(LINK_UP, {"src_dpid": 1, "src_port": 1, "dst_dpid": 2, "dst_port": 1})
+    assert agent.rule_confirmed_failure()                        # 1:9 hâlâ arızalı
+
 # ---------------- yalıtım / güvenlik ----------------
 def test_agent_is_observer_only_no_routing_events():
     bus, clk, agent, got = make_agent([0.05, 0.05, 0.05, 0.85])
@@ -168,7 +191,7 @@ CSV_TO_METRIC = {"rx_mbps": "rx_mbps", "tx_mbps": "tx_mbps", "throughput_mbps": 
 @pytest.mark.parametrize("exp", ["v3_cong_manual_20261201_t2", "v3_fail_manual_20261201_t4", "v3_load_t1", "v3_normal_t1"])
 def test_replay_parity_with_training_features(exp):
     import extract_port_features as e
-    if not EXT_FILE.exists() or not e.SRC[exp].exists(): pytest.skip("yerel ham kayıtlar yok")
+    if not EXT_FILE.exists() or exp not in e.SRC or not e.SRC[exp].exists(): pytest.skip("yerel ham kayıtlar yok")
     df = load_ext(); X_off, feats = build_ext(df, "ext_temporal")
     off = pd.concat([df[[c.GROUP, c.TIME]], X_off], axis=1); off = off[off[c.GROUP] == exp].set_index(c.TIME)
     ws = sorted(int(e.ts(w)) for w in df.loc[df[c.GROUP] == exp, c.TIME])

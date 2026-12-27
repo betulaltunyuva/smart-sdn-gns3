@@ -1,0 +1,5 @@
+Kontrol: 2026-12-27T17:42:21Z
+  20582 Sun Dec 27 20:05:24 2026    2216 ml/.venv/bin/python ai_service/run_ai_agent.py --model-kind catboost_v4
+  26669 Sun Dec 27 20:06:46 2026    2134 /usr/bin/python3 /usr/bin/osken-manager --observe-links controller/sdn_controller.py
+----- 2026-12-24 14:34:00 start_sdn.sh -----
+----- 2026-12-27 20:06:47 start_sdn.sh -----

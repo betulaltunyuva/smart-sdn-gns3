@@ -119,6 +119,11 @@ class AnomalyDetectionAgent(object):
     def on_link_up(self, link):
         self._failed_links.discard((link.get("src_dpid"), link.get("dst_dpid")))
         self._failed_links.discard((link.get("dst_dpid"), link.get("src_dpid")))
+        # FailureDetectionAgent.on_link_up ile aynı kural: link geri geldiyse iki ucundaki portlar da sağlıklıdır.
+        # Controller arıza sürerken yeniden başlarsa yeni süreç eski FAILED durumunu bilmez ve HEALTHY yayınlamaz;
+        # bu temizlik olmadan ayrı süreçteki ajanın arıza bayrağı kalıcı olarak takılı kalıyordu.
+        self._failed_ports.discard((link.get("src_dpid"), link.get("src_port")))
+        self._failed_ports.discard((link.get("dst_dpid"), link.get("dst_port")))
 
     def on_port_health(self, ev):
         key = (ev.get("dpid"), ev.get("port_no"))

@@ -56,3 +56,8 @@ db-data/
 db-pkgs/
 web-pkgs/
 README.backup.md
+
+# Kökteki elle alınmış büyük Controller/olay dökümleri (GitHub 100 MB sınırı)
+/_controller_events.txt
+/_state_after.json
+/_up.txt

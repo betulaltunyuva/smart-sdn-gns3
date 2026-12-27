@@ -377,7 +377,7 @@ class DatasetCollector(object):
         except Exception:
             self._note_error()
             self.logger.exception("[DATASET] kayıt hatası")
-    # Dosyaya kaydeder
+    # Dosyaya kaydeder. DatasetCollector, Monitoring Agent tarafından yayınlanan PORT_METRICS olayına abone olmaktadır.
     def _record(self, m):
         now = self._clock()
         row = self.build_row(m, now)
