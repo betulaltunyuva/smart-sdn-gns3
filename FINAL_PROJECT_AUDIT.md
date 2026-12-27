@@ -1,15 +1,15 @@
 # Smart SDN – Teslim Öncesi Proje Denetimi
 
-**Tarih:** 27 Aralık 2026 · **Dal:** `main` (yerel uç `51fa4ea` + commit edilmemiş çalışmalar)
-**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. GNS3, Controller, Docker ve ağ başlatılmadı veya değiştirilmedi. `main` değiştirilmedi; çalışma `final-project-review` dalına aktarıldı.
+**Tarih:** 27 Aralık 2026 (kampüs entegrasyonu sonrası güncellendi) · **Denetim başlangıcı:** yerel `main` `51fa4ea` + commit edilmemiş çalışmalar
+**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. Ağ üzerindeki işlemleri ve canlı deneyleri operatör elle yaptı; denetim tarafı yalnızca kayıtları okudu. Çalışma `final-project-review` dalında toplandı.
 
 ## 1. Sonuç
 
-**Yazılım, rapor yazımına geçilebilecek durumdadır; çalışmayı engelleyen (P0) bir yazılım hatası bulunmadı.** Teslimden önce kalan depo işi, `final-project-review` dalının incelenip `main` ile birleştirilmesidir (§3).
+**Teknik geliştirme kapatıldı; rapor yazımına geçilebilir.** Teslimi engelleyen (P0) bir yazılım hatası bulunmadı. Teslim sürümü, `final-project-review` dalından pull request ile güncellenen GitHub `main` dalıdır.
 
 Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 
-1. Kampüs ağı ile SDN omurgası **birbirine bağlı değildir**.
+1. Kampüs ağı SDN omurgasına bağlandı, ancak kampüs failover'ı **tek deneyle** doğrulandı ve iki bağlantı kablosu yedeksizdir.
 2. Recovery'nin paket kaybını azalttığı **ölçülmemiştir**.
 3. Yapay zekâ bileşeni yalnızca gözlemcidir (SHADOW) ve canlı kanıtı küçüktür.
 
@@ -23,7 +23,7 @@ Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 | 4 | NetworkX topolojisi | Tamam | Sınır: iki anahtar arasında tek bağlantı temsil edilir |
 | 5 | LLDP ve sahte kopma koruması | Tamam, kapsamı sınırlı | Duraksama kaynaklı silmeleri kapsar; LLDP akışının kesilmesini kapsamaz (§6) |
 | 6 | Failover / failback | Tamam | 27 Aralık canlı oturumu: 4/4 tam döngü (3 planlı + 1 ek), `LINK_DOWN → PATH_ACTIVE` 4,8–6,7 ms |
-| 7 | Kampüs ağı – SDN entegrasyonu | **Tamamlanmadı** | `.gns3` dosyasında iki ayrı parça: 10 düğümlü SDN, 20 düğümlü kampüs (ayrıca bağlantısız `TEST-PC`) |
+| 7 | Kampüs ağı – SDN entegrasyonu | Tamam, kanıt sınırlı | Kablolar, trafik ve tek failover/failback canlı doğrulandı ([sonuçlar](deneyler/kampus_entegrasyon/README.md)) |
 | 8 | Streamlit dashboard | Tamam | İki görünüm de başsız çalıştırıldı, istisna yok; Controller kapalıyken "OFFLINE / son bilinen durum" gösteriyor |
 | 9 | Veri toplama ve etiketleme | Tamam | Operatör işareti olmayan arıza pencereleri reddediliyor |
 | 10 | Veri seti (579 gözlem, 49 özellik) | Tamam, **aday** | Kopya yok; 37 bağımsız grup |
@@ -32,24 +32,26 @@ Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 | 13 | Canlı özellik – model uyumu | Tamam | 579/579 pencere, 28.371 değerde 0 uyuşmazlık |
 | 14 | Deney sonuçları | Kısmi | Karışık sonuçlar ve küçük örneklem (§7) |
 | 15 | Betikler, bağımlılıklar | Tamam | Tüm `.sh` dosyaları sözdizimi denetiminden geçti; sürümler README §11'e eklendi |
-| 16 | GitHub – yerel | **Birleştirme bekliyor** | Son commit'lerin içeriği aynı, geçmişleri farklı (§3) |
+| 16 | GitHub | Teslim sürümü `main` | Yerel `main` geçmişi farklıdır; ondan push yapılmamalı (§3) |
 
 ## 3. Eksiklikler
 
 ### P0 – Teslimi engelleyen
-Yazılım hatası yok. Depo GitHub üzerinden teslim edilecekse aşağıdaki ilk madde fiilen P0'dır.
+Yok.
 
 ### P1 – Teslimden önce düzeltilmeli
 
 | Konu | Durum |
 |---|---|
-| **GitHub'da eksik çalışma.** `dashboard/app.py`, git'te olmayan `ai_panel.py` ve `ai_reader.py` dosyalarını kullanıyordu. Dosyalar `app.py` ile birlikte `final-project-review` dalına eklendi. | Dalda hazır; birleştirme sizde |
+| **GitHub'da eksik çalışma.** `dashboard/app.py`, git'te olmayan `ai_panel.py` ve `ai_reader.py` dosyalarını kullanıyordu. Dosyalar `app.py` ile birlikte `final-project-review` dalına eklendi. | Düzeltildi; `main`'e pull request ile aktarılır |
 | **Geçmiş ayrışması.** GitHub `main` = `593204a`, yerel `main` = `51fa4ea`. Ayrışan 35 commit'in içeriği, yazarı, tarihi ve konusu aynıdır; GitHub kopyasında yalnızca 21 `Co-Authored-By` satırı ve 9 commit imzası yoktur. GitHub geçmişi 8 Aralık'tan sonra yeniden yazılmıştır. Yerel `main`'den `git push` reddedilir. | Yeni dal `origin/main` üzerinden açıldığı için etkilenmez |
 | AI ajanında takılı kalan arıza bayrağı | Düzeltildi |
 | Temiz klonda 20 ML testinin başarısız olması | Düzeltildi |
 | Kökteki 321 MB'lık döküm dosyasının commit'e girme riski | Düzeltildi (`.gitignore`) |
 | README ve `SUNUM_SON_DURUM.md` içindeki eskimiş ifadeler | Düzeltildi |
-| Raporda kampüs–SDN ayrımının açıkça yazılması | **Raporda** |
+| Kampüs–SDN entegrasyonu | Tamamlandı (27 Aralık) |
+| Resume sonrası, LLDP bağlantıyı yeniden görene kadar oluşan kısa L2 döngüsü | Düzeltildi (§4) |
+| Dashboard'un AI panelinde eski kaydı göstermesi | Düzeltildi (§4) |
 
 ### P2 – Akademik değerlendirmeyi güçlendirir
 - Recovery açık/kapalı karşılaştırması. Controller'da Recovery'yi kapatan bir ayar olmadığından kod değişikliği gerektirir.
@@ -59,7 +61,7 @@ Yazılım hatası yok. Depo GitHub üzerinden teslim edilecekse aşağıdaki ilk
 - `start_ai_agent.sh` varsayılanı depoda bulunmayan RF modelidir; CatBoost için `--model-kind catboost_v4` gerekir (README §12'ye yazıldı, davranış değiştirilmedi).
 
 ### P3 – Gelecek çalışma (kapsam dışı)
-Kampüs–SDN entegrasyonu, Aşama 11 güvenlik senaryoları, yeni model/ajan (TCN, GAT), AI ajanının aktif moda alınması, başka topolojiler, paralel bağlantı desteği, NORMAL veri genişletmesi.
+Yedekli kampüs bağlantıları, kampüs trafiğiyle model eğitimi, Aşama 11 güvenlik senaryoları, yeni model/ajan (TCN, GAT), AI ajanının aktif moda alınması, başka topolojiler, paralel bağlantı desteği, NORMAL veri genişletmesi.
 
 ## 4. Yapılan düzeltmeler
 
@@ -69,6 +71,10 @@ Kampüs–SDN entegrasyonu, Aşama 11 güvenlik senaryoları, yeni model/ajan (T
 | `ml/tests/test_anomaly_agent.py` | Bu hata için 2 yeni test; ham kayıt yoksa atlama |
 | `ml/tests/test_ai_bridge.py`, `test_anomaly_integration.py`, `test_streaming_v4_features.py` | Git dışı dosya yoksa nedeni yazılı atlama; `ml/.venv` yoksa geçerli yorumlayıcı |
 | `.gitignore` | Kökteki üç döküm dosyası (dosyalar silinmedi) |
+| `controller/sdn_controller.py` | Daha önce omurga bağlantısı olarak görülmüş port, LLDP yeniden görene kadar yayın trafiğine kapalı (Resume sonrası döngü önlemi) |
+| `tests/test_campus_integration_offline.py` | Kampüs topolojisi için 4 yeni test: erişim, VLAN izolasyonu, failover/failback, döngü |
+| `start_dashboard.sh` | En son yazılan CatBoost tahmin kaydını seçer |
+| `gns3/` | Entegre topoloji (31 düğüm, 33 bağlantı) |
 | `README.md`, `SUNUM_SON_DURUM.md` | Test sayıları, sürümler, CatBoost başlatma, LLDP kök nedeni, veri dosyasının konumu |
 
 **Arıza bayrağı hatası.** AI ajanı ayrı süreçtir. Controller arıza sürerken yeniden başlarsa yeni süreç eski arızayı bilmez ve "port sağlıklı" olayı yayınlamaz; ajandaki `rule_confirmed_failure` sürekli `True` kalıyordu. Hata yalıtılmış olarak yeniden üretildi, düzeltme sonrası kayboldu.
@@ -130,12 +136,13 @@ Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş v
 
 1. **Aşama 8:** 12 deneyin 6'sı başarılı, 6'sı başarısız. Arızasız `normal_t3` deneyinde %64 kayıp var ve nedeni bilinmiyor. Bu sonuçlar raporda gizlenmemelidir.
 2. **Kurtarma faydası:** Recovery'siz karşı deney ve paket yakalama yok; nedensel iddia kurulamaz.
-3. **Kesinti süresi:** Milisaniyelik değerler Controller iç süresidir. Kullanıcının gördüğü kesinti, LLDP zaman aşımı nedeniyle yaklaşık 10–15 sn'dir (≈12 ping).
+3. **Kesinti süresi:** Milisaniyelik değerler Controller iç süresidir. Kullanıcının gördüğü kesinti, LLDP zaman aşımı nedeniyle yaklaşık 10–15 sn'dir (11–14 ping).
 4. **Örneklem:** Etkin örnek 579 değil 37 gruptur. NORMAL yalnız 5 gruptan gelir ve 6–7 Aralık'ta hiç NORMAL yoktur.
 5. **LOAD–CONGESTION ayrımı** paket boyutuna dayanıyor: tüm özelliklerle dört sınıf BA 0,957, paket boyutu çıkarılınca 0,872. Başka trafik üreticileriyle sınanmadı.
 6. **Yük altında FAILURE:** Veri setinde tek deney var; 7 pencere LOAD sanıldı. Sonraki v5 deneyleri karantinadadır ve sonuç olarak kullanılamaz. Yeni deney yapılmadı; gelecek çalışmadır.
 7. **Canlı AI testi:** Sınıf başına 1 deney; 47 pencerede 35 doğru, 0 yanlış, 12 UNKNOWN. "%100 doğruluk" yazılmamalı; kapsama (%74,5) birlikte verilmelidir.
-8. **Genellenebilirlik:** Tek topoloji, sanal laboratuvar, elle uygulanan arızalar.
+8. **Kampüs trafiğinde AI:** Arızada 10 pencerenin 9'u `FAILURE`; ancak arızasız kampüs ping'inde 7 pencerenin 7'si `UNKNOWN`. Model bu trafikle eğitilmedi.
+9. **Genellenebilirlik:** Tek topoloji, sanal laboratuvar, elle uygulanan arızalar.
 
 ## 8. Son canlı oturum (27 Aralık 2026)
 
@@ -146,6 +153,7 @@ Ayrıntı, tablolar, grafikler ve ham kanıt: [`deneyler/son_canli_dogrulama_202
 | OVS adı ↔ DPID | Doğrulandı; dört bağlantı port numarasına kadar eşleşti |
 | Failover / failback, 3 planlı tekrar | 3/3 başarılı; algılama ort. 12,2 sn, `PATH_ACTIVE` 5,5 ms, 12/150 ping kaybı |
 | Arıza sürerken Controller'ı yeniden başlatma | **Gerçekleşmedi**; Controller yeniden başlamadı. Kayıt ek failover tekrarı olarak kullanılır |
+| Kampüs failover / failback, 1 deney | Başarılı; algılama 14,5 sn, `PATH_ACTIVE` 50,6 ms, 14/150 ping kaybı ([ayrıntı](deneyler/kampus_entegrasyon/README.md)) |
 | Yük altında FAILURE | Yapılmadı; gelecek çalışma |
 
 Canlı deneyler kapatıldı.
@@ -156,15 +164,14 @@ Canlı deneyler kapatıldı.
 |---|---|
 | Yazılım | Teslim edilebilir |
 | Offline doğrulama ve ML sonuçları | Teslim edilebilir, yeniden üretilebilir |
-| Canlı kanıt | Raporlanabilir; tek bağlantı, 4 döngü, düşük trafik |
-| GitHub deposu | `final-project-review` dalı incelemeye hazır; `main` ile **birleştirilmedi** |
+| Canlı kanıt | Raporlanabilir; tek bağlantı, 4 + 1 (kampüs) döngü, düşük trafik |
+| GitHub deposu | Teslim sürümü `main` |
 | Akademik rapor | Yazıma başlanabilir |
 
-## 10. Yapılacaklar (öncelik sırasıyla)
+## 10. Kalan işler
 
-1. **İnceleme:** GitHub'daki `final-project-review` dalını gözden geçirin. Çalışma klasöründe `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
-2. **`main`:** GitHub'da dalı pull request ile birleştirin. Yerel `main`'i force-push etmeyin.
-3. **Rapor dili:** Kampüs–SDN ayrımı, SHADOW modu, 37 grup, güven aralığı ve Aşama 8 başarısızlıkları açıkça yazılmalı.
-4. **Gelecek çalışmalar bölümü:** Yük altında FAILURE, Controller yeniden başlatmanın canlı testi, Recovery açık/kapalı karşılaştırması.
+1. **Bitirme raporu:** Sayılar ve sınırlılıklar [`AKADEMIK_RAPOR_SONUCLARI.md`](AKADEMIK_RAPOR_SONUCLARI.md) dosyasından alınmalı.
+2. **Yerel klasör:** Yerel `main` GitHub'dakinden farklı bir geçmişe sahiptir; ondan push yapmayın, force-push kullanmayın. `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
+3. **Yedek:** Ham kayıtlar yalnızca yereldedir; yedekleri teslim sonrasına kadar saklayın.
 
-Bunların dışında yeni özellik, model veya ajan geliştirilmemelidir.
+Yeni özellik, model, ajan veya deney eklenmeyecektir.
