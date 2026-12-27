@@ -16,7 +16,7 @@ GNS3 üzerinde (4 Open vSwitch + 2 Alpine host, OpenFlow 1.3) çalışan, OS-Ken
 Ek: CatBoost AI Agent ayrı bir süreçtir (SHADOW). LLDP duraksama koruması (`utils/link_stall_guard.py`) Controller içinde çalışır.
 
 ## 3. Veri seti (ADAY, FINAL değil)
-`datasets/stage10_ag_duzeyi_v4_batch4_ozellikli_aday.csv` — 579 gözlem (5 sn pencere), 42 deney kimliği, 37 bağımsız grup, 6 gün. Dosya yerelde; depoda raporları ve grup haritası kayıtlı (`ml/results/v4_models/dataset_info.json`).
+`datasets/stage10_ag_duzeyi_v4_batch4_ozellikli_aday.csv` — 579 gözlem (5 sn pencere), 42 deney kimliği, 37 bağımsız grup, 6 gün. Dosya, grup haritası ve raporlarıyla birlikte depodadır (özet: `ml/results/v4_models/dataset_info.json`).
 
 | Sınıf | Gözlem | Bağımsız grup |
 |---|---|---|
@@ -78,4 +78,4 @@ Bkz. `SUNUM_DOSYALARI.md`.
 6. Arıza algılama gecikmesi ≈10–15 sn (OS-Ken LLDP zaman aşımı); ≈12 ping kaybı. Koruma yalnızca duraksama sonrası ≤4 sn ek gecikme getirir.
 7. Duraksamanın nedeni (VM donması mı, CPU açlığı mı) kanıtlanmadı; koruma 1 yapay (SIGSTOP) ve 1 doğal duraksamada doğrulandı. Koruma sonrası uzun FAILURE deneyi tekrarlanmadı.
 8. AI Agent yalnızca SHADOW; otomatik müdahale yok.
-9. Depoya yüklenmeyenler (yerelde): ham deney günlükleri, karantina verileri, aday veri seti CSV'si ve `ml/` altındaki bazı analiz betikleri.
+9. Depoya yüklenmeyenler (yerelde): ham deney günlükleri, karantina verileri, önceki aday CSV'ler ve `ml/` altındaki bazı analiz betikleri.

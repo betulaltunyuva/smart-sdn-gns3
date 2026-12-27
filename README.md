@@ -307,6 +307,9 @@ Arayüzdeki süreler Controller olay zamanlarını temsil eder. OVS'de kurtarma 
 - GNS3 2.2.x; Docker, Open vSwitch destekli GNS3 image'ları, VPCS.
 - Python 3, OS-Ken, NetworkX.
 - Dashboard için Streamlit, Plotly, pandas ([`dashboard/requirements.txt`](dashboard/requirements.txt)).
+- AI Agent (isteğe bağlı, ayrı sanal ortam): [`ml/requirements.txt`](ml/requirements.txt).
+
+Geliştirme makinesinde kullanılan sürümler: Python 3.10.12; Controller için Ubuntu paketleri `python3-os-ken` 2.3.1, `python3-eventlet` 0.30.2, `python3-networkx` 2.4; dashboard için Streamlit 1.65.0, Plotly 7.1.0, pandas 2.3.3.
 
 GNS3 image/container kurulumları, sistem servisleri ve kalıcı runtime verileri repo içeriğinden bağımsızdır. Başka bir bilgisayarda çalıştırmak için aynı ortamın hazırlanması gerekir; bu belgede tüm bu bağımlılıkların kesin sürümleri doğrulanmamıştır.
 
@@ -350,7 +353,17 @@ python3 -m venv .venv
 ./start_dashboard.sh
 ```
 
-### 5. Test trafiği oluştur
+### 5. (İsteğe bağlı) CatBoost AI Agent'ı SHADOW modunda başlat
+
+```bash
+python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements.txt
+SDN_AI_AGENT=shadow ./start_sdn.sh                 # Controller köprüsü açık
+./start_ai_agent.sh --model-kind catboost_v4       # ayrı terminal
+```
+
+`--model-kind` verilmezse eski RF modeli (`rf`) seçilir; bu model depoda yoktur ve dashboard'daki AI paneli CatBoost kaydını (`logs/ai_predictions_v4.jsonl`) okur.
+
+### 6. Test trafiği oluştur
 
 PC1 VPCS konsolundan:
 
@@ -415,28 +428,19 @@ smart-sdn-gns3/
 
 ## 14. Test ve doğrulama
 
-Offline testler GNS3'e dokunmaz. Aşağıdaki sonuçlar 24 Kasım 2026'da çalıştırılmıştır.
+Offline testler GNS3'e dokunmaz. Aşağıdaki sonuçlar 27 Aralık 2026'da çalıştırılmıştır.
 
 ```bash
-PYTHONPATH=. python3 tests/test_failure_agent_offline.py
-PYTHONPATH=. python3 tests/test_routing_agent_offline.py
-PYTHONPATH=. python3 tests/test_recovery_agent_offline.py
-PYTHONPATH=. python3 tests/test_runtime_state_offline.py
-python3 -m unittest discover -s deneyler/tests
-PYTHONPATH=. python3 -m unittest tests.test_dataset_collector_offline
-# veya hepsi birlikte:
-python3 -m pytest -q tests/ deneyler/tests/
+python3 -m pytest -q tests deneyler/tests        # Controller, ajanlar, kayıt altyapısı, dashboard okuyucu
+ml/.venv/bin/python -m pytest -q ml/tests        # model, özellik üretimi, AI Agent (SHADOW)
 ```
 
-| Test dosyası | Test sayısı | Sonuç |
-|:--|--:|:--|
-| `tests/test_failure_agent_offline.py` | 7 | OK |
-| `tests/test_routing_agent_offline.py` | 11 | OK |
-| `tests/test_recovery_agent_offline.py` | 17 | OK |
-| `tests/test_runtime_state_offline.py` | 6 | OK |
-| `tests/test_dataset_collector_offline.py` | 22 | OK |
-| `deneyler/tests/test_ping_analyzer.py` | 27 | OK |
-| **Toplam** | **90** | **OK** (`pytest`: 90 passed, 2 bağımlılık uyarısı) |
+| Test grubu | Sonuç (geliştirme makinesi) | Sonuç (temiz klon) |
+|:--|:--|:--|
+| `tests` + `deneyler/tests` | 323 geçti | 323 geçti |
+| `ml/tests` | 89 geçti | 64 geçti, 25 atlandı |
+
+Temiz klonda atlanan testler, depoda tutulmayan dosyalara (RF `.joblib` modeli, ham port kayıtları, eski aday CSV) ihtiyaç duyar; atlama nedeni `-rs` ile görülür.
 
 Offline test başarısı, gerçek ağdaki performansı veya tüm GNS3 senaryolarını doğrulamaz; canlı sonuçlar için [Aşama 8](#16-aşama-8-performans-deneyleri) bölümüne bakınız.
 
@@ -823,7 +827,7 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - Oturum `v4live_20261207T200520Z`, sınıf başına 1 deney (NORMAL/LOAD/CONGESTION/FAILURE); yalnız çevrimdışı analiz, yeni deney/eğitim/veri değişikliği yok.
 - **Etiketli 47 pencerede 35 doğru, 0 yanlış sınıf, 12 UNKNOWN** (11 unavailable + 1 düşük güven): katı doğruluk %74,5, cevap verildiğinde 35/35. LOAD 10/10, CONGESTION 10/10, FAILURE 4/4, NORMAL 11/23.
 - FAILURE: ilk kayıp pingten ≈7 sn sonra FAILURE (Controller `LINK_DOWN`'dan ≈4,5 sn önce), arıza öncesi FAILURE yok; `PATH_ACTIVE` ve `FAILBACK_COMPLETE` gerçekleşti; 150 pingin 12'si (ardışık) kayıp, PATH_ACTIVE sonrası kayıp 0; kararlı NORMAL ≈20 sn sonra. Recovery'nin kaybı azalttığı karşı deneyle **ölçülmedi**.
-- UNKNOWN nedeni: oturumda 3 yerde 5 sn'lik pencere hiç üretilmedi (neden kanıtlanamadı) → 30 sn geçmiş boşluğu. NORMAL/LOAD deneylerinde planlanmamış `LINK_DOWN` (28 ms; 4 bağlantı 0,87 sn).
+- UNKNOWN nedeni: oturumda 3 yerde 5 sn'lik pencere hiç üretilmedi (neden §19.18'de bulundu: VM/ana makine duraksaması) → 30 sn geçmiş boşluğu. NORMAL/LOAD deneylerinde planlanmamış `LINK_DOWN` (28 ms; 4 bağlantı 0,87 sn).
 - Sınırlar: tek deney/sınıf, yük altında FAILURE sınanmadı, paket boyutu bağımlılığı çözülmedi, LOAD işaretleri sonradan girildi.
 - Rapor: `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`; analiz `ml/live_v4_analysis.py`; grafikler `ml/results/v4_presentation/live_tests/`.
 
@@ -835,7 +839,7 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 
 ## 20. Bilinen sorunlar ve sınırlamalar
 
-- **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir; kök neden doğrulanmamıştır.
+- **LLDP topoloji kararsızlığı.** Controller günlüğünde ve üç state kopyasında (`baglanti_kopmasi_t2`, `failback_t1`, `otomatik_kurtarma_t1`) topolojinin `edge_count=4`'ten 0'a düştüğü görülmüştür. `edge_count=0` iken Routing Agent yol bulamaz (`NO_ALTERNATIVE_PATH`). Controller yeniden başlatıldığında topoloji yeniden keşfedilebilmiştir. İncelenen sonraki olayların bir bölümünde neden, süreç/VM duraksaması ile OS-Ken'in 10 sn LLDP zaman aşımıdır; buna karşı `utils/link_stall_guard.py` eklendi. LLDP akışının Controller çalışırken tümüyle kesildiği olayların (ör. `v5_fail_load_t1`) tetikleyicisi bilinmiyor ve koruma bunları kapsamaz.
 - **Normal ağda paket kaybı.** Arıza olmadan %2, %2 ve %64 kayıp ölçülmüştür; nedeni state kopyası olmadığından doğrulanamamıştır.
 - **GNS3 `Operation timeout` hatası** geliştirici tarafından zaman zaman gözlemlenmiştir; depodaki kayıtlarda bulunmadığından doğrulanamamıştır.
 - **Yüksek gecikme sıçramaları.** Ping RTT'lerinde 100 ms üzeri değerler (12 deneyin 10'unda) görülür; kaynağı belirlenmemiştir.
@@ -845,15 +849,15 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - **Koşullu kurtarma.** Alternatif yol veya bilinen host trafiği yoksa recovery uygulanmaz.
 - **Deney sınırları.** n = 3, tek arıza noktası, tek ICMP akışı, elle uygulanan Suspend/Resume, zaman damgasız ping kaydı, pcap yok.
 - **Laboratuvar ortamı.** GNS3/Docker/VirtualBox sonuçları üretim ortamı için garanti değildir.
-- **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Model başarısı bu veriyle henüz ölçülmemiştir.
-- **Yapay zekâ bileşeni yalnızca SHADOW (gözlemci) modundadır** ve kontrol kararı vermez; canlı doğrulama dört senaryoda tek denemedir (§19.12). Bu sayılar model doğruluğu değildir; çevrimdışı skorlar için §19.8–19.9'daki sızıntı/genelleme uyarıları geçerlidir.
+- **Veri seti dengesizliği ve FAILURE ayrılabilirliği (Aşama 9 v3).** Güncel veri setinde NORMAL %63,5, FAILURE %8,2'dir; FAILURE satırlarının çoğunda port durumu özellikleri 0'dır (bkz. §19.7). Sonraki v4 aday veri setinin (579 gözlem, 37 grup) grup bazlı sonuçları `ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md` dosyasındadır.
+- **Yapay zekâ bileşeni yalnızca SHADOW (gözlemci) modundadır** ve kontrol kararı vermez; canlı doğrulama dört senaryoda tek denemedir (RF §19.12, CatBoost §19.17). Bu sayılar model doğruluğu değildir; çevrimdışı skorlar için §19.8–19.9'daki sızıntı/genelleme uyarıları geçerlidir.
 - **Canlı testte kök nedeni bilinmeyen 4-bağlantılı sahte LINK_FAILURE** (CONGESTION kurulumu sırasında, tahmini) ve AI tahmin akışında ~15 sn boşluk gözlendi (§19.12).
 
 ## 21. Gelecek geliştirmeler
 
 - Pcap ile zaman damgalı ölçüm ve uçtan uca kesinti süresinin doğrudan ölçülmesi.
 - Deney sırasında OVS akış tablosu ve state kaydı alınması; Suspend/Resume anının kaydedilmesi.
-- LLDP kararsızlığının kök neden analizi ve fiziksel kopukluktan ayrıştırılması.
+- LLDP akışının duraksama olmadan kesildiği olayların kök neden analizi.
 - Daha fazla tekrar (en az 10), kontrollü başlangıç durumu ve istatistiksel karşılaştırma; Recovery Agent'sız taban çizgisiyle kıyas.
 - Anahtar arızası, farklı bağlantılar ve TCP/UDP yükü senaryoları.
 - Aşama 9'u tamamlama: `latency_ms` / `e2e_loss_percent` alanlarının zaman damgalı ping/iperf kaydından doldurulması, sınıf başına bağımsız tekrar deneyleri, daha yüksek yük içeren LOAD deneyi.
@@ -869,4 +873,4 @@ AI ajanı ayrı süreçte SHADOW modunda gerçek ağa bağlandı (19:34–19:50 
 - **Depo:** <https://github.com/betulaltunyuva/smart-sdn-gns3>
 - **Proje türü:** Bitirme projesi, GNS3 laboratuvar uygulaması.
 - **Haftalık gelişme kayıtları:** [`HAFTALIK_GELISME.md`](HAFTALIK_GELISME.md)
-- **Güncel doküman tarihi:** 1 Aralık 2026 (Aşama 9 v3 veri seti, bölüm 19.7)
+- **Güncel doküman tarihi:** 27 Aralık 2026 (teslim öncesi denetim: [`FINAL_PROJECT_AUDIT.md`](FINAL_PROJECT_AUDIT.md))

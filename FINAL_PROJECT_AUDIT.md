@@ -1,0 +1,153 @@
+# Smart SDN – Teslim Öncesi Proje Denetimi
+
+**Tarih:** 27 Aralık 2026 · **Dal:** `main` (yerel uç `51fa4ea` + commit edilmemiş çalışmalar)
+**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. GNS3, Controller, Docker ve ağ başlatılmadı veya değiştirilmedi. Push yapılmadı, `main` değiştirilmedi; çalışma `final-project-review` dalına aktarıldı.
+
+## 1. Sonuç
+
+**Yazılım, rapor yazımına geçilebilecek durumdadır; çalışmayı engelleyen (P0) bir yazılım hatası bulunmadı.** Teslimden önce kalan depo işi, `final-project-review` dalının incelenip GitHub'a gönderilmesidir (§3).
+
+Raporun iddiaları üç noktada sınırlı tutulmalıdır:
+
+1. Kampüs ağı ile SDN omurgası **birbirine bağlı değildir**.
+2. Recovery'nin paket kaybını azalttığı **ölçülmemiştir**.
+3. Yapay zekâ bileşeni yalnızca gözlemcidir (SHADOW) ve canlı kanıtı küçüktür.
+
+## 2. Bileşenlerin durumu
+
+| # | Bileşen | Durum | Dayanak / not |
+|--:|---|---|---|
+| 1 | SDN Controller, OpenFlow 1.3 | Tamam | Offline testler; canlı oturum günlükleri |
+| 2 | Monitoring, Failure, Routing, Recovery ajanları | Tamam | Offline testler; canlı `LINK_FAILURE → PATH_ACTIVE → FAILBACK_COMPLETE` kayıtları |
+| 3 | EventBus | Tamam | Senkron, sıralı; abone hatası diğerlerini durdurmaz |
+| 4 | NetworkX topolojisi | Tamam | Sınır: iki anahtar arasında tek bağlantı temsil edilir |
+| 5 | LLDP ve sahte kopma koruması | Tamam, kapsamı sınırlı | Duraksama kaynaklı silmeleri kapsar; LLDP akışının kesilmesini kapsamaz (§6) |
+| 6 | Failover / failback | Tamam | Son kayıt 24 Aralık: iki tam döngü, Controller içi 7,4 ve 27,5 ms |
+| 7 | Kampüs ağı – SDN entegrasyonu | **Tamamlanmadı** | `.gns3` dosyasında iki ayrı parça: 10 düğümlü SDN, 20 düğümlü kampüs (ayrıca bağlantısız `TEST-PC`) |
+| 8 | Streamlit dashboard | Tamam | İki görünüm de başsız çalıştırıldı, istisna yok; Controller kapalıyken "OFFLINE / son bilinen durum" gösteriyor |
+| 9 | Veri toplama ve etiketleme | Tamam | Operatör işareti olmayan arıza pencereleri reddediliyor |
+| 10 | Veri seti (579 gözlem, 49 özellik) | Tamam, **aday** | Kopya yok; 37 bağımsız grup |
+| 11 | RF / XGBoost / CatBoost | Tamam | Metrikler yeniden üretildi (§5) |
+| 12 | CatBoost SHADOW ajanı | Tamam | Ayrı süreç, geri kanal yok; bir hata düzeltildi (§4) |
+| 13 | Canlı özellik – model uyumu | Tamam | 579/579 pencere, 28.371 değerde 0 uyuşmazlık |
+| 14 | Deney sonuçları | Kısmi | Karışık sonuçlar ve küçük örneklem (§7) |
+| 15 | Betikler, bağımlılıklar | Tamam | Tüm `.sh` dosyaları sözdizimi denetiminden geçti; sürümler README §11'e eklendi |
+| 16 | GitHub – yerel | **Push bekliyor** | Son commit'lerin içeriği aynı, geçmişleri farklı (§3) |
+
+## 3. Eksiklikler
+
+### P0 – Teslimi engelleyen
+Yazılım hatası yok. Depo GitHub üzerinden teslim edilecekse aşağıdaki ilk madde fiilen P0'dır.
+
+### P1 – Teslimden önce düzeltilmeli
+
+| Konu | Durum |
+|---|---|
+| **GitHub'da eksik çalışma.** `dashboard/app.py`, git'te olmayan `ai_panel.py` ve `ai_reader.py` dosyalarını kullanıyordu. Dosyalar `app.py` ile birlikte `final-project-review` dalına eklendi. | Dalda hazır; **push sizde** |
+| **Geçmiş ayrışması.** GitHub `main` = `593204a`, yerel `main` = `51fa4ea`. Ayrışan 35 commit'in içeriği, yazarı, tarihi ve konusu aynıdır; GitHub kopyasında yalnızca 21 `Co-Authored-By` satırı ve 9 commit imzası yoktur. GitHub geçmişi 8 Aralık'tan sonra yeniden yazılmıştır. Yerel `main`'den `git push` reddedilir. | Yeni dal `origin/main` üzerinden açıldığı için etkilenmez |
+| AI ajanında takılı kalan arıza bayrağı | Düzeltildi |
+| Temiz klonda 20 ML testinin başarısız olması | Düzeltildi |
+| Kökteki 321 MB'lık döküm dosyasının commit'e girme riski | Düzeltildi (`.gitignore`) |
+| README ve `SUNUM_SON_DURUM.md` içindeki eskimiş ifadeler | Düzeltildi |
+| Raporda kampüs–SDN ayrımının açıkça yazılması | **Raporda** |
+
+### P2 – Akademik değerlendirmeyi güçlendirir
+- Recovery açık/kapalı karşılaştırması.
+- Yük altında, operatör işaretleri tam FAILURE tekrarları.
+- OVS adı ↔ DPID eşlemesinin ağdan okunarak doğrulanması (`deneyler/OVS_DPID_ESLESTIRME_NOTU.md`).
+- `catboost_v4.shadow.json` okunamazsa eşik uyarı vermeden 0,9 yerine 0,6 oluyor. Dosya depoda olduğu için şu an etkisi yok.
+- `start_ai_agent.sh` varsayılanı depoda bulunmayan RF modelidir; CatBoost için `--model-kind catboost_v4` gerekir (README §12'ye yazıldı, davranış değiştirilmedi).
+
+### P3 – Gelecek çalışma (kapsam dışı)
+Kampüs–SDN entegrasyonu, Aşama 11 güvenlik senaryoları, yeni model/ajan (TCN, GAT), AI ajanının aktif moda alınması, başka topolojiler, paralel bağlantı desteği, NORMAL veri genişletmesi.
+
+## 4. Yapılan düzeltmeler
+
+| Dosya | Değişiklik |
+|---|---|
+| `agents/anomaly_agent.py` | `LINK_UP` gelince bağlantının iki ucundaki portların arıza kaydı da temizleniyor |
+| `ml/tests/test_anomaly_agent.py` | Bu hata için 2 yeni test; ham kayıt yoksa atlama |
+| `ml/tests/test_ai_bridge.py`, `test_anomaly_integration.py`, `test_streaming_v4_features.py` | Git dışı dosya yoksa nedeni yazılı atlama; `ml/.venv` yoksa geçerli yorumlayıcı |
+| `.gitignore` | Kökteki üç döküm dosyası (dosyalar silinmedi) |
+| `README.md`, `SUNUM_SON_DURUM.md` | Test sayıları, sürümler, CatBoost başlatma, LLDP kök nedeni, veri dosyasının konumu |
+
+**Arıza bayrağı hatası.** AI ajanı ayrı süreçtir. Controller arıza sürerken yeniden başlarsa yeni süreç eski arızayı bilmez ve "port sağlıklı" olayı yayınlamaz; ajandaki `rule_confirmed_failure` sürekli `True` kalıyordu. Hata yalıtılmış olarak yeniden üretildi, düzeltme sonrası kayboldu.
+
+- 24 Aralık kaydında bayrak 10:52:15 UTC'den kayıt sonuna kadar `True`. O günün 507 model/kural uyuşmazlığı bununla uyumludur ve **model hatası olarak raporlanmamalıdır**.
+- Model girdileri, tahminler, olasılıklar ve ağ kontrolü etkilenmedi. Raporlanan 7 Aralık sonuçları model tahminlerine dayanır.
+- Düzeltme canlı ağda henüz denenmedi.
+
+Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş ve aynı dala aktarılmıştır.
+
+## 5. Test ve doğrulama sonuçları
+
+| Kontrol | Sonuç |
+|---|---|
+| `tests` + `deneyler/tests` | 323 geçti |
+| `ml/tests` | 89 geçti (düzeltme öncesi 87) |
+| Yalnızca depodaki dosyalarla (temiz ağaç) | 323 geçti; ML 64 geçti, 25 atlandı, 0 başarısız (önce 20 başarısız) |
+| Veri sızıntısı | Hiçbir grup aynı anda eğitim ve testte değil; tekrar eden özellik satırı yok |
+| Özellik ve sınıf sırası | Veri seti, model ve meta dosyasında aynı |
+| CatBoost yeniden eğitim | LOGO tahminleri ve dağıtılan modelle fark 0,0 |
+| Canlı özellik üreticisi | 579/579 pencere eşleşti, 0 uyuşmazlık |
+
+**Yeniden hesaplanan metrikler (Balanced Accuracy / Macro F1):**
+
+| Model | Leave-One-Group-Out | Leave-One-Day-Out |
+|---|---|---|
+| CatBoost | 0,959 / 0,965 | 0,965 / 0,971 |
+| XGBoost | 0,950 / 0,953 | 0,960 / 0,962 |
+| Random Forest | 0,955 / 0,962 | hesaplanmadı |
+
+- CatBoost LOGO için grup bootstrap %95 güven aralığı: **0,907–0,997**. Raporda nokta değerle birlikte verilmelidir.
+- Modeller arasındaki fark anlamlı değildir; "CatBoost üstündür" yazılmamalıdır.
+- LODO değeri eğitim satırlarının sırasına az da olsa duyarlıdır (CatBoost 0,963–0,965).
+- 0,9 eşiği, test grubu dışarıda bırakılarak seçildiğinde de benzer sonuç verdi: kapsama 0,90, cevaplanan pencerelerde BA 0,992.
+
+## 6. LLDP korumasının gerçek kapsamı
+
+8 Aralık 13:06'dan (yerel saat) sonraki günlüklerde 64 Controller duraksaması ve 149 bastırılmış bağlantı silme kaydı var. Bu, belgelerdeki "1 yapay + 1 doğal duraksama" ifadesinden daha geniş bir kullanım gösterir. Ancak bunlar kontrollü deney değildir; her birinde fiziksel arıza olmadığı ayrıca doğrulanmadı.
+
+**Açık konu:** 24 Aralık'ta iki oturumda dört bağlantı birden düştü ve anahtarlar bağlı kaldığı hâlde port trafiği, Controller yeniden başlatılana veya kayıt bitene kadar sıfır göründü. Benzer durum 7 Aralık'taki `v5_fail_load_t1` deneyinde de vardı. Nedeni (GNS3 bağlantılarının durması, elle kapatma veya LLDP gönderiminin kesilmesi) kayıtlardan belirlenemiyor. Koruma bu durumu gerçek arıza sayar; bu beklenen davranıştır.
+
+## 7. Akademik sınırlılıklar
+
+1. **Aşama 8:** 12 deneyin 6'sı başarılı, 6'sı başarısız. Arızasız `normal_t3` deneyinde %64 kayıp var ve nedeni bilinmiyor. Bu sonuçlar raporda gizlenmemelidir.
+2. **Kurtarma faydası:** Recovery'siz karşı deney ve paket yakalama yok; nedensel iddia kurulamaz.
+3. **Kesinti süresi:** Milisaniyelik değerler Controller iç süresidir. Kullanıcının gördüğü kesinti, LLDP zaman aşımı nedeniyle yaklaşık 10–15 sn'dir (≈12 ping).
+4. **Örneklem:** Etkin örnek 579 değil 37 gruptur. NORMAL yalnız 5 gruptan gelir ve 6–7 Aralık'ta hiç NORMAL yoktur.
+5. **LOAD–CONGESTION ayrımı** paket boyutuna dayanıyor: tüm özelliklerle dört sınıf BA 0,957, paket boyutu çıkarılınca 0,872. Başka trafik üreticileriyle sınanmadı.
+6. **Yük altında FAILURE:** Veri setinde tek deney var; 7 pencere LOAD sanıldı. Sonraki v5 deneyleri karantinadadır ve sonuç olarak kullanılamaz.
+7. **Canlı AI testi:** Sınıf başına 1 deney; 47 pencerede 35 doğru, 0 yanlış, 12 UNKNOWN. "%100 doğruluk" yazılmamalı; kapsama (%74,5) birlikte verilmelidir.
+8. **Genellenebilirlik:** Tek topoloji, sanal laboratuvar, elle uygulanan arızalar.
+
+## 8. Kalan canlı deneyler (elle yapılacak)
+
+| Öncelik | Deney | Amaç |
+|---|---|---|
+| Önerilir | Dört bağlantı kararlıyken bir failover/failback; arıza sürerken Controller'ı yeniden başlatıp bağlantıyı geri getirme | Arıza bayrağı düzeltmesinin canlı doğrulaması |
+| Önerilir | Aynı oturumda her OVS'nin `datapath_id` değerini okuma | Şekil ve tablolardaki OVS adları |
+| Güçlendirir | Recovery açık/kapalı, en az 3'er tekrar, zaman damgalı ping | Kurtarma faydası |
+| Güçlendirir | Yük altında FAILURE, 2–3 tekrar, Suspend/Resume işaretleriyle | En zayıf veri hücresi |
+
+Son ikisi yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınırlılıklar olduğu gibi belirtilir. `stage10_v5_deney_plani.md` içindeki 8 FAILURE + 6 çiftlik tam plan teslim için gerekli değildir.
+
+## 9. Teslim edilebilirlik
+
+| Alan | Değerlendirme |
+|---|---|
+| Yazılım | Teslim edilebilir |
+| Offline doğrulama ve ML sonuçları | Teslim edilebilir, yeniden üretilebilir |
+| Canlı kanıt | Sınırlı ama raporlanabilir |
+| GitHub deposu | **Push bekliyor** – `final-project-review` dalı yerelde hazır |
+| Akademik rapor | Yazıma başlanabilir |
+
+## 10. Yapılacaklar (öncelik sırasıyla)
+
+1. **Push:** `final-project-review` dalını inceleyip GitHub'a gönderin. Çalışma klasöründe `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
+2. **`main`:** GitHub'da dalı pull request ile birleştirin. Yerel `main`'i force-push etmeyin.
+3. **Rapor dili:** Kampüs–SDN ayrımı, SHADOW modu, 37 grup, güven aralığı ve Aşama 8 başarısızlıkları açıkça yazılmalı.
+4. **Kısa canlı oturum:** §8'deki ilk iki satır.
+5. **İsteğe bağlı:** Recovery açık/kapalı ve yük altında FAILURE deneyleri.
+
+Bunların dışında yeni özellik, model veya ajan geliştirilmemelidir.
