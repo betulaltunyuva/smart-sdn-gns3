@@ -1,0 +1,2 @@
+kesinti_sn,algilama_sn,path_active_ilk_ms,path_active_son_ms,mac_cifti,failback_sn,gonderilen,alinan,kayip,kayip_yuzde,kayip_ardisik,rtt_ort_ms,rtt_medyan_ms,rtt_maks_ms,ana_once_pps,ana_ariza_pps,ana_failback_pps,alt_once_pps,alt_ariza_pps,alt_failback_pps,ai_pencere,ai_FAILURE,ai_dusuk_guven,ai_veri_yok,ai_yanlis,ariza_oncesi_pencere,ariza_oncesi_UNKNOWN,duraksama_sayisi
+50,14.5,50.6,54.4,28,14.21,150,136,14,9.33,True,14.63,12.22,55.923,4.9,0.4,4.8,0.8,4.8,0.8,10,9,1,0,0,7,7,1

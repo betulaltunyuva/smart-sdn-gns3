@@ -1,0 +1,201 @@
+{
+ "oturum": "ent_20261227T180134Z",
+ "t_utc": "2026-12-27T18:12:41Z",
+ "baglantilar": [
+  [
+   "PC1 a0/p0",
+   "OpenvSwitch-1 a0/p0"
+  ],
+  [
+   "OpenvSwitch-1 a1/p0",
+   "OpenvSwitch-2 a0/p0"
+  ],
+  [
+   "OpenvSwitch-2 a1/p0",
+   "PC2 a0/p0"
+  ],
+  [
+   "AlpineLinux-1 a0/p0",
+   "OpenvSwitch-1 a2/p0"
+  ],
+  [
+   "AlpineLinux-2 a0/p0",
+   "OpenvSwitch-2 a2/p0"
+  ],
+  [
+   "OpenvSwitch-1 a5/p0",
+   "OpenvSwitch-3 a5/p0"
+  ],
+  [
+   "OpenvSwitch-3 a6/p0",
+   "OpenvSwitch-4 a5/p0"
+  ],
+  [
+   "OpenvSwitch-2 a5/p0",
+   "OpenvSwitch-4 a6/p0"
+  ],
+  [
+   "MGMT-SW a0/p0",
+   "NAT1 a0/p0"
+  ],
+  [
+   "MGMT-SW a0/p4",
+   "OpenvSwitch-3 a1/p0"
+  ],
+  [
+   "MGMT-SW a0/p1",
+   "OpenvSwitch-4 a1/p0"
+  ],
+  [
+   "OpenvSwitch-1 a3/p0",
+   "MGMT-SW a0/p2"
+  ],
+  [
+   "OpenvSwitch-2 a3/p0",
+   "MGMT-SW a0/p5"
+  ],
+  [
+   "ADMIN-PC1 a0/p0",
+   "ACCESS-SW1 a0/p0"
+  ],
+  [
+   "ADMIN-PC2 a0/p0",
+   "ACCESS-SW1 a0/p1"
+  ],
+  [
+   "ACCESS-SW2 a0/p0",
+   "STAFF-PC1 a0/p0"
+  ],
+  [
+   "ACCESS-SW2 a0/p1",
+   "STAFF-PC2 a0/p0"
+  ],
+  [
+   "STUDENT-PC1 a0/p0",
+   "ACCESS-SW4 a0/p0"
+  ],
+  [
+   "STUDENT-PC2 a0/p0",
+   "ACCESS-SW4 a0/p1"
+  ],
+  [
+   "GUEST-PC1 a0/p0",
+   "ACCESS-SW3 a0/p0"
+  ],
+  [
+   "GUEST-PC2 a0/p0",
+   "ACCESS-SW3 a0/p1"
+  ],
+  [
+   "ACCESS-SW1 a0/p7",
+   "DIST-SW1 a0/p0"
+  ],
+  [
+   "ACCESS-SW4 a0/p7",
+   "DIST-SW1 a0/p1"
+  ],
+  [
+   "ACCESS-SW2 a0/p7",
+   "DIST-SW2 a0/p0"
+  ],
+  [
+   "DIST-SW2 a0/p1",
+   "ACCESS-SW3 a0/p7"
+  ],
+  [
+   "WEB-SERVER a0/p0",
+   "SERVER-SW a0/p0"
+  ],
+  [
+   "DNS-SERVER a0/p0",
+   "SERVER-SW a0/p1"
+  ],
+  [
+   "SERVER-SW a0/p7",
+   "DIST-SW1 a0/p3"
+  ],
+  [
+   "ROUTER-1 a0/p0",
+   "DIST-SW2 a0/p2"
+  ],
+  [
+   "ROUTER-1 a1/p0",
+   "INTERNET-NAT a0/p0"
+  ],
+  [
+   "DB-SERVER a0/p0",
+   "SERVER-SW a0/p2"
+  ],
+  [
+   "DIST-SW1 a0/p7",
+   "OpenvSwitch-1 a7/p0"
+  ],
+  [
+   "DIST-SW2 a0/p7",
+   "OpenvSwitch-2 a7/p0"
+  ]
+ ],
+ "eski_dist_trunk_var": false,
+ "switch": 4,
+ "link": 4,
+ "arizali": [],
+ "hosts": [
+  {
+   "mac": "00:50:79:66:68:03",
+   "dpid": "0000a6e4b3448f46",
+   "port": 8
+  },
+  {
+   "mac": "00:50:79:66:68:05",
+   "dpid": "0000ee18eefc3841",
+   "port": 8
+  },
+  {
+   "mac": "00:50:79:66:68:07",
+   "dpid": "0000a6e4b3448f46",
+   "port": 8
+  },
+  {
+   "mac": "00:50:79:66:68:08",
+   "dpid": "0000a6e4b3448f46",
+   "port": 8
+  },
+  {
+   "mac": "00:50:79:66:68:09",
+   "dpid": "0000ee18eefc3841",
+   "port": 8
+  },
+  {
+   "mac": "02:42:2a:97:24:00",
+   "dpid": "0000a6e4b3448f46",
+   "port": 8
+  },
+  {
+   "mac": "02:42:84:2d:1b:00",
+   "dpid": "0000a6e4b3448f46",
+   "port": 8
+  },
+  {
+   "mac": "02:42:e8:fa:50:00",
+   "dpid": "0000ee18eefc3841",
+   "port": 8
+  },
+  {
+   "mac": "26:a5:05:41:a4:9a",
+   "dpid": "0000a6e4b3448f46",
+   "port": 8
+  }
+ ],
+ "ovs_sayaclari": {
+  "OVS-1 eth7": "{collisions=0, rx_bytes=39999, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=330, tx_bytes=111266, tx_dropped=157, tx_errors=0, tx_packets=1526}",
+  "OVS-1 eth0": "{collisions=0, rx_bytes=254, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=4, tx_bytes=91076, tx_dropped=0, tx_errors=0, tx_packets=1466}",
+  "OVS-1 eth1": "{collisions=0, rx_bytes=162616, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=2081, tx_bytes=171775, tx_dropped=0, tx_errors=0, tx_packets=2205}",
+  "OVS-1 eth5": "{collisions=0, rx_bytes=105250, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=1581, tx_bytes=118044, tx_dropped=0, tx_errors=0, tx_packets=1749}",
+  "OVS-2 eth7": "{collisions=0, rx_bytes=41164, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=363, tx_bytes=109945, tx_dropped=144, tx_errors=0, tx_packets=1487}",
+  "OVS-2 eth0": "{collisions=0, rx_bytes=161555, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=2051, tx_bytes=168634, tx_dropped=0, tx_errors=0, tx_packets=2183}",
+  "OVS-2 eth1": "{collisions=0, rx_bytes=254, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=4, tx_bytes=90210, tx_dropped=0, tx_errors=0, tx_packets=1448}",
+  "OVS-2 eth5": "{collisions=0, rx_bytes=104930, rx_crc_err=0, rx_dropped=0, rx_errors=0, rx_frame_err=0, rx_missed_errors=0, rx_multicast_packets=0, rx_over_err=0, rx_packets=1576, tx_bytes=104570, tx_dropped=0, tx_errors=0, tx_packets=1571}"
+ },
+ "router_filter": "table ip sdn_filter {\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy accept;\n\t\tct state established,related counter packets 209 bytes 22723 accept\n\t\tip saddr 10.10.30.0/24 ip daddr 10.10.50.53 udp dport 53 counter packets 0 bytes 0 accept\n\t\tip saddr 10.10.30.0/24 ip daddr 10.10.50.53 tcp dport 53 counter packets 0 bytes 0 accept\n\t\tip saddr 10.10.30.0/24 ip daddr { 10.10.10.0/24, 10.10.20.0/24, 10.10.40.0/24, 10.10.50.0/24 } counter packets 3 bytes 252 drop\n\t\tip saddr 10.10.20.0/24 ip daddr { 10.10.10.0/24, 10.10.30.0/24, 10.10.40.0/24 } counter packets 0 bytes 0 drop\n\t\tip saddr 10.10.40.0/24 ip daddr { 10.10.10.0/24, 10.10.20.0/24, 10.10.30.0/24 } counter packets 0 bytes 0 drop\n\t}\n}\n",
+ "router_arp": "10.10.50.53 dev eth0.50 lladdr 02:42:2a:97:24:00 used 0/0/0 probes 4 STALE\n10.10.30.11 dev eth0.30 lladdr 00:50:79:66:68:09 used 0/0/0 probes 0 STALE\n192.168.122.1 dev eth1 lladdr 52:54:00:20:03:eb used 0/0/0 probes 0 STALE\n10.10.50.20 dev eth0.50 lladdr 02:42:84:2d:1b:00 used 0/0/0 probes 1 STALE\n10.10.10.11 dev eth0.10 lladdr 00:50:79:66:68:03 used 0/0/0 probes 1 STALE\n10.10.20.11 dev eth0.20 lladdr 00:50:79:66:68:05 used 0/0/0 probes 1 STALE\n10.10.50.10 dev eth0.50 lladdr 26:a5:05:41:a4:9a used 0/0/0 probes 1 STALE\n10.10.40.12 dev eth0.40 lladdr 00:50:79:66:68:08 used 0/0/0 probes 1 STALE\n"
+}

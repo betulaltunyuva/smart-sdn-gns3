@@ -1,4 +1,4 @@
-# Sunum dosyaları (mevcut; yeni deney/eğitim yapılmadı)
+# Sunum dosyaları (27 Aralık 2026)
 
 Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası depoda **yok**; ekranlar canlı gösterilir (aşağıda).
 
@@ -19,7 +19,12 @@ Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası de
 ## B. Grafikler — canlı AI testi (`ml/results/v4_presentation/live_tests/`)
 `01_dort_sinif_canli_sonuc.png`, `02_dogru_yanlis_unknown.png`, `03_failure_zaman_ekseni.png`, `04_load_congestion_zaman.png`, `05_tahmin_gecikmesi_dagilimi.png`, `06_ping_gecikme_kayip.png`; açıklamalar `live_tests/SUNUM_GRAFIK_ACIKLAMALARI.md`; veriler `live_tests/grafik_verileri/`.
 
+## B2. Grafikler — 27 Aralık canlı failover/failback
+- `deneyler/son_canli_dogrulama_20261227/grafikler/`: `sekil1_sureler.png`, `sekil2_trafik_yolu.png`, `sekil3_ping.png`, `sekil4_ai_pencereleri.png`
+- `deneyler/kampus_entegrasyon/grafikler/sekil1_kampus_failover.png`: kampüs trafiğinin alternatif yola geçişi
+
 ## C. Raporlar
+- `AKADEMIK_RAPOR_SONUCLARI.md` — bütün doğrulanmış sonuçlar ve sınırlılıklar (önce buna bakın)
 - `ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md` — model karşılaştırması, sızıntı kontrolleri, sınırlılıklar
 - `ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md`, `ml/CANLI_CATBOOST_SHADOW_TESTI.md` (komutlar)
 - `ml/results/live_v4/ozet_canli_test_metrikleri.json` — canlı sayılar
@@ -29,7 +34,7 @@ Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası de
 
 ## D. Canlı gösterilecek ekranlar (yeni deney gerekmez)
 - Dashboard: `./start_dashboard.sh` (Streamlit; `dashboard/app.py`, `dashboard/presentation.py`) — topoloji, ajanlar, olaylar
-- GNS3 topoloji penceresi (4 OVS + 2 Alpine)
+- GNS3 topoloji penceresi (kampüs + 4 OVS)
 - Controller günlüğü: `logs/controller.log` içinde `LINK_FAILURE`, `PATH_ACTIVE`, `FAILBACK_COMPLETE`
 - Zaman çizelgesi için `SUNUM_SON_DURUM.md` §6 tablosu
 

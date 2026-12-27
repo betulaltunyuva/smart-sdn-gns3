@@ -639,3 +639,10 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 2. **UNKNOWN:** 12'nin 11'i veri boşluğu sonrası geçmiş eksik (6 pencere/boşluk, yapısal), 1'i düşük güven (0,792).
 3. **Düzeltme:** eksik kova `olcum_yok`, neden `veri_boslugu`, `emission_delay_s` + uyarı; tahmin/özellik uydurulmuyor. ml 86 + kök 228 test geçti.
 4. **Kalan:** canlı doğrulama (yeni alanlar); VM donmalarının ana makine tarafı; deneylerde donma pencerelerini dışlama.
+
+## 27 Aralık 2026 — Son canlı doğrulama, kampüs–SDN entegrasyonu ve teknik kapanış
+1. **Failover/failback:** 3 planlı + 1 ek döngünün dördü tamamlandı; algılama ort. 12,2 sn, `PATH_ACTIVE` 5,5 ms, 12/150 ping kaybı. Controller'ı arıza sırasında yeniden başlatma testi gerçekleşmedi.
+2. **Entegrasyon:** Kampüsün iki dağıtım anahtarı SDN omurgasına bağlandı, aralarındaki eski trunk kaldırıldı. Resume sonrası kısa L2 döngüsünü önleyen düzeltme ve 4 offline test eklendi.
+3. **Kampüs failover'ı (tek deney):** trafik alternatif yola geçti ve geri döndü; algılama 14,5 sn, 14/150 ping kaybı.
+4. **Sınırlılık:** AI Agent arızayı tanıdı (9/10 pencere), arızasız kampüs ping'inde `UNKNOWN` verdi (7/7).
+5. Teknik geliştirme kapatıldı. Sonuçlar: `AKADEMIK_RAPOR_SONUCLARI.md`.

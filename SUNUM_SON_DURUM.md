@@ -1,4 +1,4 @@
-# Smart SDN (GNS3) — Sunum Son Durumu (8 Aralık 2026)
+# Smart SDN (GNS3) — Sunum Son Durumu (27 Aralık 2026)
 
 Bu belge yalnızca depodaki dosyalarla ve canlı testlerde doğrulanmış sonuçlarla yazıldı. Teknik geliştirme kapatıldı; bundan sonrası sunum hazırlığıdır.
 
@@ -45,6 +45,8 @@ CatBoost sınıf bazlı recall (LOGO): NORMAL 1,00 · LOAD 0,98 · CONGESTION 0,
 ## 6. Gerçek FAILURE → Recovery → Failback zaman çizelgesi
 **En güncel canlı sonuç (27 Aralık 2026):** 3 planlı ve 1 ek döngünün dördü de tamamlandı. Planlı tekrarlarda ortalama algılama 12,2 sn, `LINK_DOWN → PATH_ACTIVE` 5,5 ms, kayıp 12/150 ping. Tablolar ve grafikler: `deneyler/son_canli_dogrulama_20261227/`.
 
+**Kampüs entegrasyonu (27 Aralık 2026):** Kampüsün iki dağıtım anahtarı artık SDN omurgası üzerinden haberleşir. Tek kampüs deneyinde (WEB-SERVER → ADMIN-PC1) trafik alternatif yola geçti ve geri döndü: algılama 14,5 sn, `PATH_ACTIVE` 50,6 ms (28 cihaz çifti), kayıp 14/150 ping. Ayrıntı: `deneyler/kampus_entegrasyon/README.md`.
+
 Ayrıntılı örnek (8 Aralık 2026, UTC; OVS-1 ↔ OVS-2 bağlantısına GNS3'te elle Suspend/Resume; ham günlük yerelde `datasets/lldp_stall_dogrulama/events.jsonl`, depoya yüklenmedi):
 
 | Saat | Olay |
@@ -81,4 +83,5 @@ Bkz. `SUNUM_DOSYALARI.md`.
 7. Duraksamanın nedeni (VM donması mı, CPU açlığı mı) kanıtlanmadı; koruma 1 yapay (SIGSTOP) ve 1 doğal duraksamada doğrulandı. Koruma sonrası uzun FAILURE deneyi tekrarlanmadı.
 8. AI Agent yalnızca SHADOW; otomatik müdahale yok.
 9. AI Agent'taki arıza bayrağı düzeltmesi yalnızca offline testlerle doğrulandı; canlı denemede Controller yeniden başlamadı.
-10. Depoya yüklenmeyenler (yerelde): ham deney günlükleri, karantina verileri, önceki aday CSV'ler ve `ml/` altındaki bazı analiz betikleri.
+10. Kampüs failover'ı tek deneydir; kampüsü omurgaya bağlayan iki kablonun yedeği yoktur. AI modeli kampüs trafiğiyle eğitilmedi ve arızasız kampüs ping'inde `UNKNOWN` verdi.
+11. Depoya yüklenmeyenler (yerelde): ham deney günlükleri, karantina verileri, önceki aday CSV'ler ve `ml/` altındaki bazı analiz betikleri.
