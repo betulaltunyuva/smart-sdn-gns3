@@ -1,11 +1,11 @@
 # Smart SDN – Teslim Öncesi Proje Denetimi
 
 **Tarih:** 27 Aralık 2026 · **Dal:** `main` (yerel uç `51fa4ea` + commit edilmemiş çalışmalar)
-**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. GNS3, Controller, Docker ve ağ başlatılmadı veya değiştirilmedi. Push yapılmadı, `main` değiştirilmedi; çalışma `final-project-review` dalına aktarıldı.
+**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. GNS3, Controller, Docker ve ağ başlatılmadı veya değiştirilmedi. `main` değiştirilmedi; çalışma `final-project-review` dalına aktarıldı.
 
 ## 1. Sonuç
 
-**Yazılım, rapor yazımına geçilebilecek durumdadır; çalışmayı engelleyen (P0) bir yazılım hatası bulunmadı.** Teslimden önce kalan depo işi, `final-project-review` dalının incelenip GitHub'a gönderilmesidir (§3).
+**Yazılım, rapor yazımına geçilebilecek durumdadır; çalışmayı engelleyen (P0) bir yazılım hatası bulunmadı.** Teslimden önce kalan depo işi, `final-project-review` dalının incelenip `main` ile birleştirilmesidir (§3).
 
 Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 
@@ -32,7 +32,7 @@ Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 | 13 | Canlı özellik – model uyumu | Tamam | 579/579 pencere, 28.371 değerde 0 uyuşmazlık |
 | 14 | Deney sonuçları | Kısmi | Karışık sonuçlar ve küçük örneklem (§7) |
 | 15 | Betikler, bağımlılıklar | Tamam | Tüm `.sh` dosyaları sözdizimi denetiminden geçti; sürümler README §11'e eklendi |
-| 16 | GitHub – yerel | **Push bekliyor** | Son commit'lerin içeriği aynı, geçmişleri farklı (§3) |
+| 16 | GitHub – yerel | **Birleştirme bekliyor** | Son commit'lerin içeriği aynı, geçmişleri farklı (§3) |
 
 ## 3. Eksiklikler
 
@@ -43,7 +43,7 @@ Yazılım hatası yok. Depo GitHub üzerinden teslim edilecekse aşağıdaki ilk
 
 | Konu | Durum |
 |---|---|
-| **GitHub'da eksik çalışma.** `dashboard/app.py`, git'te olmayan `ai_panel.py` ve `ai_reader.py` dosyalarını kullanıyordu. Dosyalar `app.py` ile birlikte `final-project-review` dalına eklendi. | Dalda hazır; **push sizde** |
+| **GitHub'da eksik çalışma.** `dashboard/app.py`, git'te olmayan `ai_panel.py` ve `ai_reader.py` dosyalarını kullanıyordu. Dosyalar `app.py` ile birlikte `final-project-review` dalına eklendi. | Dalda hazır; birleştirme sizde |
 | **Geçmiş ayrışması.** GitHub `main` = `593204a`, yerel `main` = `51fa4ea`. Ayrışan 35 commit'in içeriği, yazarı, tarihi ve konusu aynıdır; GitHub kopyasında yalnızca 21 `Co-Authored-By` satırı ve 9 commit imzası yoktur. GitHub geçmişi 8 Aralık'tan sonra yeniden yazılmıştır. Yerel `main`'den `git push` reddedilir. | Yeni dal `origin/main` üzerinden açıldığı için etkilenmez |
 | AI ajanında takılı kalan arıza bayrağı | Düzeltildi |
 | Temiz klonda 20 ML testinin başarısız olması | Düzeltildi |
@@ -52,7 +52,7 @@ Yazılım hatası yok. Depo GitHub üzerinden teslim edilecekse aşağıdaki ilk
 | Raporda kampüs–SDN ayrımının açıkça yazılması | **Raporda** |
 
 ### P2 – Akademik değerlendirmeyi güçlendirir
-- Recovery açık/kapalı karşılaştırması.
+- Recovery açık/kapalı karşılaştırması. Controller'da Recovery'yi kapatan bir ayar olmadığından kod değişikliği gerektirir.
 - Yük altında, operatör işaretleri tam FAILURE tekrarları.
 - OVS adı ↔ DPID eşlemesinin ağdan okunarak doğrulanması (`deneyler/OVS_DPID_ESLESTIRME_NOTU.md`).
 - `catboost_v4.shadow.json` okunamazsa eşik uyarı vermeden 0,9 yerine 0,6 oluyor. Dosya depoda olduğu için şu an etkisi yok.
@@ -91,6 +91,22 @@ Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş v
 | CatBoost yeniden eğitim | LOGO tahminleri ve dağıtılan modelle fark 0,0 |
 | Canlı özellik üreticisi | 579/579 pencere eşleşti, 0 uyuşmazlık |
 
+**Yalnızca depodaki dosyalarla atlanan 25 ML testi.** Bunlar başarısız test değildir. Gerekli dosyalar bilinçli olarak git dışında tutulduğu için çalıştırılmazlar; dosyaların bulunduğu geliştirme makinesinde 25'inin tamamı çalışır ve geçer.
+
+| Test dosyası | Atlanan | Eksik dosya | Test edilen |
+|---|--:|---|---|
+| `test_ai_bridge.py` | 5 | RF modeli | Köprü ve ayrı AI süreci (RF ile) |
+| `test_anomaly_integration.py` | 8 | RF modeli | RF ajanının SHADOW entegrasyonu |
+| `test_anomaly_agent.py` | 1 | RF modeli | Monitoring zinciriyle gerçek RF tahmini |
+| `test_anomaly_agent.py` | 4 | Aşama 9 v3 ham port kayıtları | RF özelliklerinde eğitim/canlı eşitliği |
+| `test_anomaly_agent_v4.py` | 4 | `datasets/manual_runs/_raw/*_port.csv` | CatBoost özelliklerinde eğitim/canlı eşitliği |
+| `test_streaming_v4_features.py` | 3 | `stage10_ag_duzeyi_v4_ozellikli_aday.csv` | Akış özelliklerinin kayıtlı değerlerle eşitliği |
+| **Toplam** | **25** | | |
+
+- **RF modeli (14 test):** `ml/models/anomaly_rf_ext_temporal.joblib`. Joblib dosyası yüklenirken kod çalıştırabildiği için depoya konmaz; `ml/train_final.py` ile üretilir.
+- **Ham kayıtlar ve eski aday CSV (11 test):** Boyut nedeniyle yalnızca yereldedir ve yeniden üretilemez.
+- **Sonuç:** Canlıda kullanılan CatBoost modeli depodadır ve onu yükleyen testler atlanmaz. Ancak eğitim/canlı özellik eşitliğinin gerçek kayıtlarla doğrulanması yalnızca geliştirme makinesinde tekrarlanabilir.
+
 **Yeniden hesaplanan metrikler (Balanced Accuracy / Macro F1):**
 
 | Model | Leave-One-Group-Out | Leave-One-Day-Out |
@@ -125,12 +141,13 @@ Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş v
 
 | Öncelik | Deney | Amaç |
 |---|---|---|
-| Önerilir | Dört bağlantı kararlıyken bir failover/failback; arıza sürerken Controller'ı yeniden başlatıp bağlantıyı geri getirme | Arıza bayrağı düzeltmesinin canlı doğrulaması |
+| Önerilir | Dört bağlantı kararlıyken 3 failover/failback; ayrıca arıza sürerken Controller'ı yeniden başlatıp bağlantıyı geri getirme | Arıza bayrağı düzeltmesinin canlı doğrulaması |
 | Önerilir | Aynı oturumda her OVS'nin `datapath_id` değerini okuma | Şekil ve tablolardaki OVS adları |
-| Güçlendirir | Recovery açık/kapalı, en az 3'er tekrar, zaman damgalı ping | Kurtarma faydası |
 | Güçlendirir | Yük altında FAILURE, 2–3 tekrar, Suspend/Resume işaretleriyle | En zayıf veri hücresi |
 
-Son ikisi yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınırlılıklar olduğu gibi belirtilir. `stage10_v5_deney_plani.md` içindeki 8 FAILURE + 6 çiftlik tam plan teslim için gerekli değildir.
+Adım adım komutlar: [`deneyler/SON_CANLI_DOGRULAMA_PLANI.md`](deneyler/SON_CANLI_DOGRULAMA_PLANI.md). Recovery açık/kapalı karşılaştırması kod değişikliği gerektirdiği için plana alınmadı.
+
+Son deney yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınırlılıklar olduğu gibi belirtilir. `stage10_v5_deney_plani.md` içindeki 8 FAILURE + 6 çiftlik tam plan teslim için gerekli değildir.
 
 ## 9. Teslim edilebilirlik
 
@@ -139,15 +156,15 @@ Son ikisi yapılmazsa rapor yine yazılabilir; §7'deki 2 ve 6 numaralı sınır
 | Yazılım | Teslim edilebilir |
 | Offline doğrulama ve ML sonuçları | Teslim edilebilir, yeniden üretilebilir |
 | Canlı kanıt | Sınırlı ama raporlanabilir |
-| GitHub deposu | **Push bekliyor** – `final-project-review` dalı yerelde hazır |
+| GitHub deposu | `final-project-review` dalı incelemeye hazır; `main` ile **birleştirilmedi** |
 | Akademik rapor | Yazıma başlanabilir |
 
 ## 10. Yapılacaklar (öncelik sırasıyla)
 
-1. **Push:** `final-project-review` dalını inceleyip GitHub'a gönderin. Çalışma klasöründe `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
+1. **İnceleme:** GitHub'daki `final-project-review` dalını gözden geçirin. Çalışma klasöründe `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
 2. **`main`:** GitHub'da dalı pull request ile birleştirin. Yerel `main`'i force-push etmeyin.
 3. **Rapor dili:** Kampüs–SDN ayrımı, SHADOW modu, 37 grup, güven aralığı ve Aşama 8 başarısızlıkları açıkça yazılmalı.
 4. **Kısa canlı oturum:** §8'deki ilk iki satır.
-5. **İsteğe bağlı:** Recovery açık/kapalı ve yük altında FAILURE deneyleri.
+5. **İsteğe bağlı:** Yük altında FAILURE deneyi.
 
 Bunların dışında yeni özellik, model veya ajan geliştirilmemelidir.
