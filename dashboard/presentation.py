@@ -17,6 +17,7 @@ from datetime import datetime
 import streamlit as st
 
 import state_reader as sr
+import ai_panel
 
 MODE_NAME = "Sunum Modu"
 DETAIL_NAME = "Detaylı Panel"
@@ -496,3 +497,4 @@ def render(state, status, names, inventory, topology_fn):
     section("Self-healing")
     render_timeline(state, names)
     render_last_events(state, names)
+    ai_panel.render_compact()

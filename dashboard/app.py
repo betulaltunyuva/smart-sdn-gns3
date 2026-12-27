@@ -24,6 +24,7 @@ import streamlit as st
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import state_reader as sr  # noqa: E402
 import presentation as pres  # noqa: E402
+import ai_panel  # noqa: E402
 
 REFRESH_SEC = 2
 
@@ -1022,6 +1023,11 @@ def live_view():
             "'ı başlatın: <code>./start_sdn.sh</code> veya <code>osken-"
             "manager --observe-links controller/sdn_controller.py</code>"
             '</div>' % esc(err), unsafe_allow_html=True)
+        # AI tahmin kayıtları controller'dan bağımsız dosyadır; yine gösterilir
+        if st.session_state.get("view_mode") == pres.MODE_NAME:
+            ai_panel.render_compact()
+        else:
+            ai_panel.render_detail()
         return
     if status != "ONLINE":
         st.markdown('<div class="banner %s">Controller %s — %s. Aşağıda '
@@ -1063,6 +1069,8 @@ def live_view():
         render_route_and_sessions(state, names)
     render_incident_history(state, names)
 
+    ai_panel.render_detail()
+
     section("Monitoring · port metrikleri")
     render_monitoring(state, names)
 
@@ -1078,6 +1086,7 @@ def main():
                        layout="wide", initial_sidebar_state="collapsed")
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown(pres.CSS, unsafe_allow_html=True)
+    st.markdown(ai_panel.CSS, unsafe_allow_html=True)
     modes = [pres.DETAIL_NAME, pres.MODE_NAME]
     if "view_mode" not in st.session_state:
         wanted = str(st.query_params.get("mode", "")).lower()
