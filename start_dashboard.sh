@@ -21,5 +21,14 @@ else
     exit 1
 fi
 
+# AI paneli: dosya verilmediyse en son yazılan tahmin günlüğünü oku. AI Agent
+# oturuma özel dosyaya yazdığında panel eski varsayılan dosyada kalmasın diye.
+# (AI Agent'ı Dashboard'dan önce başlatın.)
+if [ -z "${SDN_AI_PRED_PATH:-}" ]; then
+    latest=$(ls -t logs/ai_predictions_v4*.jsonl 2>/dev/null | head -n 1 || true)
+    [ -n "$latest" ] && export SDN_AI_PRED_PATH="$PWD/$latest"
+fi
+echo "AI tahmin günlüğü: ${SDN_AI_PRED_PATH:-yok}"
+
 exec "$STREAMLIT" run dashboard/app.py \
     --server.address "${ADDRESS:-127.0.0.1}" --server.port "${PORT:-8501}"

@@ -213,6 +213,10 @@ class SDNController(app_manager.OSKenApp):
         # paketleri düşürülür.
         self.isl_ports = {}
         self.tree_ports = {}
+        # Bugüne kadar ISL olarak görülmüş portlar (link düşse de silinmez):
+        # Resume sonrası LLDP linki yeniden görene kadar bu portlardan flood
+        # yapılmaz; aksi hâlde geçici L2 döngüsü oluşur.
+        self.known_isl_ports = {}
         # Topoloji graph'ı (Aşama 4.3): self.datapaths ve self.links'ten
         # türetilir, her switch/link değişikliğinde senkronize edilir.
         self.topology = None
@@ -489,6 +493,9 @@ class SDNController(app_manager.OSKenApp):
                 tree_ports.setdefault(a, set()).add(pa)
                 tree_ports.setdefault(b, set()).add(pb)
 
+        for dpid, ports in isl_ports.items():
+            self.known_isl_ports.setdefault(dpid, set()).update(ports)
+
         if isl_ports == self.isl_ports and tree_ports == self.tree_ports:
             return
         self.isl_ports = isl_ports
@@ -519,8 +526,9 @@ class SDNController(app_manager.OSKenApp):
             out_group=ofproto.OFPG_ANY, match=parser.OFPMatch()))
 
     def _is_blocked_port(self, dpid, port_no):
-        """Spanning tree dışında kalan switchler arası port mu?"""
-        return (port_no in self.isl_ports.get(dpid, ())
+        """Spanning tree dışında kalan (ya da linki düşmüş) switchler
+        arası port mu?"""
+        return (port_no in self.known_isl_ports.get(dpid, ())
                 and port_no not in self.tree_ports.get(dpid, ()))
 
     def _flood_actions(self, datapath, in_port):
