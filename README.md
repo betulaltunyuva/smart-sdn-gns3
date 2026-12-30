@@ -587,6 +587,7 @@ The detailed documents are in Turkish.
 
 | Document | Content |
 |:--|:--|
+| [Graduation project report (PDF)](docs/Smart_SDN_GNS3_Bitirme_Raporu.pdf) | Full report: design, method, experiments, results and limitations |
 | [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md) | All verified results and limitations |
 | [Failover experiments](deneyler/son_canli_dogrulama_20261227/README.md) | Live session of 27 December: tables, plots and raw evidence |
 | [Campus integration](deneyler/kampus_entegrasyon/README.md) | Connecting the campus to the backbone, and the live experiment |
