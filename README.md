@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Smart SDN: kopan bağlantıyı algılar, trafiği başka yola taşır, bağlantı dönünce ana yola geri geçer" width="100%">
+<img src="assets/banner.svg" alt="Smart SDN: detects a broken link, moves traffic to another path and returns to the main path when the link is back" width="100%">
 
 <br>
 <br>
 
-**GNS3 üzerinde çalışan, bağlantı arızasını kendisi algılayıp trafiği OpenFlow kurallarıyla alternatif yola taşıyan ve bağlantı düzelince ana yola dönen dört ajanlı SDN denetleyicisi.**
+**A four-agent SDN controller running on GNS3 that detects link failures on its own, moves traffic to an alternative path with OpenFlow rules, and returns to the main path once the link recovers.**
 
 <br>
 
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![OpenFlow](https://img.shields.io/badge/OpenFlow-1.3-2563EB?style=for-the-badge)
 ![Controller](https://img.shields.io/badge/Controller-OS--Ken-0D9488?style=for-the-badge)
-![Open vSwitch](https://img.shields.io/badge/Open%20vSwitch-4%20anahtar-0891B2?style=for-the-badge)
+![Open vSwitch](https://img.shields.io/badge/Open%20vSwitch-4%20switches-0891B2?style=for-the-badge)
 ![GNS3](https://img.shields.io/badge/GNS3-2.2-7C3AED?style=for-the-badge)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![CatBoost](https://img.shields.io/badge/CatBoost-SHADOW-FFCC00?style=for-the-badge)
-[![Lisans](https://img.shields.io/badge/Lisans-MIT-22C55E?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
-**[📖 Hakkında](#-hakkında)** · **[📊 Sonuçlar](#-sonuçlar)** · **[✨ Özellikler](#-özellikler)** · **[🧠 Nasıl çalışır](#-nasıl-çalışır)** · **[🌐 Topoloji](#-ağ-topolojisi)** · **[🚀 Kurulum](#-kurulum-ve-çalıştırma)** · **[🚧 Sınırlılıklar](#-sınırlılıklar)** · **[📚 Belgeler](#-belgeler)**
+**[📖 About](#-about)** · **[📊 Results](#-results)** · **[✨ Features](#-features)** · **[🧠 How It Works](#-how-it-works)** · **[🌐 Topology](#-network-topology)** · **[🚀 Getting Started](#-getting-started)** · **[🚧 Limitations](#-limitations)** · **[📚 Documentation](#-documentation)**
 
 </div>
 
@@ -26,125 +26,125 @@
 
 <table align="center">
 <tr>
-<td align="center" valign="top" width="20%"><h2>4 / 4</h2>arıza döngüsü tamamlandı<br><sub>failover ve failback, 27 Aralık 2026</sub></td>
-<td align="center" valign="top" width="20%"><h2>12,2 sn</h2>arıza algılama<br><sub>3 tekrar ortalaması, LLDP zaman aşımı</sub></td>
-<td align="center" valign="top" width="20%"><h2>5,5 ms</h2>yeni yolun kurulması<br><sub>Controller içi süre, kesinti süresi değil</sub></td>
-<td align="center" valign="top" width="20%"><h2>5 VLAN</h2>kampüs ağı<br><sub>omurgaya canlı bağlandı</sub></td>
-<td align="center" valign="top" width="20%"><h2>0,959</h2>CatBoost doğruluğu<br><sub>dengeli, çevrimdışı; yalnızca gözlemci</sub></td>
+<td align="center" valign="top" width="20%"><h2>4 / 4</h2>failure cycles completed<br><sub>failover and failback, 27 December 2026</sub></td>
+<td align="center" valign="top" width="20%"><h2>12.2 s</h2>failure detection<br><sub>mean of 3 runs, LLDP timeout</sub></td>
+<td align="center" valign="top" width="20%"><h2>5.5 ms</h2>new path installed<br><sub>controller-internal time, not the outage</sub></td>
+<td align="center" valign="top" width="20%"><h2>5 VLANs</h2>campus network<br><sub>connected to the live backbone</sub></td>
+<td align="center" valign="top" width="20%"><h2>0.959</h2>CatBoost balanced accuracy<br><sub>offline; observer only</sub></td>
 </tr>
 </table>
 
 > [!NOTE]
-> Bu bir bitirme projesidir ve sanal laboratuvarda (GNS3) çalışır. Ağı **kural tabanlı dört ajan** yönetir. Yapay zekâ ajanı yalnızca gözlemcidir (**SHADOW**): ağın durumunu tahmin eder, ağa müdahale etmez.
+> This is a graduation project that runs in a virtual lab (GNS3). The network is managed by **four rule-based agents**. The AI agent is only an observer (**SHADOW** mode): it predicts the state of the network and never acts on it.
 
 ---
 
-## 📖 Hakkında
+## 📖 About
 
-Geleneksel ağlarda bir bağlantı koptuğunda, ağın toparlanması protokollerin yakınsama süresine veya elle müdahaleye bağlıdır. **Smart SDN** ağın kontrol mantığını merkezi bir denetleyicide toplar ve arıza yönetimini gözlemlenebilir, otomatik bir akışa dönüştürür:
+In traditional networks, recovery from a broken link depends on protocol convergence time or manual intervention. **Smart SDN** moves the control logic into a central controller and turns failure handling into an observable, automatic flow:
 
-`arıza tespiti` → `doğrulama` → `alternatif yol hesabı` → `OpenFlow ile yolu etkinleştirme` → `bağlantı dönünce failback`
+`failure detection` → `confirmation` → `alternative path` → `activation with OpenFlow` → `failback when the link returns`
 
-Proje iki parçadan oluşur ve bu parçalar 27 Aralık 2026'da birleştirilmiştir:
+The project has two parts, which were joined on 27 December 2026:
 
-- **SDN omurgası:** halka biçiminde bağlı dört Open vSwitch ve OS-Ken denetleyicisi.
-- **Kampüs ağı:** beş VLAN, router, NAT, güvenlik duvarı ve WEB / DNS / DB sunucuları. İki dağıtım anahtarı artık SDN omurgası üzerinden haberleşir.
+- **SDN backbone:** four Open vSwitch switches connected in a ring, and the OS-Ken controller.
+- **Campus network:** five VLANs, a router, NAT, a firewall and WEB / DNS / DB servers. The two distribution switches now communicate over the SDN backbone.
 
 ---
 
-## 📊 Sonuçlar
+## 📊 Results
 
-### Failover ve failback (27 Aralık 2026, canlı)
+### Failover and failback (27 December 2026, live)
 
-OVS-1 ↔ OVS-2 bağlantısı GNS3'te elle kesildi ve geri açıldı. Trafik her döngüde OVS-1 → OVS-3 → OVS-4 → OVS-2 yoluna geçti, sonra ana yola döndü.
+The OVS-1 ↔ OVS-2 link was suspended and resumed by hand in GNS3. In every cycle, traffic moved to OVS-1 → OVS-3 → OVS-4 → OVS-2 and then returned to the main path.
 
-| Ölçüm | SDN test uçları (n=3 ort.) | Kampüs trafiği (n=1) |
+| Measurement | SDN test endpoints (mean, n=3) | Campus traffic (n=1) |
 |:--|--:|--:|
-| Arıza algılama (sn, ±1) | 12,2 | 14,5 |
-| `LINK_DOWN` → ilk `PATH_ACTIVE` (ms, Controller içi) | 5,5 | 50,6 |
-| `LINK_UP` → `FAILBACK_COMPLETE` (sn) | 12,3 | 14,2 |
-| Kayıp ping (ardışık) | 12 / 150 | 14 / 150 |
-| Taşınan cihaz çifti | 1 | 28 |
+| Failure detection (s, ±1) | 12.2 | 14.5 |
+| `LINK_DOWN` → first `PATH_ACTIVE` (ms, controller-internal) | 5.5 | 50.6 |
+| `LINK_UP` → `FAILBACK_COMPLETE` (s) | 12.3 | 14.2 |
+| Lost pings (consecutive) | 12 / 150 | 14 / 150 |
+| Host pairs moved | 1 | 28 |
 
 <div align="center">
-<img src="deneyler/kampus_entegrasyon/grafikler/sekil1_kampus_failover.png" width="760" alt="Kampüs failover deneyi: arıza sırasında ana yoldaki trafik düşerken alternatif yoldaki trafik artıyor, 14 ping yanıtsız kalıyor, AI Agent kesintide FAILURE tahmin ediyor">
+<img src="assets/campus_failover.png" width="760" alt="Campus failover experiment: during the failure, traffic drops on the main path and rises on the alternative path, 14 pings get no reply, and the AI Agent predicts FAILURE">
 
-<sub>Kampüs deneyi (WEB-SERVER → ADMIN-PC1): omurga trafiği, ping süreleri ve AI Agent tahminleri.</sub>
+<sub>Campus experiment (WEB-SERVER → ADMIN-PC1). Top: traffic on the main path (blue) and the alternative path (orange). Middle: ping round-trip time, with unanswered pings shaded. Bottom: AI Agent predictions.</sub>
 </div>
 
 > [!IMPORTANT]
-> **5,5 ms kesinti süresi değildir.** Kullanıcı 11–14 ping kaybeder, çünkü kesintinin neredeyse tamamı algılamada geçer. Recovery'nin paket kaybını ne kadar azalttığı ölçülmemiştir; Recovery'siz karşı deney yoktur.
+> **5.5 ms is not the outage time.** The user loses 11–14 pings, because almost all of the outage is spent on detection. How much Recovery reduces packet loss was not measured; there is no control experiment without Recovery.
 
-### Aşama 8 deneyleri (21–22 Kasım 2026)
+### Stage 8 experiments (21–22 November 2026)
 
-İlk ölçümlü deneylerin sonuçları karışıktır: **12 deneyin 6'sı başarılı, 6'sı başarısız.** Arıza olmayan bir denemede bile %64 kayıp görüldü ve nedeni bulunamadı.
+The first measured experiments gave mixed results: **6 of 12 passed and 6 failed.** One run with no failure at all still lost 64% of its packets, and the cause was not found.
 
-| Senaryo | Kayıp % (t1 / t2 / t3) | Başarılı |
+| Scenario | Loss % (t1 / t2 / t3) | Passed |
 |:--|:--|:--:|
-| Normal ağ | 2 / 2 / **64** | 0 / 3 |
-| Bağlantı kopması | 3 / **70** / 5 | 2 / 3 |
-| Otomatik kurtarma | 1 / 1 / 0 | 1 / 3 |
+| Normal network | 2 / 2 / **64** | 0 / 3 |
+| Link failure | 3 / **70** / 5 | 2 / 3 |
+| Automatic recovery | 1 / 1 / 0 | 1 / 3 |
 | Failback | 0 / 7 / 0 | 3 / 3 |
 
-Ölçütler ve ayrıntılar: [Aşama 8 sonuç raporu](deneyler/ASAMA_8_SONUC_RAPORU.md).
+Criteria and details: [Stage 8 report](deneyler/ASAMA_8_SONUC_RAPORU.md).
 
-### Yapay zekâ
+### Artificial intelligence
 
-Veri seti 579 gözlem, 49 özellik ve **37 bağımsız deney grubudur**. Modeller, test edilen grup eğitimde hiç kullanılmadan (Leave-One-Group-Out) değerlendirildi.
+The dataset has 579 observations, 49 features and **37 independent experiment groups**. Models were evaluated with Leave-One-Group-Out: the tested group is never used in training.
 
-| Model | Balanced Accuracy | Macro F1 |
+| Model | Balanced accuracy | Macro F1 |
 |:--|--:|--:|
-| CatBoost | 0,959 | 0,965 |
-| Random Forest | 0,955 | 0,962 |
-| XGBoost | 0,950 | 0,953 |
+| CatBoost | 0.959 | 0.965 |
+| Random Forest | 0.955 | 0.962 |
+| XGBoost | 0.950 | 0.953 |
 
-- CatBoost için %95 güven aralığı 0,907–0,997'dir. **Modeller arasındaki fark anlamlı değildir.**
-- Canlı testte (7 Aralık, sınıf başına 1 deney) 47 pencerenin 35'i doğru, 0'ı yanlış, 12'si `UNKNOWN` çıktı.
-- Arızasız kampüs trafiğinde sonuç zayıftır: deneydeki 7 pencerenin 7'si `UNKNOWN`. Model bu trafikle eğitilmedi.
+- The 95% confidence interval for CatBoost is 0.907–0.997. **The differences between the models are not significant.**
+- In the live test (7 December, one experiment per class), 35 of 47 windows were correct, 0 were wrong and 12 were `UNKNOWN`.
+- Results are weak on campus traffic without a failure: all 7 such windows in the experiment were `UNKNOWN`. The model was not trained on this traffic.
 
-Bütün sayılar ve dayanakları: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md).
+All figures and their sources: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md).
 
 ---
 
-## ✨ Özellikler
+## ✨ Features
 
 <table>
   <tr>
     <td width="50%" valign="top">
 
-### 🔁 Kendini onaran omurga
-- Anahtarlar OpenFlow ve DPID ile, bağlantılar **LLDP** ile keşfedilir; sabit yol tanımı yoktur
-- Alternatif yol, güncel **NetworkX** grafı üzerinde hesaplanır
-- Kurtarma kuralları yalnızca bilinen cihaz çiftlerine özeldir
-- Bağlantı **10 sn kararlı** kalınca failback yapılır
-- Duraksama kaynaklı sahte kopmalara karşı LLDP koruması
+### 🔁 Self-healing backbone
+- Switches are discovered through OpenFlow and DPID, links through **LLDP**; no path is hard-coded
+- The alternative path is computed on the current **NetworkX** graph
+- Recovery rules apply only to known host pairs
+- Failback starts after the link has been **stable for 10 s**
+- LLDP protection against false link losses caused by controller pauses
 
 </td>
     <td width="50%" valign="top">
 
-### 🏫 Kampüs ağı
-- ADMIN, STAFF, GUEST, STUDENT ve SERVER için **5 VLAN**
-- ROUTER-1 üzerinde VLAN'lar arası yönlendirme
-- **nftables** ile NAT ve güvenlik duvarı; GUEST, DNS dışında iç ağa erişemez
-- lighttpd, dnsmasq ve MariaDB sunucuları
+### 🏫 Campus network
+- **5 VLANs** for ADMIN, STAFF, GUEST, STUDENT and SERVER
+- Inter-VLAN routing on ROUTER-1
+- NAT and firewall with **nftables**; GUEST cannot reach the internal network except for DNS
+- lighttpd, dnsmasq and MariaDB servers
 
 </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
 
-### 🤖 Gözlemci yapay zekâ
-- NORMAL / LOAD / CONGESTION / FAILURE sınıflandırması
-- Controller'dan **ayrı süreçte** çalışır; geri kanal yoktur
-- Güven 0,9'un altındaysa tahmin uydurmaz, `UNKNOWN` der
+### 🤖 Observer AI
+- Classifies NORMAL / LOAD / CONGESTION / FAILURE
+- Runs in a **separate process** from the controller, with no return channel
+- Reports `UNKNOWN` instead of guessing when confidence is below 0.9
 
 </td>
     <td width="50%" valign="top">
 
-### 📺 Canlı dashboard
-- **Detaylı Panel:** portlar, trafik, olaylar, arıza geçmişi ve AI tahminleri
-- **Sunum Modu:** ağ haritası, ajan zinciri ve zaman çizelgesi
-- Salt okunurdur; Controller'a müdahale etmez
+### 📺 Live dashboard
+- **Detailed Panel:** ports, traffic, events, failure history and AI predictions
+- **Presentation Mode:** network map, agent chain and timeline
+- Read-only; it never interferes with the controller
 
 </td>
   </tr>
@@ -152,9 +152,9 @@ Bütün sayılar ve dayanakları: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_S
 
 ---
 
-## 🧠 Nasıl çalışır
+## 🧠 How It Works
 
-### Arızadan kurtarmaya
+### From failure to recovery
 
 ```mermaid
 sequenceDiagram
@@ -165,55 +165,55 @@ sequenceDiagram
     participant O as Open vSwitch
     M->>F: LINK_DOWN
     F->>R: LINK_FAILURE
-    R->>H: RECOVERY_REQUEST + alternatif yol
-    H->>O: OpenFlow kuralları
+    R->>H: RECOVERY_REQUEST + alternative path
+    H->>O: OpenFlow rules
     Note over H,O: PATH_ACTIVE
     M->>H: LINK_UP
-    Note over H: 10 sn kararlılık beklenir
-    H->>O: kurtarma kurallarını sil
+    Note over H: wait for 10 s of stability
+    H->>O: delete recovery rules
     Note over H,O: FAILBACK_COMPLETE
 ```
 
-### Ajanlar
+### Agents
 
-Ajanlar birbirini doğrudan çağırmaz; [`EventBus`](utils/event_bus.py) üzerinden olay yayınlar ve dinler.
+Agents never call each other directly; they publish and subscribe to events through the [`EventBus`](utils/event_bus.py).
 
-| Ajan | Görevi |
+| Agent | Role |
 |:--|:--|
-| [**Monitoring**](agents/monitoring_agent.py) | 5 sn'de bir port istatistiklerini toplar, bağlantı olaylarını yayınlar |
-| [**Failure Detection**](agents/failure_agent.py) | Portları `HEALTHY` / `DEGRADED` / `FAILED` olarak sınıflandırır, arızayı doğrular |
-| [**Routing**](agents/routing_agent.py) | Arızalı bağlantıyı dışlayarak en kısa alternatif yolu hesaplar |
-| [**Recovery**](agents/recovery_agent.py) | Kuralları kurar, oturumu izler, failback'i yönetir |
-| [**AI Agent**](agents/anomaly_agent_v4.py) (SHADOW) | Ağ durumunu tahmin eder; diğer ajanlara olay göndermez |
+| [**Monitoring**](agents/monitoring_agent.py) | Collects port statistics every 5 s and publishes link events |
+| [**Failure Detection**](agents/failure_agent.py) | Classifies ports as `HEALTHY` / `DEGRADED` / `FAILED` and confirms failures |
+| [**Routing**](agents/routing_agent.py) | Computes the shortest alternative path, excluding the failed link |
+| [**Recovery**](agents/recovery_agent.py) | Installs the rules, tracks the session and manages failback |
+| [**AI Agent**](agents/anomaly_agent_v4.py) (SHADOW) | Predicts the network state; sends no events to the other agents |
 
-### Kurtarma kuralları
+### Recovery rules
 
-- Eşleşme `in_port + eth_src + eth_dst` ile yapılır; sınırsız yönlendirme kuralı kurulmaz.
-- Kurallar `cookie=0x6E` ve `priority=100` ile işaretlenir, böylece normal kurallardan ayrı silinir.
-- Bir kural gönderilemezse o ana kadar kurulanlar geri alınır.
-- Kurtarma yolunda da arıza olursa oturum kapatılır (`SESSION_INVALIDATED`).
-- Alternatif yol yoksa `NO_ALTERNATIVE_PATH`, etkilenen trafik yoksa `SKIPPED` kaydedilir; sistem sahte başarı üretmez.
+- Rules match on `in_port + eth_src + eth_dst`; no unrestricted forwarding rule is installed.
+- Rules are marked with `cookie=0x6E` and `priority=100`, so they can be deleted separately from normal rules.
+- If a rule cannot be sent, the rules installed so far are rolled back.
+- If the recovery path also fails, the session is closed (`SESSION_INVALIDATED`).
+- If there is no alternative path, `NO_ALTERNATIVE_PATH` is logged; if no traffic is affected, `SKIPPED` is logged. The system never reports a false success.
 
 ---
 
-## 🧩 Mimari
+## 🧩 Architecture
 
 ```mermaid
 flowchart TB
-    subgraph CAMPUS["🏫 Kampüs ağı"]
+    subgraph CAMPUS["🏫 Campus network"]
         USERS["ADMIN · STAFF · STUDENT · GUEST"]
-        ACCESS["Erişim ve dağıtım anahtarları"]
-        ROUTER["ROUTER-1 · VLAN yönlendirme · NAT · güvenlik duvarı"]
+        ACCESS["Access and distribution switches"]
+        ROUTER["ROUTER-1 · VLAN routing · NAT · firewall"]
         SERVICES["WEB · DNS · DB"]
         USERS --> ACCESS
         SERVICES --> ACCESS
         ROUTER --> ACCESS
     end
 
-    OVS["🌐 SDN omurgası · 4 x Open vSwitch"]
+    OVS["🌐 SDN backbone · 4 x Open vSwitch"]
 
     subgraph CONTROL["⚙️ Controller · OS-Ken"]
-        TOPO["LLDP + NetworkX topolojisi"]
+        TOPO["LLDP + NetworkX topology"]
         BUS["EventBus"]
         AGENTS["Monitoring · Failure · Routing · Recovery"]
         TOPO --> BUS
@@ -223,27 +223,27 @@ flowchart TB
     ACCESS <-->|"802.1Q trunk"| OVS
     OVS <-->|"OpenFlow 1.3"| CONTROL
     CONTROL -->|"runtime/state.json"| UI["📺 Streamlit dashboard"]
-    CONTROL -->|"tek yönlü UNIX soketi"| AI["🤖 CatBoost AI Agent · SHADOW"]
-    AI -->|"tahmin kaydı"| UI
+    CONTROL -->|"one-way UNIX socket"| AI["🤖 CatBoost AI Agent · SHADOW"]
+    AI -->|"prediction log"| UI
 ```
 
 ---
 
-## 🌐 Ağ topolojisi
+## 🌐 Network Topology
 
 ```mermaid
 flowchart LR
     A["ADMIN · STUDENT · SERVER"] --- D1["DIST-SW1"]
     D1 --- S1(("OVS-1"))
-    S1 ---|"ana yol"| S2(("OVS-2"))
+    S1 ---|"main path"| S2(("OVS-2"))
     S1 --- S3(("OVS-3")) --- S4(("OVS-4")) --- S2
     S2 --- D2["DIST-SW2"]
     D2 --- B["STAFF · GUEST · ROUTER-1"]
 ```
 
-GNS3 projesi: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAgent_v2_Work.gns3) (31 düğüm, 33 bağlantı).
+GNS3 project: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAgent_v2_Work.gns3) (31 nodes, 33 links).
 
-| VLAN | Grup | Alt ağ | Ağ geçidi |
+| VLAN | Group | Subnet | Gateway |
 |:--:|:--|:--|:--|
 | 10 | ADMIN | `10.10.10.0/24` | `10.10.10.1` |
 | 20 | STAFF | `10.10.20.0/24` | `10.10.20.1` |
@@ -251,20 +251,20 @@ GNS3 projesi: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAge
 | 40 | STUDENT | `10.10.40.0/24` | `10.10.40.1` |
 | 50 | SERVER | `10.10.50.0/24` | `10.10.50.1` |
 
-| Sunucu | IP | Yazılım |
+| Server | IP | Software |
 |:--|:--|:--|
 | WEB-SERVER | `10.10.50.10` | [lighttpd](configs/web/) |
 | DNS-SERVER | `10.10.50.53` | [dnsmasq](configs/dns/) |
 | DB-SERVER | `10.10.50.20` | [MariaDB](configs/db/) |
 
-`PC1`, `PC2` (`10.0.0.1`, `10.0.0.2`) ve `AlpineLinux-1`, `AlpineLinux-2` (`10.0.0.101`, `10.0.0.102`) yalnızca failover ölçümleri için kullanılan test uçlarıdır.
+`PC1`, `PC2` (`10.0.0.1`, `10.0.0.2`) and `AlpineLinux-1`, `AlpineLinux-2` (`10.0.0.101`, `10.0.0.102`) are test endpoints used only for the failover measurements.
 
 <details>
-<summary><b>MariaDB bağlantısını doğrulama</b></summary>
+<summary><b>Checking the MariaDB connection</b></summary>
 
 <br>
 
-MariaDB, kampüste gerçek bir veritabanı hizmeti sunmak için kullanılır; yönlendirme veya kurtarmada görevi yoktur. DB-SERVER konsolundan:
+MariaDB provides a real database service on the campus network; it plays no part in routing or recovery. From the DB-SERVER console:
 
 ```bash
 mariadb -h 10.10.50.20 -P 3306 -u webapp -p
@@ -275,89 +275,89 @@ USE smart_sdn;
 SELECT * FROM network_status LIMIT 5;
 ```
 
-Parola depoda tutulmaz.
+The password is not stored in the repository.
 
 </details>
 
 <details>
-<summary><b>Neden Open vSwitch?</b></summary>
+<summary><b>Why Open vSwitch?</b></summary>
 
 <br>
 
-Omurgada Open vSwitch kullanılır, çünkü OpenFlow'u destekler: Controller, hesaplanan alternatif yolu anahtarlara kural olarak yükleyebilir. GNS3'ün basit Ethernet anahtarı OpenFlow ile yönetilemez. OVS açık kaynaktır ve GNS3'te Docker container'ı olarak çalışır. OpenFlow destekleyen başka anahtarlarla da benzer bir sistem kurulabilir.
+The backbone uses Open vSwitch because it supports OpenFlow: the controller can load the computed alternative path into the switches as rules. The simple Ethernet switch in GNS3 cannot be managed with OpenFlow. OVS is open source and runs as a Docker container in GNS3. A similar system could be built with other switches that support OpenFlow.
 
 </details>
 
 ---
 
-## 🧰 Teknolojiler
+## 🧰 Tech Stack
 
-| Katman | Teknoloji |
+| Layer | Technology |
 |:--|:--|
-| Simülasyon | GNS3, Docker, VPCS, Alpine Linux, VirtualBox (Ubuntu 22.04) |
+| Simulation | GNS3, Docker, VPCS, Alpine Linux, VirtualBox (Ubuntu 22.04) |
 | SDN | Open vSwitch, OpenFlow 1.3, OS-Ken, LLDP |
-| Topoloji ve yönlendirme | NetworkX |
-| Yapay zekâ | CatBoost, XGBoost, scikit-learn |
+| Topology and routing | NetworkX |
+| Artificial intelligence | CatBoost, XGBoost, scikit-learn |
 | Dashboard | Streamlit, Plotly, pandas |
-| Kampüs servisleri | nftables, lighttpd, dnsmasq, MariaDB |
-| Otomasyon ve test | Bash, Docker CLI, pytest |
+| Campus services | nftables, lighttpd, dnsmasq, MariaDB |
+| Automation and testing | Bash, Docker CLI, pytest |
 
 ---
 
-## 📁 Proje yapısı
+## 📁 Project Structure
 
 ```text
 smart-sdn-gns3/
-├── controller/          # OS-Ken denetleyicisi, OpenFlow olayları
-├── agents/              # Monitoring, Failure, Routing, Recovery ve AI Agent
-├── topology/            # NetworkX topolojisi
-├── utils/               # EventBus, durum çıktısı, AI köprüsü, LLDP koruması, veri toplama
-├── ai_service/          # AI Agent'ın ayrı süreci
-├── ml/                  # modeller, eğitim, değerlendirme ve grafikler
-├── dashboard/           # Detaylı Panel ve Sunum Modu
-├── configs/             # router, dns, web ve db yapılandırmaları
-├── gns3/                # GNS3 projesi
-├── datasets/            # etiketli veri setleri ve kalite raporları
-├── deneyler/            # deney araçları, sonuçlar, kanıt kayıtları ve raporlar
-├── tests/               # çevrimdışı sistem testleri
-├── docs/                # geliştirme geçmişi
-├── assets/              # README görselleri
-└── start_*.sh           # Controller, dashboard ve AI Agent başlatıcıları
+├── controller/          # OS-Ken controller, OpenFlow events
+├── agents/              # Monitoring, Failure, Routing, Recovery and AI Agent
+├── topology/            # NetworkX topology
+├── utils/               # EventBus, state output, AI bridge, LLDP protection, data collection
+├── ai_service/          # separate process of the AI Agent
+├── ml/                  # models, training, evaluation and plots
+├── dashboard/           # Detailed Panel and Presentation Mode
+├── configs/             # router, dns, web and db configurations
+├── gns3/                # GNS3 project
+├── datasets/            # labelled datasets and quality reports
+├── deneyler/            # experiments: tools, results, evidence and reports
+├── tests/               # offline system tests
+├── docs/                # development history
+├── assets/              # README images
+└── start_*.sh           # launchers for the controller, dashboard and AI Agent
 ```
 
 ---
 
-## 🚀 Kurulum ve çalıştırma
+## 🚀 Getting Started
 
-### Gereksinimler
+### Prerequisites
 
-- Ubuntu 22.04 tabanlı Linux (projede VirtualBox sanal makinesi kullanıldı)
-- GNS3 2.2, Docker ve Open vSwitch imajı
-- Python 3.10; Controller için `python3-os-ken` 2.3.1, `python3-eventlet` 0.30.2, `python3-networkx` 2.4
+- Linux based on Ubuntu 22.04 (the project used a VirtualBox virtual machine)
+- GNS3 2.2, Docker and an Open vSwitch image
+- Python 3.10; for the controller: `python3-os-ken` 2.3.1, `python3-eventlet` 0.30.2, `python3-networkx` 2.4
 
-GNS3 imajları depoda yoktur; başka bir bilgisayarda aynı ortamın hazırlanması gerekir.
+The GNS3 images are not in the repository; the same environment has to be prepared on another computer.
 
-### 1. Depoyu klonla
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/betulaltunyuva/smart-sdn-gns3.git
 cd smart-sdn-gns3
 ```
 
-### 2. Omurgayı ve Controller'ı başlat
+### 2. Start the backbone and the controller
 
-GNS3 projesini aç, önce dört OVS'yi çalıştır, sonra:
+Open the GNS3 project, start the four OVS nodes first, then run:
 
 ```bash
 SDN_AI_AGENT=shadow ./start_sdn.sh
 ```
 
-Betik OVS container'larını bulur, OpenFlow 1.3'ü ayarlar ve Controller'ı başlatır. AI Agent kullanılmayacaksa `./start_sdn.sh` yeterlidir.
+The script finds the OVS containers, configures OpenFlow 1.3 and starts the controller. If you do not need the AI Agent, `./start_sdn.sh` is enough.
 
 > [!IMPORTANT]
-> Kampüs cihazlarını, Controller günlüğünde dört bağlantı görüldükten (`edge_count=4`) **sonra** aç. Günlük: `tail -f logs/controller.log`
+> Start the campus devices **after** the controller log shows four links (`edge_count=4`). Log: `tail -f logs/controller.log`
 
-### 3. AI Agent'ı başlat (isteğe bağlı)
+### 3. Start the AI Agent (optional)
 
 ```bash
 python3 -m venv ml/.venv
@@ -365,9 +365,9 @@ ml/.venv/bin/pip install -r ml/requirements.txt
 ./start_ai_agent.sh
 ```
 
-Depodaki CatBoost modeli kullanılır. Dashboard'dan **önce** başlatılmalıdır.
+It uses the CatBoost model in the repository. Start it **before** the dashboard.
 
-### 4. Dashboard'u aç
+### 4. Open the dashboard
 
 ```bash
 python3 -m venv .venv
@@ -375,100 +375,102 @@ python3 -m venv .venv
 ./start_dashboard.sh
 ```
 
-- Detaylı Panel: `http://127.0.0.1:8501/`
-- Sunum Modu: `http://127.0.0.1:8501/?mode=sunum`
+- Detailed Panel: `http://127.0.0.1:8501/`
+- Presentation Mode: `http://127.0.0.1:8501/?mode=sunum`
 
-### 5. Arızayı dene
+### 5. Try a failure
 
-`PC1` konsolunda `ping 10.0.0.2` çalıştır. GNS3'te OVS-1 ↔ OVS-2 bağlantısına **Suspend**, bir süre sonra **Resume** uygula ve dashboard'u izle.
+Run `ping 10.0.0.2` in the `PC1` console. In GNS3, **Suspend** the OVS-1 ↔ OVS-2 link, **Resume** it after a while, and watch the dashboard.
 
 <details>
-<summary><b>Kaydedilmiş sanal makineden dönünce OVS bağlanmıyorsa</b></summary>
+<summary><b>If OVS does not connect after restoring a saved virtual machine</b></summary>
 
 <br>
 
-OVS'lerin yönetim IP adresleri kaybolmuş olabilir. `virbr0` ağını, OVS yönetim arayüzünün IPv4 adresini ve `ovs-vsctl` çıktısındaki `is_connected` değerini kontrol et, sonra `./start_sdn.sh` betiğini yeniden çalıştır. İkinci bir Controller başlatma.
+The OVS management IP addresses may have been lost. Check the `virbr0` network, the IPv4 address of the OVS management interface and the `is_connected` value in the `ovs-vsctl` output, then run `./start_sdn.sh` again. Do not start a second controller.
 
 </details>
 
 ---
 
-## 🧪 Testler
+## 🧪 Tests
 
-Testler çevrimdışıdır, GNS3 gerektirmez.
+The tests run offline and do not need GNS3.
 
 ```bash
 python3 -m pytest -q tests deneyler/tests
 ml/.venv/bin/python -m pytest -q ml/tests
 ```
 
-| Test grubu | Geliştirme makinesi (27 Aralık 2026) | Temiz klon |
+| Test group | Development machine (27 December 2026) | Clean clone |
 |:--|:--|:--|
-| Sistem (`tests`, `deneyler/tests`) | 327 geçti | 327 geçti |
-| Yapay zekâ (`ml/tests`) | 89 geçti | 64 geçti, 25 atlandı |
+| System (`tests`, `deneyler/tests`) | 327 passed | 327 passed |
+| AI (`ml/tests`) | 89 passed | 64 passed, 25 skipped |
 
-Atlanan testler, depoda tutulmayan RF modeli ve ham kayıtlara ihtiyaç duyar ([ayrıntı](FINAL_PROJECT_AUDIT.md)).
-
----
-
-## 🚧 Sınırlılıklar
-
-- **Laboratuvar ortamı:** tek topoloji, sanal ağ, düşük trafik ve elle uygulanan arızalar. Sonuçlar gerçek ağ için garanti değildir.
-- **Kampüs failover'ı tek deneydir.** Kampüsü omurgaya bağlayan iki kablonun yedeği yoktur; STAFF ve GUEST'in internet trafiği omurgadan geçmez.
-- **Algılama yavaştır** (11–14,5 sn), çünkü LLDP zaman aşımına bağlıdır.
-- **LLDP kararsızlığı:** bazı oturumlarda dört bağlantı birden düştü. Duraksama kaynaklı olanlar için koruma eklendi; LLDP'nin tümüyle kesildiği olayların nedeni bilinmiyor.
-- **Veri seti küçüktür:** NORMAL sınıfı yalnızca 5 gruptan gelir, yük altında arıza tek deneydir.
-- **LOAD–CONGESTION ayrımı paket boyutuna dayanır:** paket boyutu çıkarılınca başarı 0,957'den 0,872'ye düşer.
-
-Tam liste: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md) ve [geliştirme geçmişi, bölüm 20](docs/GELISTIRME_GECMISI.md#20-bilinen-sorunlar-ve-sınırlamalar).
+The skipped tests need the RF model and raw records, which are not kept in the repository ([details](FINAL_PROJECT_AUDIT.md)).
 
 ---
 
-## 📚 Belgeler
+## 🚧 Limitations
 
-| Belge | İçerik |
+- **Lab environment:** one topology, a virtual network, light traffic and failures applied by hand. The results are no guarantee for a real network.
+- **Campus failover is a single experiment.** The two cables connecting the campus to the backbone have no backup, and STAFF and GUEST internet traffic does not cross the backbone.
+- **Detection is slow** (11–14.5 s) because it depends on the LLDP timeout.
+- **LLDP instability:** in some sessions all four links dropped at once. Protection was added for the cases caused by controller pauses; the cause of the events where LLDP stopped completely is unknown.
+- **The dataset is small:** the NORMAL class comes from only 5 groups, and failure under load is a single experiment.
+- **LOAD–CONGESTION separation relies on packet size:** without packet size, balanced accuracy drops from 0.957 to 0.872.
+
+Full list: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md) and [development history, section 20](docs/GELISTIRME_GECMISI.md#20-bilinen-sorunlar-ve-sınırlamalar).
+
+---
+
+## 📚 Documentation
+
+The detailed documents are in Turkish.
+
+| Document | Content |
 |:--|:--|
-| [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md) | Doğrulanmış bütün sonuçlar ve sınırlılıklar |
-| [Failover deneyleri](deneyler/son_canli_dogrulama_20261227/README.md) | 27 Aralık canlı oturumu: tablolar, grafikler, ham kanıt |
-| [Kampüs entegrasyonu](deneyler/kampus_entegrasyon/README.md) | Kampüsün omurgaya bağlanması ve canlı deney |
-| [Model karşılaştırması](ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md) | CatBoost, XGBoost ve Random Forest |
-| [Canlı AI testi](ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md) | CatBoost SHADOW sonuçları |
-| [Veri setleri](datasets/README.md) | Alanlar, etiketleme ve sürümler |
-| [Geliştirme geçmişi](docs/GELISTIRME_GECMISI.md) | Aşamaların ayrıntılı kayıtları |
-| [Haftalık gelişme](HAFTALIK_GELISME.md) | Haftalık çalışma kayıtları |
-| [Proje denetimi](FINAL_PROJECT_AUDIT.md) | Teslim öncesi kontroller |
+| [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md) | All verified results and limitations |
+| [Failover experiments](deneyler/son_canli_dogrulama_20261227/README.md) | Live session of 27 December: tables, plots and raw evidence |
+| [Campus integration](deneyler/kampus_entegrasyon/README.md) | Connecting the campus to the backbone, and the live experiment |
+| [Model comparison](ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md) | CatBoost, XGBoost and Random Forest |
+| [Live AI test](ml/ASAMA10_CATBOOST_CANLI_TEST_SONUCLARI.md) | CatBoost SHADOW results |
+| [Datasets](datasets/README.md) | Fields, labelling and versions |
+| [Development history](docs/GELISTIRME_GECMISI.md) | Detailed records of each stage |
+| [Weekly progress](HAFTALIK_GELISME.md) | Weekly work log |
+| [Project audit](FINAL_PROJECT_AUDIT.md) | Checks before submission |
 
 ---
 
-## 🎯 Yol haritası
+## 🎯 Roadmap
 
-- [x] Kampüs ağı: VLAN, yönlendirme, NAT, güvenlik duvarı ve sunucular
-- [x] OpenFlow 1.3 omurgası ve LLDP ile topoloji keşfi
-- [x] Dört ajanla arıza algılama, kurtarma ve failback
-- [x] Canlı dashboard ve Sunum Modu
-- [x] Ölçümlü deneyler, etiketli veri seti ve model karşılaştırması
-- [x] CatBoost AI Agent'ın SHADOW modunda canlı testi
-- [x] Kampüs ağının SDN omurgasına bağlanması
-- [ ] Recovery açık / kapalı karşılaştırması
-- [ ] Yük altında arıza deneyleri ve kampüs trafiğiyle model eğitimi
-- [ ] Yedekli kampüs bağlantıları ve daha hızlı algılama (ör. BFD)
-- [ ] Gelişmiş güvenlik ve politika senaryoları
-
----
-
-## 📄 Lisans
-
-Bu proje [MIT Lisansı](LICENSE) ile paylaşılmaktadır.
+- [x] Campus network: VLANs, routing, NAT, firewall and servers
+- [x] OpenFlow 1.3 backbone and topology discovery with LLDP
+- [x] Failure detection, recovery and failback with four agents
+- [x] Live dashboard and Presentation Mode
+- [x] Measured experiments, labelled dataset and model comparison
+- [x] Live test of the CatBoost AI Agent in SHADOW mode
+- [x] Campus network connected to the SDN backbone
+- [ ] Comparison with Recovery on and off
+- [ ] Failure experiments under load and model training on campus traffic
+- [ ] Redundant campus links and faster detection (e.g. BFD)
+- [ ] Advanced security and policy scenarios
 
 ---
 
-## 👩‍💻 Geliştirici
+## 📄 License
+
+This project is released under the [MIT License](LICENSE).
+
+---
+
+## 👩‍💻 Developer
 
 <div align="center">
 
 **Betül Altunyuva**
 
-Yazılım Mühendisliği Öğrencisi
+Software Engineering Student
 
 <a href="https://betulaltunyuva.github.io/"><img src="https://img.shields.io/badge/Portfolio-0891B2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
 <a href="https://www.linkedin.com/in/bet%C3%BCl-altunyuva-1a2230295"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
@@ -477,6 +479,6 @@ Yazılım Mühendisliği Öğrencisi
 <br>
 <br>
 
-### 🔁 Algıla. Yönlendir. Geri dön.
+### 🔁 Detect. Reroute. Return.
 
 </div>

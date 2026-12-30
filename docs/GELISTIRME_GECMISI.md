@@ -171,7 +171,7 @@ Birleştirilmiş dosya: [`datasets/stage9_birlesik_etiketli.csv`](../datasets/st
 - **Tamamlanan:** Aşama 0–8 (kural tabanlı self-healing, ölçümlü deneyler, sonuçlar karışık) ve Aşama 9 veri toplama/etiketleme altyapısı ile ilk etiketli veri seti.
 - **Sistem hâlâ kural tabanlıdır;** model eğitilmemiştir.
 - **Aşama 9 eksikleri:** satır bazında gecikme ve uçtan uca kayıp, `declared_load_mbps`, bağımsız tekrar deneyleri, dengeli sınıflar.
-- **Başlanmayan:** Aşama 10–12 (bkz. [yol haritası](../README.md#-yol-haritası)).
+- **Başlanmayan:** Aşama 10–12 (bkz. [yol haritası](../README.md#-roadmap)).
 
 Teknik rapor: [`deneyler/ASAMA_9_VERI_SETI_RAPORU.md`](../deneyler/ASAMA_9_VERI_SETI_RAPORU.md). Haftalık özet: [`HAFTALIK_GELISME.md`](../HAFTALIK_GELISME.md). Sunum metni: [`deneyler/ASAMA_8_9_HAFTALIK_SUNUM_OZETI.md`](../deneyler/ASAMA_8_9_HAFTALIK_SUNUM_OZETI.md).
 
