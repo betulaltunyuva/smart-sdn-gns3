@@ -18,7 +18,7 @@
 ![CatBoost](https://img.shields.io/badge/CatBoost-SHADOW-FFCC00?style=for-the-badge)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
-**[📖 About](#-about)** · **[📊 Results](#-results)** · **[✨ Features](#-features)** · **[🧠 How It Works](#-how-it-works)** · **[🌐 Topology](#-network-topology)** · **[🚀 Getting Started](#-getting-started)** · **[🚧 Limitations](#-limitations)** · **[📚 Documentation](#-documentation)**
+**[📖 About](#-about)** · **[📊 Results](#-results)** · **[✨ Features](#-features)** · **[🧠 How It Works](#-how-it-works)** · **[🌐 Topology](#-network-topology)** · **[🤖 AI Agent](#-ai-agent)** · **[📺 Dashboard](#-dashboard)** · **[🚀 Getting Started](#-getting-started)** · **[🚧 Limitations](#-limitations)** · **[📚 Documentation](#-documentation)**
 
 </div>
 
@@ -41,14 +41,40 @@
 
 ## 📖 About
 
-In traditional networks, recovery from a broken link depends on protocol convergence time or manual intervention. **Smart SDN** moves the control logic into a central controller and turns failure handling into an observable, automatic flow:
+### The problem
 
-`failure detection` → `confirmation` → `alternative path` → `activation with OpenFlow` → `failback when the link returns`
+When a cable or port fails in a traditional network, each switch and router reacts on its own. Users stay offline until the protocols agree on a new path, or until someone finds the fault and fixes it by hand. It is also hard to see afterwards what happened, when, and why.
 
-The project has two parts, which were joined on 27 December 2026:
+### The idea
 
-- **SDN backbone:** four Open vSwitch switches connected in a ring, and the OS-Ken controller.
-- **Campus network:** five VLANs, a router, NAT, a firewall and WEB / DNS / DB servers. The two distribution switches now communicate over the SDN backbone.
+Software-defined networking (SDN) separates the *decision* from the *forwarding*. Switches only forward packets according to rules; a central controller sees the whole network and decides what those rules are. **Smart SDN** uses this to build a network that repairs itself. When a backbone link breaks, the controller:
+
+1. **notices** that the link is gone,
+2. **confirms** that it is a failure,
+3. **computes** another path on the current network map,
+4. **installs** that path in the switches as OpenFlow rules,
+5. **watches** the broken link, and
+6. **returns** to the normal path once the link has been stable again.
+
+No one has to intervene, and every step is recorded and shown live on a dashboard.
+
+### What was built
+
+| Part | What it is |
+|:--|:--|
+| **SDN backbone** | Four Open vSwitch switches connected in a ring, so there is always a second way around |
+| **Controller** | An OS-Ken application in Python that discovers the network, forwards traffic and hosts the four agents |
+| **Four agents** | Monitoring, Failure Detection, Routing and Recovery; each does one job and they cooperate through events |
+| **Campus network** | A small enterprise network with five VLANs, a router, NAT, a firewall and WEB / DNS / DB servers |
+| **AI Agent** | A CatBoost model that classifies the state of the network, as an observer only |
+| **Dashboard** | A live web page showing the network, the agents, the failures and the AI predictions |
+| **Experiment tools** | Scripts that collect data, label it with evidence, and turn raw records into tables and plots |
+
+The backbone and the campus network were first built separately. On 27 December 2026 they were joined: the direct cable between the two campus distribution switches was removed, and that traffic now crosses the SDN backbone.
+
+### Who makes the decisions?
+
+The four agents are **rule-based**: the same situation always leads to the same decision, and the reason can be read in the log. The machine-learning model runs next to them and only reports what it thinks. This keeps the network predictable while showing how far a learned model can recognise the same events.
 
 ---
 
@@ -99,8 +125,7 @@ The dataset has 579 observations, 49 features and **37 independent experiment gr
 | XGBoost | 0.950 | 0.953 |
 
 - The 95% confidence interval for CatBoost is 0.907–0.997. **The differences between the models are not significant.**
-- In the live test (7 December, one experiment per class), 35 of 47 windows were correct, 0 were wrong and 12 were `UNKNOWN`.
-- Results are weak on campus traffic without a failure: all 7 such windows in the experiment were `UNKNOWN`. The model was not trained on this traffic.
+- Live results and an explanation of the classes are in the [AI Agent](#-ai-agent) section.
 
 All figures and their sources: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONUCLARI.md).
 
@@ -154,7 +179,19 @@ All figures and their sources: [AKADEMIK_RAPOR_SONUCLARI.md](AKADEMIK_RAPOR_SONU
 
 ## 🧠 How It Works
 
-### From failure to recovery
+### 1. Discovering the network
+
+Nothing about the topology is written into the code. Switches announce themselves when they connect over OpenFlow, each with its own ID (DPID). The controller then sends LLDP packets out of the switch ports; when one arrives at another switch, the link between them is known. The result is kept as a **NetworkX** graph with 4 nodes and 4 links.
+
+### 2. Normal forwarding
+
+While the network is healthy, the controller works as a learning switch: it remembers which MAC address sits behind which port and installs a matching rule. Because the backbone is a ring, broadcast packets could circulate forever. To prevent this, the controller computes a **spanning tree** and floods broadcasts only along it.
+
+### 3. Detecting a failure
+
+Suspending a link in GNS3 does not bring the switch port down; the port still looks healthy. Port status alone is therefore not enough. The controller relies on LLDP instead: if a link carries no LLDP packet for **10 seconds**, it is removed from the graph. This check runs every 5 seconds, which is why detection takes 11–14.5 s in the measurements.
+
+### 4. From failure to recovery
 
 ```mermaid
 sequenceDiagram
@@ -174,25 +211,56 @@ sequenceDiagram
     Note over H,O: FAILBACK_COMPLETE
 ```
 
+### 5. A real failure, step by step
+
+These are the recorded events of the campus experiment on 27 December 2026. `WEB-SERVER` was pinging `ADMIN-PC1` while the OVS-1 ↔ OVS-2 link was cut.
+
+| Time after the cut | Event | What happened |
+|--:|:--|:--|
+| 0 s | *Suspend* | The link is cut by hand in GNS3; pings start to get lost |
+| 14.5 s | `LINK_DOWN` | LLDP has timed out; the link is removed from the graph |
+| + < 1 ms | `LINK_FAILURE` | Failure Detection confirms the failure |
+| + < 1 ms | `ALTERNATIVE_PATH` | Routing finds OVS-1 → OVS-3 → OVS-4 → OVS-2 (3 hops) |
+| + 2 ms | `FLOW_INSTALL_START` | Recovery starts installing 224 rules for 28 host pairs |
+| + 51 ms | `PATH_ACTIVE` | The first pair is on the new path; pings are answered again |
+| 50 s | *Resume* | The link is restored by hand |
+| 50.4 s | `LINK_UP` → `FAILBACK_PENDING` | The link is seen again; the 10 s stability wait starts |
+| 64.6 s | `FAILBACK_COMPLETE` | The 224 recovery rules are deleted and traffic is back on the main path |
+
+The *Suspend* and *Resume* times are accurate to about ±1 s; the rows marked "+" are measured from `LINK_DOWN`.
+
 ### Agents
 
-Agents never call each other directly; they publish and subscribe to events through the [`EventBus`](utils/event_bus.py).
+Agents never call each other directly; they publish and subscribe to events through the [`EventBus`](utils/event_bus.py). Each agent can therefore be tested on its own, and an error in one does not stop the others.
 
-| Agent | Role |
-|:--|:--|
-| [**Monitoring**](agents/monitoring_agent.py) | Collects port statistics every 5 s and publishes link events |
-| [**Failure Detection**](agents/failure_agent.py) | Classifies ports as `HEALTHY` / `DEGRADED` / `FAILED` and confirms failures |
-| [**Routing**](agents/routing_agent.py) | Computes the shortest alternative path, excluding the failed link |
-| [**Recovery**](agents/recovery_agent.py) | Installs the rules, tracks the session and manages failback |
-| [**AI Agent**](agents/anomaly_agent_v4.py) (SHADOW) | Predicts the network state; sends no events to the other agents |
+| Agent | Listens to | Decides | Publishes |
+|:--|:--|:--|:--|
+| [**Monitoring**](agents/monitoring_agent.py) | Topology changes, port statistics every 5 s | Turns raw counters into speed, packet rate, drops and errors | `LINK_DOWN`, `LINK_UP`, `PORT_METRICS` |
+| [**Failure Detection**](agents/failure_agent.py) | `LINK_DOWN`, `LINK_UP`, `PORT_METRICS` | Whether a port is `HEALTHY`, `DEGRADED` or `FAILED` | `LINK_FAILURE`, `PORT_HEALTH_CHANGED` |
+| [**Routing**](agents/routing_agent.py) | `LINK_FAILURE`, `PORT_HEALTH_CHANGED` | The path with the fewest hops that avoids the failed link | `RECOVERY_REQUEST` |
+| [**Recovery**](agents/recovery_agent.py) | `RECOVERY_REQUEST`, `LINK_UP` | Which host pairs are affected and which rules they need | OpenFlow rules, `PATH_ACTIVE`, `FAILBACK_COMPLETE` |
+
+A port counts as `DEGRADED` when it drops at least 5% of its packets, or has at least 1% errors, in two samples in a row. If a degraded port belongs to a backbone link, Routing also looks for a path around it. The thresholds are fixed values chosen for the lab.
 
 ### Recovery rules
 
+Recovery is deliberately cautious: it changes only what the failure affects, and it can always undo its own work.
+
 - Rules match on `in_port + eth_src + eth_dst`; no unrestricted forwarding rule is installed.
-- Rules are marked with `cookie=0x6E` and `priority=100`, so they can be deleted separately from normal rules.
+- Each host pair gets rules in both directions on every switch of the new path (8 rules for the 4-switch path).
+- Rules are marked with `cookie=0x6E` and `priority=100`, so they take precedence over normal rules and can be deleted separately.
 - If a rule cannot be sent, the rules installed so far are rolled back.
 - If the recovery path also fails, the session is closed (`SESSION_INVALIDATED`).
 - If there is no alternative path, `NO_ALTERNATIVE_PATH` is logged; if no traffic is affected, `SKIPPED` is logged. The system never reports a false success.
+
+### Problems solved along the way
+
+| Problem | Solution |
+|:--|:--|
+| Broadcasts circulated in the ring, and MAC addresses appeared to jump between ports | Flooding only along a computed spanning tree |
+| When the virtual machine paused for about 14 s, LLDP timed out and all four healthy links were reported as broken | A [stall guard](utils/link_stall_guard.py) notices the pause and waits up to 4 s for LLDP to confirm each link before reporting a failure |
+| A resumed link could briefly form a loop before LLDP saw it again | A port once known as a backbone link stays closed to broadcasts until LLDP confirms it |
+| The model and the controller needed different Python environments | The AI Agent became a separate process with a one-way connection |
 
 ---
 
@@ -257,6 +325,25 @@ GNS3 project: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAge
 | DNS-SERVER | `10.10.50.53` | [dnsmasq](configs/dns/) |
 | DB-SERVER | `10.10.50.20` | [MariaDB](configs/db/) |
 
+### Who can reach what
+
+Devices in the same VLAN talk through the switches; traffic between VLANs goes through `ROUTER-1`, where an [nftables firewall](configs/router/filter.nft) applies these rules:
+
+| From | Other user VLANs | Servers | Internet |
+|:--|:--:|:--:|:--:|
+| ADMIN | ✅ | ✅ | ✅ |
+| STAFF | ❌ | ✅ | ✅ |
+| STUDENT | ❌ | ✅ | ✅ |
+| GUEST | ❌ | DNS only | ✅ |
+
+Replies to connections that are already open are always allowed. The GUEST rules were seen working on the live network; the STAFF and STUDENT blocks were tested offline only.
+
+### What crosses the backbone
+
+ADMIN, STUDENT and the servers sit behind `DIST-SW1`; STAFF, GUEST and the router sit behind `DIST-SW2`. A student opening the web page, for example, reaches the router over the backbone and comes back over it to the server, so a backbone failure is felt by real campus traffic.
+
+### Test endpoints
+
 `PC1`, `PC2` (`10.0.0.1`, `10.0.0.2`) and `AlpineLinux-1`, `AlpineLinux-2` (`10.0.0.101`, `10.0.0.102`) are test endpoints used only for the failover measurements.
 
 <details>
@@ -287,6 +374,57 @@ The password is not stored in the repository.
 The backbone uses Open vSwitch because it supports OpenFlow: the controller can load the computed alternative path into the switches as rules. The simple Ethernet switch in GNS3 cannot be managed with OpenFlow. OVS is open source and runs as a Docker container in GNS3. A similar system could be built with other switches that support OpenFlow.
 
 </details>
+
+---
+
+## 🤖 AI Agent
+
+The rules of the four agents answer one question: *is the link up or down?* The AI Agent looks at a wider one: *what state is the whole network in?* Every 5 seconds it receives the port counters of all switches and chooses one of four classes.
+
+| Class | Meaning | How the examples were produced | Observations | Experiments |
+|:--|:--|:--|--:|--:|
+| `NORMAL` | No fault, no added load | Network left alone, with light ping traffic | 280 | 5 |
+| `LOAD` | Busy but healthy | Rate-limited TCP traffic between two hosts | 95 | 12 |
+| `CONGESTION` | More traffic than a link can carry | Backbone link limited with `tc`, then filled with traffic | 117 | 12 |
+| `FAILURE` | A backbone link is broken | Link suspended in GNS3 | 87 | 14 |
+
+There are 42 experiments; one of them covers two classes. Experiments that were run as pairs count as one group, which leaves 37 independent groups.
+
+### What the model sees
+
+49 features are computed from the port counters: traffic volume and packet rate, average packet size, differences between the two ends of a link, the distribution of traffic over switches and links, and the change over the last seconds. The two-ended comparison is there for failures: when one end sends packets that the other end never receives, the link may be broken even though both ports still report themselves as up.
+
+### How it was evaluated
+
+Neighbouring 5-second windows from one experiment are very similar, so a random split would give flattering results. All windows of a group were therefore kept together, and each group was tested by a model that had never seen it.
+
+### Why it is safe
+
+- It runs in its own process and receives data over a **one-way** socket; there is no channel back to the controller.
+- It has no "active" mode. If the model crashes or is missing, the network keeps running unchanged.
+- Below 90% confidence, or without enough history, it answers `UNKNOWN`.
+- If the model says `FAILURE` but Failure Detection has not confirmed one, the result is recorded as *suspected*, not as a fact.
+
+### On the live network
+
+| Session | Windows | Correct | Wrong | `UNKNOWN` |
+|:--|--:|--:|--:|--:|
+| 7 December, all four classes | 47 | 35 | 0 | 12 |
+| 27 December, four failures (outage windows only) | 53 | 40 | 0 | 13 |
+| 27 December, campus failure (outage windows only) | 10 | 9 | 0 | 1 |
+
+These are small samples. Outside the outages the model is less certain on campus traffic; see [Limitations](#-limitations).
+
+---
+
+## 📺 Dashboard
+
+The controller writes its state to `runtime/state.json`, and a Streamlit page reads that file. The page cannot change anything in the network, so it can be opened or closed at any time. Its interface is in Turkish.
+
+| View | Shows |
+|:--|:--|
+| **Presentation Mode** | Status cards for the controller, switches, links and recovery; a live network map with healthy links, broken links and the active recovery path in different colours; the chain of agents; and a timeline from detection to failback |
+| **Detailed Panel** | State of every port, traffic, packet rate, drops and errors; traffic charts; switch inventory; agent statistics; failure history; a filterable event log; and the AI predictions |
 
 ---
 
@@ -407,7 +545,7 @@ ml/.venv/bin/python -m pytest -q ml/tests
 | System (`tests`, `deneyler/tests`) | 327 passed | 327 passed |
 | AI (`ml/tests`) | 89 passed | 64 passed, 25 skipped |
 
-The skipped tests need the RF model and raw records, which are not kept in the repository ([details](FINAL_PROJECT_AUDIT.md)).
+They cover the controller, the agents, failover and failback on simulated topologies, VLAN isolation, data collection and the AI Agent. The skipped tests need the RF model and raw records, which are not kept in the repository ([details](FINAL_PROJECT_AUDIT.md)).
 
 ---
 
@@ -417,6 +555,7 @@ The skipped tests need the RF model and raw records, which are not kept in the r
 - **Campus failover is a single experiment.** The two cables connecting the campus to the backbone have no backup, and STAFF and GUEST internet traffic does not cross the backbone.
 - **Detection is slow** (11–14.5 s) because it depends on the LLDP timeout.
 - **LLDP instability:** in some sessions all four links dropped at once. Protection was added for the cases caused by controller pauses; the cause of the events where LLDP stopped completely is unknown.
+- **The model is unsure about campus traffic:** it was not trained on it. In the campus experiment all 7 windows before the failure were `UNKNOWN`, and 2 windows earlier in the session were wrongly called `CONGESTION`.
 - **The dataset is small:** the NORMAL class comes from only 5 groups, and failure under load is a single experiment.
 - **LOAD–CONGESTION separation relies on packet size:** without packet size, balanced accuracy drops from 0.957 to 0.872.
 
