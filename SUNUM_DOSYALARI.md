@@ -1,6 +1,6 @@
 # Sunum dosyaları (27 Aralık 2026)
 
-Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası depoda **yok**; ekranlar canlı gösterilir (aşağıda).
+Tüm yollar depo köküne göredir.
 
 ## A. Grafikler — model sonuçları (`ml/results/v4_presentation/`, PNG + PDF; açıklamalar `SUNUM_GRAFIK_ACIKLAMALARI.md`)
 | Dosya | Konu |
@@ -23,6 +23,9 @@ Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası de
 - `deneyler/son_canli_dogrulama_20261227/grafikler/`: `sekil1_sureler.png`, `sekil2_trafik_yolu.png`, `sekil3_ping.png`, `sekil4_ai_pencereleri.png`
 - `deneyler/kampus_entegrasyon/grafikler/sekil1_kampus_failover.png`: kampüs trafiğinin alternatif yola geçişi
 
+## B3. Ekran görüntüleri (27 Aralık 2026)
+- [`assets/screenshots/`](assets/screenshots/): `gns3_topology.jpg` (GNS3 topolojisi), `dashboard.jpg` (ayrıntılı panel), `ai_panel.jpg` (yapay zekâ paneli)
+
 ## C. Raporlar
 - `AKADEMIK_RAPOR_SONUCLARI.md` — bütün doğrulanmış sonuçlar ve sınırlılıklar (önce buna bakın)
 - `ml/ASAMA10_GELISMIS_MODEL_KARSILASTIRMASI.md` — model karşılaştırması, sızıntı kontrolleri, sınırlılıklar
@@ -39,6 +42,5 @@ Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası de
 - Zaman çizelgesi için `SUNUM_SON_DURUM.md` §6 tablosu
 
 ## E. Eksik olanlar
-- Ekran görüntüsü dosyası yok; dashboard ve GNS3 ekranları canlı gösterilir.
 - Gerçek FAILURE canlı testinin ham günlüğü yerelde (`datasets/lldp_stall_dogrulama/events.jsonl`) ve depoya yüklenmedi; sunumda §6 tablosu kullanılır.
 - Dosya kontrolü: `ml/models/` altındaki CatBoost ve XGBoost modelleri, değerlendirme raporları ve 10+6 grafik mevcut; eksik model dosyası yok.

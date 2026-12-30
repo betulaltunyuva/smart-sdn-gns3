@@ -311,6 +311,12 @@ flowchart LR
 
 GNS3 project: [`gns3/Smart_SDN_MultiAgent_v2_Work.gns3`](gns3/Smart_SDN_MultiAgent_v2_Work.gns3) (31 nodes, 33 links).
 
+<div align="center">
+<img src="assets/screenshots/gns3_topology.jpg" width="820" alt="GNS3 workspace: four Open vSwitch nodes in the middle, connected to the two distribution switches, the access switches and user PCs on both sides, the servers and router at the top, and the management switch">
+
+<sub>The running topology in GNS3. The backbone switches are in the middle; the ADMIN and STUDENT devices are on the left, STAFF and GUEST on the right, and the servers at the top. MGMT-SW connects the switches to the controller.</sub>
+</div>
+
 | VLAN | Group | Subnet | Gateway |
 |:--:|:--|:--|:--|
 | 10 | ADMIN | `10.10.10.0/24` | `10.10.10.1` |
@@ -415,11 +421,23 @@ Neighbouring 5-second windows from one experiment are very similar, so a random 
 
 These are small samples. Outside the outages the model is less certain on campus traffic; see [Limitations](#-limitations).
 
+<div align="center">
+<img src="assets/screenshots/ai_panel.jpg" width="820" alt="AI panel of the dashboard: the latest prediction is NORMAL with 95.9 percent confidence, above a timeline of 295 windows with a block of FAILURE predictions during the outage">
+
+<sub>The AI panel after the campus session of 27 December: 295 windows, of which 229 <code>NORMAL</code>, 9 <code>FAILURE</code>, 2 <code>CONGESTION</code> and 55 <code>UNKNOWN</code>. The red block is the outage; the line shows the model's confidence.</sub>
+</div>
+
 ---
 
 ## 📺 Dashboard
 
 The controller writes its state to `runtime/state.json`, and a Streamlit page reads that file. The page cannot change anything in the network, so it can be opened or closed at any time. Its interface is in Turkish.
+
+<div align="center">
+<img src="assets/screenshots/dashboard.jpg" width="820" alt="Detailed Panel: controller online, 4 switches, 4 active links, 0 active failures, recovery idle, the live topology on the left and the four agent cards on the right">
+
+<sub>The Detailed Panel about ten minutes after the campus failure of 27 December. All four links are active again; the agent cards still show the last events: the 3-hop alternative path and <code>FAILBACK_COMPLETE</code>.</sub>
+</div>
 
 | View | Shows |
 |:--|:--|
@@ -459,7 +477,7 @@ smart-sdn-gns3/
 ├── deneyler/            # experiments: tools, results, evidence and reports
 ├── tests/               # offline system tests
 ├── docs/                # development history
-├── assets/              # README images
+├── assets/              # README images and screenshots
 └── start_*.sh           # launchers for the controller, dashboard and AI Agent
 ```
 
