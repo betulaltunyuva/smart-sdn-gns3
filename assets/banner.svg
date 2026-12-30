@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="Smart SDN: bağlantı arızasını algılayan, trafiği alternatif yola taşıyan ve bağlantı dönünce ana yola geçen çok ajanlı SDN denetleyicisi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#131c38"/>
+      <stop offset="1" stop-color="#0e4a5c"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="330" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="330" rx="18" fill="url(#dots)"/>
+
+  <!-- logo: halka topoloji -->
+  <g transform="translate(60 94)">
+    <rect width="62" height="62" rx="16" fill="url(#logo)"/>
+    <path d="M18 18H44V44H18Z" fill="none" stroke="#0b1020" stroke-width="4"/>
+    <g fill="#0b1020">
+      <circle cx="18" cy="18" r="7"/><circle cx="44" cy="18" r="7"/><circle cx="18" cy="44" r="7"/><circle cx="44" cy="44" r="7"/>
+    </g>
+  </g>
+
+  <!-- metin -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="60" y="66" font-size="14" font-weight="700" letter-spacing="4" fill="#67e8f9">OPENFLOW 1.3 · ÇOK AJANLI · GNS3</text>
+    <text x="140" y="149" font-size="66" font-weight="800" fill="#ffffff">Smart SDN</text>
+    <text x="60" y="200" font-size="23" fill="#cffafe">Kopan bağlantıyı algılar, trafiği başka yola taşır,</text>
+    <text x="60" y="231" font-size="23" font-weight="700" fill="#ffffff">bağlantı dönünce ana yola geri geçer</text>
+    <g font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">
+      <g fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.45">
+        <rect x="60" y="256" width="156" height="32" rx="16"/>
+        <rect x="228" y="256" width="180" height="32" rx="16"/>
+        <rect x="420" y="256" width="186" height="32" rx="16"/>
+      </g>
+      <text x="138" y="277">4 kural tabanlı ajan</text>
+      <text x="318" y="277">5 VLAN'lı kampüs ağı</text>
+      <text x="513" y="277">CatBoost gözlemci AI</text>
+    </g>
+  </g>
+
+  <!-- panel -->
+  <rect x="704" y="44" width="452" height="246" rx="16" fill="#0a1220" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.2"/>
+  <rect x="704" y="44" width="452" height="246" rx="16" fill="url(#grid)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <circle cx="728" cy="67" r="5" fill="#f87171"/>
+    <circle cx="745" cy="67" r="5" fill="#fbbf24"/>
+    <circle cx="762" cy="67" r="5" fill="#34d399"/>
+    <text x="782" y="72" font-size="13" font-weight="700" fill="#cbd5e1">SDN omurgası</text>
+    <rect x="1022" y="56" width="116" height="22" rx="11" fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.7"/>
+    <text x="1080" y="71" font-size="11" font-weight="700" text-anchor="middle" fill="#6ee7b7">PATH_ACTIVE</text>
+
+    <!-- kopan ana yol -->
+    <line x1="790" y1="122" x2="1070" y2="122" stroke="#f87171" stroke-width="3" stroke-dasharray="7 8"/>
+    <circle cx="930" cy="122" r="13" fill="#0a1220" stroke="#f87171" stroke-width="2"/>
+    <path d="M925 117L935 127M935 117L925 127" stroke="#f87171" stroke-width="3" stroke-linecap="round"/>
+    <text x="930" y="101" font-size="11" font-weight="700" text-anchor="middle" fill="#fca5a5">ana yol koptu</text>
+    <!-- alternatif yol -->
+    <path d="M790 122V206H1070V122" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M922 198L934 206L922 214" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="930" y="188" font-size="11" font-weight="700" text-anchor="middle" fill="#67e8f9">alternatif yol</text>
+
+    <g fill="#131c38" stroke="#22d3ee" stroke-width="2">
+      <rect x="754" y="106" width="72" height="32" rx="10"/><rect x="1034" y="106" width="72" height="32" rx="10"/>
+      <rect x="754" y="190" width="72" height="32" rx="10"/><rect x="1034" y="190" width="72" height="32" rx="10"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">
+      <text x="790" y="127">OVS-1</text><text x="1070" y="127">OVS-2</text><text x="790" y="211">OVS-3</text><text x="1070" y="211">OVS-4</text>
+    </g>
+
+    <rect x="726" y="240" width="408" height="34" rx="8" fill="#22d3ee" fill-opacity="0.12"/>
+    <rect x="726" y="240" width="4" height="34" rx="2" fill="#22d3ee"/>
+    <text x="742" y="261" font-size="12" font-weight="700" fill="#e2e8f0">LINK_DOWN → ALTERNATIVE_PATH → FAILBACK_COMPLETE</text>
+  </g>
+</svg>

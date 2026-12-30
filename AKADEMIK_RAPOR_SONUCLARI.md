@@ -130,5 +130,5 @@ Yük altında arıza; Controller yeniden başlatmanın canlı testi; Recovery a�
 | Kampüs failover grafiği ve tablosu | [`sekil1_kampus_failover.png`](deneyler/kampus_entegrasyon/grafikler/sekil1_kampus_failover.png), [`sonuc.csv`](deneyler/kampus_entegrasyon/tablolar/sonuc.csv) |
 | Aşama 8 grafikleri ve tablosu | [`deneyler/sonuclar/`](deneyler/sonuclar/) |
 | Model grafikleri (10 adet) ve canlı AI testi (6 adet) | [`ml/results/v4_presentation/`](ml/results/v4_presentation/) |
-| Mimari ve topoloji şemaları | [`README.md`](README.md) §3 ve §5 |
+| Mimari ve topoloji şemaları | [`README.md`](README.md), "Mimari" ve "Ağ topolojisi" bölümleri |
 | GNS3 projesi | [`gns3/`](gns3/) |

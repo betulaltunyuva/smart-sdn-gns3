@@ -39,6 +39,6 @@ Tüm yollar depo köküne göredir. Ekran görüntüsü (screenshot) dosyası de
 - Zaman çizelgesi için `SUNUM_SON_DURUM.md` §6 tablosu
 
 ## E. Eksik olanlar
-- Ekran görüntüsü dosyası yok (isterseniz sunumdan önce dashboard'dan elle alın).
+- Ekran görüntüsü dosyası yok; dashboard ve GNS3 ekranları canlı gösterilir.
 - Gerçek FAILURE canlı testinin ham günlüğü yerelde (`datasets/lldp_stall_dogrulama/events.jsonl`) ve depoya yüklenmedi; sunumda §6 tablosu kullanılır.
 - Dosya kontrolü: `ml/models/` altındaki CatBoost ve XGBoost modelleri, değerlendirme raporları ve 10+6 grafik mevcut; eksik model dosyası yok.

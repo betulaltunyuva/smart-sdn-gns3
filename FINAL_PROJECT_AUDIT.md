@@ -1,11 +1,11 @@
 # Smart SDN – Teslim Öncesi Proje Denetimi
 
-**Tarih:** 27 Aralık 2026 (kampüs entegrasyonu sonrası güncellendi) · **Denetim başlangıcı:** yerel `main` `51fa4ea` + commit edilmemiş çalışmalar
-**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. Ağ üzerindeki işlemleri ve canlı deneyleri operatör elle yaptı; denetim tarafı yalnızca kayıtları okudu. Çalışma `final-project-review` dalında toplandı.
+**Tarih:** 27 Aralık 2026 (30 Aralık 2026'da belge düzeltmeleriyle güncellendi)  
+**Yöntem:** Kod, yapılandırma, kayıt ve raporların okunması; offline testler; metriklerin bağımsız olarak yeniden hesaplanması; temiz klonda deneme. Ağ üzerindeki işlemler ve canlı deneyler elle yapıldı; denetimde yalnızca kayıtlar okundu.
 
 ## 1. Sonuç
 
-**Teknik geliştirme kapatıldı; rapor yazımına geçilebilir.** Teslimi engelleyen (P0) bir yazılım hatası bulunmadı. Teslim sürümü, `final-project-review` dalından pull request ile güncellenen GitHub `main` dalıdır.
+**Teknik geliştirme kapatıldı; rapor yazımına geçilebilir.** Teslimi engelleyen (P0) bir yazılım hatası bulunmadı. Teslim sürümü GitHub `main` dalıdır.
 
 Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 
@@ -31,8 +31,8 @@ Raporun iddiaları üç noktada sınırlı tutulmalıdır:
 | 12 | CatBoost SHADOW ajanı | Tamam | Ayrı süreç, geri kanal yok; bir hata düzeltildi (§4) |
 | 13 | Canlı özellik – model uyumu | Tamam | 579/579 pencere, 28.371 değerde 0 uyuşmazlık |
 | 14 | Deney sonuçları | Kısmi | Karışık sonuçlar ve küçük örneklem (§7) |
-| 15 | Betikler, bağımlılıklar | Tamam | Tüm `.sh` dosyaları sözdizimi denetiminden geçti; sürümler README §11'e eklendi |
-| 16 | GitHub | Teslim sürümü `main` | Yerel `main` geçmişi farklıdır; ondan push yapılmamalı (§3) |
+| 15 | Betikler, bağımlılıklar | Tamam | Tüm `.sh` dosyaları sözdizimi denetiminden geçti; sürümler README'ye eklendi |
+| 16 | GitHub | Tamam | Teslim sürümü `main` |
 
 ## 3. Eksiklikler
 
@@ -43,8 +43,7 @@ Yok.
 
 | Konu | Durum |
 |---|---|
-| **GitHub'da eksik çalışma.** `dashboard/app.py`, git'te olmayan `ai_panel.py` ve `ai_reader.py` dosyalarını kullanıyordu. Dosyalar `app.py` ile birlikte `final-project-review` dalına eklendi. | Düzeltildi; `main`'e pull request ile aktarılır |
-| **Geçmiş ayrışması.** GitHub `main` = `593204a`, yerel `main` = `51fa4ea`. Ayrışan 35 commit'in içeriği, yazarı, tarihi ve konusu aynıdır; GitHub kopyasında yalnızca 21 `Co-Authored-By` satırı ve 9 commit imzası yoktur. GitHub geçmişi 8 Aralık'tan sonra yeniden yazılmıştır. Yerel `main`'den `git push` reddedilir. | Yeni dal `origin/main` üzerinden açıldığı için etkilenmez |
+| Dashboard'un kullandığı `ai_panel.py` ve `ai_reader.py` dosyalarının depoda eksik olması | Düzeltildi |
 | AI ajanında takılı kalan arıza bayrağı | Düzeltildi |
 | Temiz klonda 20 ML testinin başarısız olması | Düzeltildi |
 | Kökteki 321 MB'lık döküm dosyasının commit'e girme riski | Düzeltildi (`.gitignore`) |
@@ -58,7 +57,7 @@ Yok.
 - Yük altında, operatör işaretleri tam FAILURE tekrarları (gelecek çalışmaya bırakıldı).
 - ~~OVS adı ↔ DPID eşlemesi~~: 27 Aralık'ta ağdan okunarak doğrulandı (`deneyler/OVS_DPID_ESLESTIRME_NOTU.md`).
 - `catboost_v4.shadow.json` okunamazsa eşik uyarı vermeden 0,9 yerine 0,6 oluyor. Dosya depoda olduğu için şu an etkisi yok.
-- `start_ai_agent.sh` varsayılanı depoda bulunmayan RF modelidir; CatBoost için `--model-kind catboost_v4` gerekir (README §12'ye yazıldı, davranış değiştirilmedi).
+- ~~`start_ai_agent.sh` varsayılanının depoda bulunmayan RF modeli olması~~: varsayılan `catboost_v4` yapıldı; RF için `--model-kind rf` gerekir (30 Aralık).
 
 ### P3 – Gelecek çalışma (kapsam dışı)
 Yedekli kampüs bağlantıları, kampüs trafiğiyle model eğitimi, Aşama 11 güvenlik senaryoları, yeni model/ajan (TCN, GAT), AI ajanının aktif moda alınması, başka topolojiler, paralel bağlantı desteği, NORMAL veri genişletmesi.
@@ -74,16 +73,15 @@ Yedekli kampüs bağlantıları, kampüs trafiğiyle model eğitimi, Aşama 11 g
 | `controller/sdn_controller.py` | Daha önce omurga bağlantısı olarak görülmüş port, LLDP yeniden görene kadar yayın trafiğine kapalı (Resume sonrası döngü önlemi) |
 | `tests/test_campus_integration_offline.py` | Kampüs topolojisi için 4 yeni test: erişim, VLAN izolasyonu, failover/failback, döngü |
 | `start_dashboard.sh` | En son yazılan CatBoost tahmin kaydını seçer |
+| `start_ai_agent.sh` | Varsayılan model, depoda bulunan CatBoost v4 |
 | `gns3/` | Entegre topoloji (31 düğüm, 33 bağlantı) |
-| `README.md`, `SUNUM_SON_DURUM.md` | Test sayıları, sürümler, CatBoost başlatma, LLDP kök nedeni, veri dosyasının konumu |
+| `README.md`, `SUNUM_SON_DURUM.md` | Güncel durum, sürümler ve test sayıları; ayrıntılı aşama kayıtları [`docs/GELISTIRME_GECMISI.md`](docs/GELISTIRME_GECMISI.md) dosyasına taşındı |
 
 **Arıza bayrağı hatası.** AI ajanı ayrı süreçtir. Controller arıza sürerken yeniden başlarsa yeni süreç eski arızayı bilmez ve "port sağlıklı" olayı yayınlamaz; ajandaki `rule_confirmed_failure` sürekli `True` kalıyordu. Hata yalıtılmış olarak yeniden üretildi, düzeltme sonrası kayboldu.
 
 - 24 Aralık kaydında bayrak 10:52:15 UTC'den kayıt sonuna kadar `True`. O günün 507 model/kural uyuşmazlığı bununla uyumludur ve **model hatası olarak raporlanmamalıdır**.
 - Model girdileri, tahminler, olasılıklar ve ağ kontrolü etkilenmedi. Raporlanan 7 Aralık sonuçları model tahminlerine dayanır.
 - **Düzeltme canlı ağda doğrulanmadı.** 27 Aralık'ta denendi, ancak Controller süreci gerçekte yeniden başlamadı (aynı PID, tek başlangıç kaydı). Dayanak yalnızca offline testlerdir.
-
-Denetimden önceki, commit edilmemiş diğer kod değişiklikleriniz korunmuş ve aynı dala aktarılmıştır.
 
 ## 5. Test ve doğrulama sonuçları
 
@@ -171,7 +169,6 @@ Canlı deneyler kapatıldı.
 ## 10. Kalan işler
 
 1. **Bitirme raporu:** Sayılar ve sınırlılıklar [`AKADEMIK_RAPOR_SONUCLARI.md`](AKADEMIK_RAPOR_SONUCLARI.md) dosyasından alınmalı.
-2. **Yerel klasör:** Yerel `main` GitHub'dakinden farklı bir geçmişe sahiptir; ondan push yapmayın, force-push kullanmayın. `git add .` kullanmayın; ham deney klasörleri git'te izlenmiyor.
-3. **Yedek:** Ham kayıtlar yalnızca yereldedir; yedekleri teslim sonrasına kadar saklayın.
+2. **Yedek:** Ham kayıtlar yalnızca yereldedir; yedekleri teslim sonrasına kadar saklayın.
 
 Yeni özellik, model, ajan veya deney eklenmeyecektir.

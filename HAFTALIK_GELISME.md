@@ -472,7 +472,7 @@ Aşağıdaki çalışmaların varlığı depodaki dosyalar veya belgelerle deste
 - **22 Kasım 15:04-15:33 ek denemeler:** `runtime/state.json` içinde `PATH_ACTIVE`, `FAILBACK_START` ve `FAILBACK_COMPLETE` adımları olan incident'lar bulunur; bunların hangi amaçla yapıldığı kayıtlı değildir ve 12 deneyin parçası değildir.
 - **`datasets/` klasörü:** 22 Kasım itibarıyla boştu; 23-24 Kasım'da Aşama 9 verileriyle dolduruldu (bkz. "23–24 Kasım 2026" bölümü).
 
-## Projenin mevcut durumu (22 Kasım 2026; Aşama 9 için bkz. "23–24 Kasım 2026" bölümü ve README bölüm 19)
+## Projenin mevcut durumu (22 Kasım 2026; Aşama 9 için bkz. "23–24 Kasım 2026" bölümü ve `docs/GELISTIRME_GECMISI.md` bölüm 19)
 
 **Tamamlananlar:** Aşama 0-7.7 (kampüs ağı, SDN omurgası, dinamik topoloji, dört ajan, EventBus, self-healing, failback, dashboard ve Sunum Modu); Aşama 8 ölçüm altyapısı ve 12 deneyin tamamı; Aşama 8 sonuç raporu; 68 offline test (41 + 27) geçiyor.
 
@@ -529,7 +529,7 @@ Aşağıdaki çalışmaların varlığı depodaki dosyalar veya belgelerle deste
 **Başarılı yönler:** her sınıfa bağımsız deney eklendi (FAILURE 2→6, CONGESTION 2→6, LOAD 4→6, NORMAL 3→5); etiketler kayıtlı kanıta dayanıyor; özellikler ham veriden doğrulandı; başarısız denemeler dışlandı.
 **Başarısız / zayıf yönler:** 4 Mbps LOAD gerçekleştirilemedi; iki FAILURE deneyinde recovery uygulanmadı (aktif yolda değildi); FAILURE port durumu özelliklerinde görünmüyor; sınıf dengesizliği sürüyor; CONGESTION'daki iki yönlü trafik kayıtlardan doğrulanamadı.
 
-**Güncel veri seti:** `datasets/stage9_ag_duzeyi_v3.csv` · rapor: `datasets/stage9_v3_kalite_raporu.txt` · ayrıntı: `datasets/README.md` §8 ve `README.md` §19.7.
+**Güncel veri seti:** `datasets/stage9_ag_duzeyi_v3.csv` · rapor: `datasets/stage9_v3_kalite_raporu.txt` · ayrıntı: `datasets/README.md` §8 ve `docs/GELISTIRME_GECMISI.md` §19.7.
 
 ## 1 Aralık 2026 (devam) — Aşama 10.1–10.3: ilk makine öğrenmesi modelleri
 
@@ -544,11 +544,11 @@ Aşağıdaki çalışmaların varlığı depodaki dosyalar veya belgelerle deste
 7. **Testler:** 8 ML testi (grup ayrımı, özellik nedenselliği, sızıntı yok, etiket karıştırınca şans düzeyi, rapor tutarlılığı); sonuçlar yeniden çalıştırmada birebir aynı çıktı.
 8. **Sonraki adım:** olay/topoloji tabanlı özelliklerin kullanılabilirliğinin araştırılması (deney kayıtlarında hangi özelliklerin gerçekten bulunduğu).
 
-Ayrıntı: `README.md` §19.8, `ml/README.md`.
+Ayrıntı: `docs/GELISTIRME_GECMISI.md` §19.8, `ml/README.md`.
 
 ## 1 Aralık 2026 (devam) — Aşama 10.4: özellik envanteri ve yeniden değerlendirme
 
-> Yeni deney yapılmadı, GNS3 çalıştırılmadı, Controller/ajanlar ve v3 veri seti değiştirilmedi. Ayrıntı: `README.md` §19.9, `ml/reports/`.
+> Yeni deney yapılmadı, GNS3 çalıştırılmadı, Controller/ajanlar ve v3 veri seti değiştirilmedi. Ayrıntı: `docs/GELISTIRME_GECMISI.md` §19.9, `ml/reports/`.
 
 1. **Önceki ML çalışması GitHub'a yüklendi** (commit `6f784e0`).
 2. **Özellik envanteri:** ham port kayıtlarından 23 deneyin tamamı için paket hızları ve sayaç farkları çıkarıldı (`ml/extract_port_features.py`; 1 bozuk NUL satırı atlandı). Trafik taşıyan portlarda dropped/error farkları her yerde 0; boşta-port `tx_dropped` artışı oturuma bağlı artefakt (12/23 deney); RTT yalnızca 7/23, Controller olayları 9/23 deneyde ve zaman damgasız → modele alınmadı.
@@ -558,7 +558,7 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 
 ## 1 Aralık 2026 (devam) — Aşama 10.5: AI Anomaly Detection Agent (ilk sürüm, yalnızca gözlem)
 
-> GNS3/Docker çalıştırılmadı; Controller değiştirilmedi. Ajan Controller'a **bağlı değildir**. Ayrıntı: `README.md` §19.10, `ml/README.md`.
+> GNS3/Docker çalıştırılmadı; Controller değiştirilmedi. Ajan Controller'a **bağlı değildir**. Ayrıntı: `docs/GELISTIRME_GECMISI.md` §19.10, `ml/README.md`.
 
 1. **Aşama 10.4 GitHub'da** (commit `980f457`).
 2. **Ajan** (`agents/anomaly_agent.py`) `PORT_METRICS`'i 5 sn'lik ağ düzeyi pencerelere toplar (`ml/realtime_features.py`), eğitimdeki `features_ext.build_ext` ile özellikleri üretir, `ext_temporal` RandomForest ile tahmin eder ve `ANOMALY_PREDICTION` yayınlar. Güven < 0,7 ise `UNKNOWN`.
@@ -569,7 +569,7 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 
 ## 1 Aralık 2026 (devam) — Aşama 10.6: SHADOW entegrasyonu, ayrı AI süreci (yerel, henüz GitHub'da değil)
 
-> GNS3/Docker çalıştırılmadı. Ayrıntı: `README.md` §19.11.
+> GNS3/Docker çalıştırılmadı. Ayrıntı: `docs/GELISTIRME_GECMISI.md` §19.11.
 
 1. 10.5 GitHub'a yüklendi (commit `1e29d42`); model dosyası pickle olduğu için depoya konmadı (`ml/models/MANIFEST.md`).
 2. **Python ortamı uyuşmazlığı** (Controller sistem python'u numpy 1.21 / sklearn yok; model numpy 2.2.6) **ayrı süreç mimarisiyle** çözüldü: Controller yalnızca gözlem olaylarını tek yönlü UNIX soketiyle iletir (`utils/ai_bridge.py`), AI süreci `ml/.venv`'de çalışır (`ai_service/run_ai_agent.py`, `start_ai_agent.sh`). Controller bağımlılıkları değişmedi.
@@ -590,7 +590,7 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 
 ## 7 Aralık 2026 — Aşama 10 v4 BATCH3 aday veri seti
 
-> Önceki bölümler değiştirilmemiştir. Yalnızca çevrimdışı veri işleme yapıldı: yeni deney, model eğitimi, SMOTE, GNS3/Controller/Docker erişimi yok. Aşama 11'e geçilmedi. **Veri seti FINAL değil, aday veri setidir.** Ayrıntı: `datasets/stage10_v4_batch3_durum_raporu.md`, `README.md` §19.13.
+> Önceki bölümler değiştirilmemiştir. Yalnızca çevrimdışı veri işleme yapıldı: yeni deney, model eğitimi, SMOTE, GNS3/Controller/Docker erişimi yok. Aşama 11'e geçilmedi. **Veri seti FINAL değil, aday veri setidir.** Ayrıntı: `datasets/stage10_v4_batch3_durum_raporu.md`, `docs/GELISTIRME_GECMISI.md` §19.13.
 
 1. **İki yeni FAILURE deneyi eklendi:** `v4_div_fail_ovs2_ovs4_t1` (9 gözlem) ve `v4_div_fail_ovs3_ovs4_t1` (6 gözlem; yalnız ilk 6 güvenilir pencere). 11:34:15–11:34:20 penceresi LLDP bozulması nedeniyle karantina; sonraki şüpheli pencereler dışarıda.
 2. **Veri seti 565 gözleme ulaştı** (550 + 15): NORMAL 280 (%49,6), LOAD 88 (%15,6), CONGESTION 110 (%19,5), FAILURE 87 (%15,4); **hâlâ dengesiz** (oran 3,89 → 3,22). Yapay çoğaltma yok.
@@ -600,7 +600,7 @@ Ayrıntı: `README.md` §19.8, `ml/README.md`.
 
 ## 7 Aralık 2026 (devam) — Aşama 10 v4 BATCH4 aday veri seti
 
-> Önceki bölümler değiştirilmemiştir. Yalnızca çevrimdışı veri işleme ve log incelemesi: yeni deney, model eğitimi, SMOTE, GNS3/Controller/Docker/AI Agent değişikliği yok. Aşama 11'e geçilmedi. **Veri seti FINAL değil, aday ve hâlâ dengesizdir.** Ayrıntı: `datasets/stage10_v4_batch4_durum_raporu.md`, `README.md` §19.14.
+> Önceki bölümler değiştirilmemiştir. Yalnızca çevrimdışı veri işleme ve log incelemesi: yeni deney, model eğitimi, SMOTE, GNS3/Controller/Docker/AI Agent değişikliği yok. Aşama 11'e geçilmedi. **Veri seti FINAL değil, aday ve hâlâ dengesizdir.** Ayrıntı: `datasets/stage10_v4_batch4_durum_raporu.md`, `docs/GELISTIRME_GECMISI.md` §19.14.
 
 1. **Yeni LOAD–CONGESTION çifti eklendi:** LOAD +7 (88→95), CONGESTION +7 (110→117). Toplam **579 gözlem**, 42 deney kimliği: NORMAL 280 (%48,4), LOAD 95 (%16,4), CONGESTION 117 (%20,2), FAILURE 87 (%15,0); dengesizlik oranı 3,22. 31 UNKNOWN pencere dışarıda.
 2. **Deney sonuçları:** LOAD 75/75 ping, 1,513 Mbps; CONGESTION 75/75 ping, 0,985 Mbps (tc 1 Mbit, 100 düşme, RTT 29×). İki deney grup haritasında tek çift olarak işaretlendi.

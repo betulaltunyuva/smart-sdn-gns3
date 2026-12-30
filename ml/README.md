@@ -58,7 +58,7 @@ ml/.venv/bin/python -m pytest -q ml/tests      # 8 test
 (a) v3 deney olay kayıtlarından olay/topoloji tabanlı özellikleri geriye dönük çıkaran bir betik yazmak ve bunları yalnızca FAILURE deneylerinin olay kaydı bulunan alt kümesinde ayrıca değerlendirmek; (b) LOAD ile CONGESTION'ı ayıran düşme/RTT özelliklerinin kaydının tüm deneylerde olup olmadığını denetlemek; (c) özellik seti sabitlendikten sonra tekrarlı grup CV ve kalibrasyon; (d) ancak ardından Controller dışı, yalnızca-gözlemci bir ajan prototipi.
 
 ## Aşama 10.4 — genişletilmiş özellikler
-Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.py` → `data/stage9_v3_ext_features.csv` (v3 CSV'ye dokunmaz; yerel ham port CSV'leri gerekir); değerlendirme: `train_eval_ext.py` + `report_ext.py` → `reports/ext/`. Özet ve yorum: ana `README.md` §19.9. Testler: `ml/tests` (14 test).
+Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.py` → `data/stage9_v3_ext_features.csv` (v3 CSV'ye dokunmaz; yerel ham port CSV'leri gerekir); değerlendirme: `train_eval_ext.py` + `report_ext.py` → `reports/ext/`. Özet ve yorum: `docs/GELISTIRME_GECMISI.md` §19.9. Testler: `ml/tests` (14 test).
 
 ## Aşama 10.5 — AI Anomaly Detection Agent (ilk sürüm, yalnızca gözlem)
 - Ajan: `agents/anomaly_agent.py`; gerçek zamanlı özellik toplayıcı: `ml/realtime_features.py` (eğitimdeki `features_ext.build_ext` fonksiyonunu yeniden kullanır); model: `train_final.py` → `ml/models/anomaly_rf_ext_temporal.joblib` (ext_temporal RandomForest, 441 gözlem, tohum 42); eşik çalışması: `reports/anomaly_agent/threshold_study.md` (UNKNOWN eşiği 0,7).
@@ -67,7 +67,7 @@ Envanter: `reports/feature_availability.md`; çıkarım: `extract_port_features.
 - Entegrasyon engeli: Controller'ın `.venv`'inde scikit-learn yok (ajan bu durumda kendini devre dışı bırakır).
 
 ## Aşama 10.6 — ayrı süreç
-Ajan `ai_service/run_ai_agent.py` ile `ml/.venv`'de çalışır; Controller'dan `utils/ai_bridge.py` üzerinden yalnızca gözlem olayları alır. Ayrıntı: ana `README.md` §19.11. Testler: `ml/tests/test_ai_bridge.py`, `test_anomaly_integration.py`.
+Ajan `ai_service/run_ai_agent.py` ile `ml/.venv`'de çalışır; Controller'dan `utils/ai_bridge.py` üzerinden yalnızca gözlem olayları alır. Ayrıntı: `docs/GELISTIRME_GECMISI.md` §19.11. Testler: `ml/tests/test_ai_bridge.py`, `test_anomaly_integration.py`.
 
 ## Aşama 10.7–10.8 — canlı SHADOW testi (1 Aralık 2026)
 Ajan gerçek GNS3 ağında SHADOW modunda NORMAL, LOAD, FAILURE ve CONGESTION durumlarında çalıştırıldı (tek deneme/durum). Pencere sayıları (ör. LOAD 13/13, CONGESTION yük içinde 11 CONGESTION, FAILURE'da ham model FAILURE 5 pencere) **model doğruluğu değildir**; çevrimdışı grup-doğrulamalı skorlar (yukarıda) ve sızıntı/genelleme uyarıları geçerlidir. Model eğitimi tekrarlanmadı. FAILURE'da kural onayı olan ilk pencerede model NORMAL demiştir; CONGESTION sırasında Controller günlüğünde kök nedeni bilinmeyen 4-bağlantılı sahte arıza olayı ve ~15 sn tahmin boşluğu görülmüştür. Ayrıntı: `deneyler/ASAMA_10_CANLI_AI_TEST_RAPORU.md`, kanıt özeti `deneyler/sonuclar/asama10_canli_test/ozet.json`.

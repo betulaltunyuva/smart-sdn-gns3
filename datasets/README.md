@@ -236,7 +236,7 @@ v3 = 258 eski gözlem (11 deney) + 183 yeni gözlem (12 deney, 1 Aralık 2026). 
 | CONGESTION | `tc` TBF 1 / 1,5 / 3 / 0,5 Mbps; `tc` düşen paket 119 / 117 / 93 / 124 (`*_tc_sonra.txt`); ping 100/100, ort. RTT 86 / 65 / 47 / 146 ms (`*_ping.txt`); kural deney sonunda kaldırıldı (`*_tc_temizlik.txt`: yalnızca `fq_codel`); `*_annotations.csv` |
 | FAILURE | Controller `LINK_FAILURE confirmed` ve `LINK_UP` (`*_controller_events.txt`), `down_utc`/`up_utc` (`*_down.txt`, `*_up.txt`), state kopyaları (`*_state_down.json`, `*_state_after.json`), ping (`*_ping.txt`); `*_annotations.csv` |
 
-FAILURE deneyleri: `t1` ve `t4` aktif trafik yolundaki bağlantıyı keser (alternatif yol + failback tamamlandı; ping kaybı %6 ve %5); `t2` ve `t3` aktif yolda olmayan bağlantıları keser (`RECOVERY SKIPPED reason=no_affected_host_traffic`, ping kaybı %0; recovery/failback uygulanmadı). Kanıtlar `README.md` §19.7'de ayrıntılıdır. Kayıt dosyaları: **`datasets/stage9_v3_experiments/`**.
+FAILURE deneyleri: `t1` ve `t4` aktif trafik yolundaki bağlantıyı keser (alternatif yol + failback tamamlandı; ping kaybı %6 ve %5); `t2` ve `t3` aktif yolda olmayan bağlantıları keser (`RECOVERY SKIPPED reason=no_affected_host_traffic`, ping kaybı %0; recovery/failback uygulanmadı). Kanıtlar `docs/GELISTIRME_GECMISI.md` §19.7'de ayrıntılıdır. Kayıt dosyaları: **`datasets/stage9_v3_experiments/`**.
 
 ### 8.5 Başarısız deneylerin ayrılması
 
